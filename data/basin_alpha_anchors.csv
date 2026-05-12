@@ -1,0 +1,17 @@
+basin,lon_min,lon_max,lat_min,lat_max,centroid_lon,centroid_lat,V_anchor_km3_yr,V_anchor_uncertainty_km3_yr,V_modelled_WGHM_km3_yr,anchor_method,konikow_factor_applied,alpha_reg,quality,source_doi
+Central Valley,-122.5,-119.0,35.0,41.0,-120.75,38.0,0.62,0.05,0.56,direct_InSAR,1.0,9.9,A_direct_InSAR,bekaert2017centralvalley
+Iran Central Plateau,50.0,60.0,28.0,38.0,55.0,33.0,0.19,0.05,1.20,direct_InSAR,1.0,1.5,A_direct_InSAR,motagh2017iran
+North China Plain,113.0,121.0,34.0,41.0,117.0,37.5,5.5,1.4,0.20,total_depletion_GRACE_in_situ,0.15,37.0,B_total_depletion_konikow15,feng2013hai
+Indo-Gangetic Plain,70.0,90.0,22.0,32.0,80.0,27.0,8.0,3.0,0.35,total_depletion_in_situ,0.15,31.0,B_total_depletion_konikow15,macdonald2016indogangetic
+Nile Delta (Nubian),22.0,36.0,16.0,32.0,29.0,24.0,4.9,0.4,0.23,total_depletion_GRACE_model,0.15,29.0,B_total_depletion_konikow15,mohamed2017nubian
+Mexico Valley,-99.5,-98.0,18.5,20.5,-98.75,19.5,2.4,1.5,0.17,total_depletion_InSAR_GRACE,0.15,19.0,B_total_depletion_konikow15,chaussard2021mexico
+Arabian Saq,38.0,50.0,22.0,30.0,44.0,26.0,3.5,0.2,0.12,total_depletion_GRACE_LSM,0.15,39.0,B_total_depletion_konikow15,richey2015arabian
+Bengal Delta,87.0,92.0,22.0,26.0,89.5,24.0,0.5,0.3,0.32,total_depletion_borehole,0.15,2.1,B_total_depletion_konikow15,shamsudduha2012bengal
+Tehran basin,50.5,52.5,34.5,36.5,51.5,35.5,0.06,0.02,0.08,direct_InSAR_estimate,1.0,6.8,C_estimated,motagh2017iran
+Bangkok basin,100.0,101.5,13.5,14.5,100.75,14.0,0.04,0.015,0.05,direct_InSAR_estimate,1.0,7.2,C_estimated,aobpaet2013bangkok
+Mekong Delta,105.0,107.5,9.0,11.0,106.25,10.0,0.18,0.07,0.04,direct_InSAR_estimate,1.0,40.5,C_estimated,erban2014mekong
+Houston Galveston,-96.0,-94.5,29.0,30.5,-95.25,29.75,0.06,0.025,0.07,direct_InSAR_estimate,1.0,7.7,C_estimated,dixon2006missdelta
+Gulf Coastal Plain (incl. Mississippi Embayment),-98.0,-88.0,28.0,38.0,-93.0,33.0,8.43,1.5,1.20,total_depletion_konikow_table2,0.15,1.06,B_total_depletion_konikow15,konikow2011contribution
+Tigris-Euphrates,35.0,50.0,28.0,40.0,42.5,34.0,13.0,1.6,87.83,GRACE_total_depletion_voss2013,0.15,0.20,B_total_depletion_konikow15,voss2013tigris
+Colorado River basin,-114.0,-106.0,32.0,43.0,-110.0,37.5,5.6,0.4,28.06,GRACE_groundwater_castle2014,0.15,0.27,B_total_depletion_konikow15,castle2014colorado
+Murray-Darling Basin (drought),138.0,152.0,-38.0,-25.0,145.0,-31.5,17.2,4.7,6.45,GRACE_drought_chen2016,0.15,3.60,C_drought_dominated,chen2016murraydarling
