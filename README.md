@@ -2,8 +2,8 @@
 
 Analysis and figure-making code for the manuscript:
 
-> **The hidden death of the world's aquifers**
-> Masoud Rostami, Bijan Fallah, Kasra Rafiezadeh Shahi, Junxin Guo, Zhaowu Yu,
+> **The hidden death of the world’s aquifers requires urgent policy action**
+> Masoud Rostami, Bijan Fallah, Junxin Guo, Zhaowu Yu,
 > Huiwen Zhang, Chi-Yuen Wang, Li-Yun Fu
 
 This repository accompanies the manuscript and is the canonical code location
