@@ -1,7 +1,6 @@
 # ISIMIP3b + WaterGAP2-2e schema notes (N4b cascade)
 
-Probed 2026-04-16 on PIK cluster (`hpc`, login03) under
-the public ISIMIP3b archive.
+Probed 2026-04-16 against the public ISIMIP3b archive.
 
 ## Climate (bias-adjusted, daily)
 
