@@ -1,0 +1,113 @@
+{
+ "factor_levels": {
+  "hydrological_model": [
+   "cwatm",
+   "watergap"
+  ],
+  "climate_model": [
+   "GFDL-ESM4",
+   "IPSL-CM6A-LR",
+   "MPI-ESM1-2-HR",
+   "MRI-ESM2-0",
+   "UKESM1-0-LL"
+  ],
+  "tau_response_yr": [
+   "1.0",
+   "5.0",
+   "10.0",
+   "20.0",
+   "50.0"
+  ],
+  "s": [
+   "1.0",
+   "10.0",
+   "100.0"
+  ]
+ },
+ "avoided_percent_2pct_per_yr": {
+  "n_combinations": 150,
+  "variance_fraction_main_effects": {
+   "hydrological_model": 0.14417466046065835,
+   "climate_model": 0.11232278870713562,
+   "tau_response_yr": 0.20994433527565512,
+   "s": 0.34986045432999774,
+   "interactions_and_residual": 0.18369776122655312
+  },
+  "all_combinations": {
+   "min": 32.88937175115878,
+   "min_at": {
+    "hydrological_model": "cwatm",
+    "climate_model": "UKESM1-0-LL",
+    "tau_response_yr": "50.0",
+    "s": "100.0"
+   },
+   "median": 64.63455152892071,
+   "max": 92.87814275303231,
+   "max_at": {
+    "hydrological_model": "cwatm",
+    "climate_model": "IPSL-CM6A-LR",
+    "tau_response_yr": "1.0",
+    "s": "1.0"
+   }
+  },
+  "ensemble_mean_combinations": {
+   "n_combinations": 30,
+   "min": 41.255102092598385,
+   "min_at": {
+    "hydrological_model": "cwatm",
+    "s": "100",
+    "tau_response_yr": "50"
+   },
+   "median": 64.4919265306055,
+   "max": 85.18154071171323,
+   "max_at": {
+    "hydrological_model": "cwatm",
+    "s": "1",
+    "tau_response_yr": "1"
+   }
+  }
+ },
+ "remaining_percent_halt": {
+  "n_combinations": 150,
+  "variance_fraction_main_effects": {
+   "hydrological_model": 0.006477225586822366,
+   "climate_model": 0.010984965768762636,
+   "tau_response_yr": 0.23974244259218333,
+   "s": 0.4748086117095236,
+   "interactions_and_residual": 0.267986754342708
+  },
+  "all_combinations": {
+   "min": 0.913523817488872,
+   "min_at": {
+    "hydrological_model": "cwatm",
+    "climate_model": "MPI-ESM1-2-HR",
+    "tau_response_yr": "1.0",
+    "s": "1.0"
+   },
+   "median": 13.34430344681214,
+   "max": 54.65137639503738,
+   "max_at": {
+    "hydrological_model": "cwatm",
+    "climate_model": "UKESM1-0-LL",
+    "tau_response_yr": "50.0",
+    "s": "100.0"
+   }
+  },
+  "ensemble_mean_combinations": {
+   "n_combinations": 30,
+   "min": 1.0006222314880129,
+   "min_at": {
+    "hydrological_model": "cwatm",
+    "s": "1",
+    "tau_response_yr": "1"
+   },
+   "median": 14.186316263069067,
+   "max": 48.10002237571915,
+   "max_at": {
+    "hydrological_model": "cwatm",
+    "s": "100",
+    "tau_response_yr": "50"
+   }
+  }
+ }
+}

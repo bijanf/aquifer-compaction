@@ -1,0 +1,10 @@
+{
+ "plants": 1264,
+ "capacity_gw": 309.44153117999997,
+ "dams": 92,
+ "cells_2km_ge_0.5m": 327914,
+ "max_m": 210.489990234375,
+ "n_countries": 40,
+ "total_plants_usd_b": 464.16229677,
+ "total_dams_usd_b": 0.69
+}

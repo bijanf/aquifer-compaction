@@ -1,0 +1,2245 @@
+{
+ "anchors": [
+  {
+   "basin": "Central Valley",
+   "type": "A",
+   "anchor_rate_km3_yr": 0.62,
+   "modelled_raw_rate_km3_yr": 0.56,
+   "inelastic_fraction_applied": 1.0,
+   "alpha_stored": 9.9,
+   "alpha_recomputed": 9.964285714285714,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 9.272753048210028,
+   "loo_factor_error": 1.0676440910837213
+  },
+  {
+   "basin": "Iran Central Plateau",
+   "type": "A",
+   "anchor_rate_km3_yr": 0.19,
+   "modelled_raw_rate_km3_yr": 1.2,
+   "inelastic_fraction_applied": 1.0,
+   "alpha_stored": 1.5,
+   "alpha_recomputed": 1.425,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 15.177405496929152,
+   "loo_factor_error": 10.118270331286102
+  },
+  {
+   "basin": "North China Plain",
+   "type": "B",
+   "anchor_rate_km3_yr": 5.5,
+   "modelled_raw_rate_km3_yr": 0.2,
+   "inelastic_fraction_applied": 0.15,
+   "alpha_stored": 37.0,
+   "alpha_recomputed": 37.12499999999999,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 8.73915233982862,
+   "loo_factor_error": 4.233820233499396,
+   "alpha_by_inelastic_fraction": {
+    "0.05": 12.375,
+    "0.1": 24.75,
+    "0.15": 37.12499999999999,
+    "0.2": 49.5,
+    "0.3": 74.24999999999999
+   }
+  },
+  {
+   "basin": "Indo-Gangetic Plain",
+   "type": "B",
+   "anchor_rate_km3_yr": 8.0,
+   "modelled_raw_rate_km3_yr": 0.35,
+   "inelastic_fraction_applied": 0.15,
+   "alpha_stored": 31.0,
+   "alpha_recomputed": 30.857142857142858,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 8.882233731342073,
+   "loo_factor_error": 3.4901130658848376,
+   "alpha_by_inelastic_fraction": {
+    "0.05": 10.285714285714286,
+    "0.1": 20.571428571428573,
+    "0.15": 30.857142857142858,
+    "0.2": 41.142857142857146,
+    "0.3": 61.714285714285715
+   }
+  },
+  {
+   "basin": "Nile Delta (Nubian)",
+   "type": "B",
+   "anchor_rate_km3_yr": 4.9,
+   "modelled_raw_rate_km3_yr": 0.23,
+   "inelastic_fraction_applied": 0.15,
+   "alpha_stored": 29.0,
+   "alpha_recomputed": 28.76086956521739,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 8.664146039497192,
+   "loo_factor_error": 3.347127330010121,
+   "alpha_by_inelastic_fraction": {
+    "0.05": 9.58695652173913,
+    "0.1": 19.17391304347826,
+    "0.15": 28.76086956521739,
+    "0.2": 38.34782608695652,
+    "0.3": 57.52173913043478
+   }
+  },
+  {
+   "basin": "Mexico Valley",
+   "type": "B",
+   "anchor_rate_km3_yr": 2.4,
+   "modelled_raw_rate_km3_yr": 0.17,
+   "inelastic_fraction_applied": 0.15,
+   "alpha_stored": 19.0,
+   "alpha_recomputed": 19.05882352941176,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 8.937381697554308,
+   "loo_factor_error": 2.12590226567131,
+   "alpha_by_inelastic_fraction": {
+    "0.05": 6.352941176470588,
+    "0.1": 12.705882352941176,
+    "0.15": 19.05882352941176,
+    "0.2": 25.41176470588235,
+    "0.3": 38.11764705882352
+   }
+  },
+  {
+   "basin": "Arabian Saq",
+   "type": "B",
+   "anchor_rate_km3_yr": 3.5,
+   "modelled_raw_rate_km3_yr": 0.12,
+   "inelastic_fraction_applied": 0.15,
+   "alpha_stored": 39.0,
+   "alpha_recomputed": 39.375,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 10.597655009994284,
+   "loo_factor_error": 3.6800594058987994,
+   "alpha_by_inelastic_fraction": {
+    "0.05": 13.125,
+    "0.1": 26.25,
+    "0.15": 39.375,
+    "0.2": 52.5,
+    "0.3": 78.75
+   }
+  },
+  {
+   "basin": "Bengal Delta",
+   "type": "B",
+   "anchor_rate_km3_yr": 0.5,
+   "modelled_raw_rate_km3_yr": 0.32,
+   "inelastic_fraction_applied": 0.15,
+   "alpha_stored": 2.1,
+   "alpha_recomputed": 2.1093749999999996,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 10.59991366544099,
+   "loo_factor_error": 5.047577935924281,
+   "alpha_by_inelastic_fraction": {
+    "0.05": 0.703125,
+    "0.1": 1.40625,
+    "0.15": 2.1093749999999996,
+    "0.2": 2.8125,
+    "0.3": 4.218749999999999
+   }
+  },
+  {
+   "basin": "Tehran basin",
+   "type": "C_estimated",
+   "anchor_rate_km3_yr": 0.06,
+   "modelled_raw_rate_km3_yr": 0.08,
+   "inelastic_fraction_applied": 1.0,
+   "alpha_stored": 6.8,
+   "alpha_recomputed": 6.75,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 8.305542352725965,
+   "loo_factor_error": 1.221403287165583
+  },
+  {
+   "basin": "Bangkok basin",
+   "type": "C_estimated",
+   "anchor_rate_km3_yr": 0.04,
+   "modelled_raw_rate_km3_yr": 0.05,
+   "inelastic_fraction_applied": 1.0,
+   "alpha_stored": 7.2,
+   "alpha_recomputed": 7.199999999999999,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 10.302571464359733,
+   "loo_factor_error": 1.4309127033832962
+  },
+  {
+   "basin": "Mekong Delta",
+   "type": "C_estimated",
+   "anchor_rate_km3_yr": 0.18,
+   "modelled_raw_rate_km3_yr": 0.04,
+   "inelastic_fraction_applied": 1.0,
+   "alpha_stored": 40.5,
+   "alpha_recomputed": 40.49999999999999,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 8.38407637598587,
+   "loo_factor_error": 4.830585765654797
+  },
+  {
+   "basin": "Houston Galveston",
+   "type": "C_estimated",
+   "anchor_rate_km3_yr": 0.06,
+   "modelled_raw_rate_km3_yr": 0.07,
+   "inelastic_fraction_applied": 1.0,
+   "alpha_stored": 7.7,
+   "alpha_recomputed": 7.714285714285714,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 9.59021314553795,
+   "loo_factor_error": 1.2454822266932402
+  },
+  {
+   "basin": "Gulf Coastal Plain (incl. Mississippi Embayment)",
+   "type": "B",
+   "anchor_rate_km3_yr": 8.43,
+   "modelled_raw_rate_km3_yr": 1.2,
+   "inelastic_fraction_applied": 0.15,
+   "alpha_stored": 1.06,
+   "alpha_recomputed": 9.483749999999999,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 11.169595996439941,
+   "loo_factor_error": 10.537354713622586,
+   "alpha_by_inelastic_fraction": {
+    "0.05": 3.16125,
+    "0.1": 6.3225,
+    "0.15": 9.483749999999999,
+    "0.2": 12.645,
+    "0.3": 18.967499999999998
+   }
+  },
+  {
+   "basin": "Tigris-Euphrates",
+   "type": "B",
+   "anchor_rate_km3_yr": 13.0,
+   "modelled_raw_rate_km3_yr": 87.83,
+   "inelastic_fraction_applied": 0.15,
+   "alpha_stored": 0.2,
+   "alpha_recomputed": 0.19981782989866786,
+   "used_in_gp_fit": false,
+   "alpha_by_inelastic_fraction": {
+    "0.05": 0.06660594329955596,
+    "0.1": 0.13321188659911193,
+    "0.15": 0.19981782989866786,
+    "0.2": 0.26642377319822386,
+    "0.3": 0.39963565979733573
+   }
+  },
+  {
+   "basin": "Colorado River basin",
+   "type": "B",
+   "anchor_rate_km3_yr": 5.6,
+   "modelled_raw_rate_km3_yr": 28.06,
+   "inelastic_fraction_applied": 0.15,
+   "alpha_stored": 0.27,
+   "alpha_recomputed": 0.2694226657163221,
+   "used_in_gp_fit": false,
+   "alpha_by_inelastic_fraction": {
+    "0.05": 0.08980755523877407,
+    "0.1": 0.17961511047754813,
+    "0.15": 0.2694226657163221,
+    "0.2": 0.35923022095509627,
+    "0.3": 0.5388453314326442
+   }
+  },
+  {
+   "basin": "Murray-Darling Basin (drought)",
+   "type": "C_drought_dominated",
+   "anchor_rate_km3_yr": 17.2,
+   "modelled_raw_rate_km3_yr": 6.45,
+   "inelastic_fraction_applied": 0.15,
+   "alpha_stored": 3.6,
+   "alpha_recomputed": 3.599999999999999,
+   "used_in_gp_fit": true,
+   "loo_predicted_alpha": 10.169368837547253,
+   "loo_factor_error": 2.8248246770964593,
+   "alpha_by_inelastic_fraction": {
+    "0.05": 1.2,
+    "0.1": 2.4,
+    "0.15": 3.599999999999999,
+    "0.2": 4.8,
+    "0.3": 7.199999999999998
+   }
+  }
+ ],
+ "factor_error_summary_gp_anchors": {
+  "A": {
+   "n": 2,
+   "geomean_factor_error": 3.2867478654720887,
+   "median_factor_error": 5.5929572111849115
+  },
+  "B": {
+   "n": 7,
+   "geomean_factor_error": 4.132454959769695,
+   "median_factor_error": 3.6800594058987994
+  },
+  "C_drought_dominated": {
+   "n": 1,
+   "geomean_factor_error": 2.824824677096459,
+   "median_factor_error": 2.8248246770964593
+  },
+  "C_estimated": {
+   "n": 4,
+   "geomean_factor_error": 1.8007457102571158,
+   "median_factor_error": 1.3381974650382682
+  },
+  "all": {
+   "n": 14,
+   "geomean_factor_error": 3.0699260185252295,
+   "median_factor_error": 3.4186201979474795
+  }
+ },
+ "type_labels": {
+  "A": "A direct InSAR",
+  "B": "B total depletion x inelastic fraction",
+  "C_estimated": "C estimated direct InSAR",
+  "C_drought_dominated": "other (drought dominated)"
+ },
+ "present_day_rate": {
+  "single_global_alpha_km3_yr": 17.000000000000004,
+  "gaussian_process_field_ratio": 1.003760642832974,
+  "gaussian_process_field_km3_yr": 17.06393092816056,
+  "polygon_field_ratio": 1.0519655250323119,
+  "polygon_field_km3_yr": 17.883413925549306,
+  "note": "ratios are of period-mean rate rasters (cumulative / 113 years), applied to the 17 km3/yr calibrated rate"
+ },
+ "loo_source_of_columns_above": "read from the stored alpha_field_summary.json (not refitted)",
+ "loo_refit": {
+  "loo_source": "refitted here with the stored fit's settings (Matern nu=1.5 plus white noise, 10 restarts, random_state 42, standardised log alpha target); stored values used only for comparison",
+  "stored_gulf_1.06": {
+   "loo_predicted_alpha": {
+    "Central Valley": 9.272753048210028,
+    "Iran Central Plateau": 15.177405496929152,
+    "North China Plain": 8.73915233982862,
+    "Indo-Gangetic Plain": 8.882233731342073,
+    "Nile Delta (Nubian)": 8.664146039497192,
+    "Mexico Valley": 8.937381697554308,
+    "Arabian Saq": 10.597655009994284,
+    "Bengal Delta": 10.59991366544099,
+    "Tehran basin": 8.305542352725965,
+    "Bangkok basin": 10.302571464359733,
+    "Mekong Delta": 8.38407637598587,
+    "Houston Galveston": 9.59021314553795,
+    "Gulf Coastal Plain (incl. Mississippi Embayment)": 11.169595996439941,
+    "Murray-Darling Basin (drought)": 10.169368837547253
+   },
+   "alpha_used": {
+    "Central Valley": 9.9,
+    "Iran Central Plateau": 1.5,
+    "North China Plain": 37.0,
+    "Indo-Gangetic Plain": 31.0,
+    "Nile Delta (Nubian)": 29.0,
+    "Mexico Valley": 19.0,
+    "Arabian Saq": 39.0,
+    "Bengal Delta": 2.1,
+    "Tehran basin": 6.8,
+    "Bangkok basin": 7.2,
+    "Mekong Delta": 40.5,
+    "Houston Galveston": 7.7,
+    "Gulf Coastal Plain (incl. Mississippi Embayment)": 1.06,
+    "Tigris-Euphrates": 0.2,
+    "Colorado River basin": 0.27,
+    "Murray-Darling Basin (drought)": 3.6
+   },
+   "n_basins_field_beats_single_factor": 3,
+   "n_basins_field_beats_geomean_of_others_in_fit": 7,
+   "groups": {
+    "A_direct_InSAR_volume": {
+     "single_factor_all_members": {
+      "n": 2,
+      "geomean": 2.569046515733026,
+      "median": 3.553956197482423
+     },
+     "single_factor_fit_members": {
+      "n": 2,
+      "geomean": 2.569046515733026,
+      "median": 3.553956197482423
+     },
+     "field_loo": {
+      "n": 2,
+      "geomean": 3.2867478654720887,
+      "median": 5.5929572111849115
+     },
+     "geomean_of_other_fit_basins": {
+      "n": 2,
+      "geomean": 2.7624402189263173,
+      "median": 4.152076623600119
+     },
+     "geomean_of_all_other_basins": {
+      "n": 2,
+      "geomean": 2.7358362454245566,
+      "median": 3.0330490877001344
+     }
+    },
+    "C_InSAR_rate_literature": {
+     "single_factor_all_members": {
+      "n": 4,
+      "geomean": 1.718906331789263,
+      "median": 1.2888417892363178
+     },
+     "single_factor_fit_members": {
+      "n": 4,
+      "geomean": 1.718906331789263,
+      "median": 1.2888417892363178
+     },
+     "field_loo": {
+      "n": 4,
+      "geomean": 1.8007457102571158,
+      "median": 1.3381974650382682
+     },
+     "geomean_of_other_fit_basins": {
+      "n": 4,
+      "geomean": 1.8373486790435158,
+      "median": 1.3815839536720635
+     },
+     "geomean_of_all_other_basins": {
+      "n": 4,
+      "geomean": 1.9503337296281784,
+      "median": 1.2727695351470663
+     }
+    },
+    "B_depletion_x_0.15_with_Murray-Darling": {
+     "single_factor_all_members": {
+      "n": 10,
+      "geomean": 5.964249740267456,
+      "median": 4.198558967151294
+     },
+     "single_factor_fit_members": {
+      "n": 8,
+      "geomean": 3.734721749397028,
+      "median": 3.7716895523627327
+     },
+     "field_loo": {
+      "n": 8,
+      "geomean": 3.940542810001694,
+      "median": 3.5850862358918185
+     },
+     "geomean_of_other_fit_basins": {
+      "n": 8,
+      "geomean": 4.081845789142165,
+      "median": 3.9750166589193237
+     },
+     "geomean_of_all_other_basins": {
+      "n": 8,
+      "geomean": 4.556887960782881,
+      "median": 5.624002708582685
+     }
+    },
+    "all_14_in_fit": {
+     "single_factor_all_members": {
+      "n": 14,
+      "geomean": 2.8363412741432783,
+      "median": 3.327961369731823
+     },
+     "single_factor_fit_members": {
+      "n": 14,
+      "geomean": 2.8363412741432783,
+      "median": 3.327961369731823
+     },
+     "field_loo": {
+      "n": 14,
+      "geomean": 3.0699260185252295,
+      "median": 3.418620197947479
+     },
+     "geomean_of_other_fit_basins": {
+      "n": 14,
+      "geomean": 3.0731662890792393,
+      "median": 3.4727996891263593
+     },
+     "geomean_of_all_other_basins": {
+      "n": 14,
+      "geomean": 3.3243873697444344,
+      "median": 3.8986885500231456
+     }
+    },
+    "all_16": {
+     "single_factor_all_members": {
+      "n": 16,
+      "geomean": 3.933298771920879,
+      "median": 3.7716895523627327
+     },
+     "single_factor_fit_members": {
+      "n": 14,
+      "geomean": 2.8363412741432783,
+      "median": 3.327961369731823
+     },
+     "field_loo": {
+      "n": 14,
+      "geomean": 3.0699260185252295,
+      "median": 3.418620197947479
+     },
+     "geomean_of_other_fit_basins": {
+      "n": 14,
+      "geomean": 3.0731662890792393,
+      "median": 3.4727996891263593
+     },
+     "geomean_of_all_other_basins": {
+      "n": 14,
+      "geomean": 3.3243873697444344,
+      "median": 3.8986885500231456
+     }
+    }
+   },
+   "per_basin": {
+    "Central Valley": {
+     "single_factor": 1.0982272520115017,
+     "field_loo": 1.0676440910837213,
+     "geomean_other_fit": 1.0522920625209324,
+     "geomean_all_other": 1.723626769798121
+    },
+    "Iran Central Plateau": {
+     "single_factor": 6.009685142953344,
+     "field_loo": 10.118270331286102,
+     "geomean_other_fit": 7.251861184679306,
+     "geomean_all_other": 4.342471405602148
+    },
+    "North China Plain": {
+     "single_factor": 4.104485689335915,
+     "field_loo": 4.233820233499396,
+     "geomean_other_fit": 4.352576402207057,
+     "geomean_all_other": 7.033651753778639
+    },
+    "Indo-Gangetic Plain": {
+     "single_factor": 3.4388934153895505,
+     "field_loo": 3.490113065884837,
+     "geomean_other_fit": 3.59745691563159,
+     "geomean_all_other": 5.823957043736902
+    },
+    "Nile Delta (Nubian)": {
+     "single_factor": 3.2170293240740957,
+     "field_loo": 3.347127330010121,
+     "geomean_other_fit": 3.3481424626211287,
+     "geomean_all_other": 5.424048373428469
+    },
+    "Mexico Valley": {
+     "single_factor": 2.107708867496821,
+     "field_loo": 2.12590226567131,
+     "geomean_other_fit": 2.1234059981908406,
+     "geomean_all_other": 3.454905694444143
+    },
+    "Arabian Saq": {
+     "single_factor": 4.32634978065137,
+     "field_loo": 3.6800594058987994,
+     "geomean_other_fit": 4.6064670545339,
+     "geomean_all_other": 7.439914371382574
+    },
+    "Bengal Delta": {
+     "single_factor": 4.292632244966675,
+     "field_loo": 5.047577935924281,
+     "geomean_other_fit": 5.047552309951054,
+     "geomean_all_other": 3.0329626535801
+    },
+    "Tehran basin": {
+     "single_factor": 1.3256658403573554,
+     "field_loo": 1.221403287165583,
+     "geomean_other_fit": 1.424092380914623,
+     "geomean_all_other": 1.1546274101835996
+    },
+    "Bangkok basin": {
+     "single_factor": 1.25201773811528,
+     "field_loo": 1.4309127033832962,
+     "geomean_other_fit": 1.339075526429504,
+     "geomean_all_other": 1.227214145374092
+    },
+    "Mekong Delta": {
+     "single_factor": 4.492747849137961,
+     "field_loo": 4.830585765654797,
+     "geomean_other_fit": 4.797546434388137,
+     "geomean_all_other": 7.7455283473432575
+    },
+    "Houston Galveston": {
+     "single_factor": 1.1707178849909112,
+     "field_loo": 1.2454822266932402,
+     "geomean_other_fit": 1.2456725758607288,
+     "geomean_all_other": 1.3183249249200406
+    },
+    "Gulf Coastal Plain (incl. Mississippi Embayment)": {
+     "single_factor": 8.504271428707563,
+     "field_loo": 10.537354713622586,
+     "geomean_other_fit": 10.539833552778747,
+     "geomean_all_other": 6.2889004590535125
+    },
+    "Tigris-Euphrates": {
+     "single_factor": 45.072638572150076,
+     "field_loo": null,
+     "geomean_other_fit": null,
+     "geomean_all_other": null
+    },
+    "Colorado River basin": {
+     "single_factor": 33.38713968307413,
+     "field_loo": null,
+     "geomean_other_fit": null,
+     "geomean_all_other": null
+    },
+    "Murray-Darling Basin (drought)": {
+     "single_factor": 2.50403547623056,
+     "field_loo": 2.8248246770964593,
+     "geomean_other_fit": 2.8248228782492877,
+     "geomean_all_other": 1.7067830040394127
+    }
+   },
+   "max_relative_difference_to_stored_loo": 0.0
+  },
+  "gulf_9.48": {
+   "loo_predicted_alpha": {
+    "Central Valley": 11.13455560780556,
+    "Iran Central Plateau": 15.27677487957229,
+    "North China Plain": 10.226139940037973,
+    "Indo-Gangetic Plain": 10.384208976671614,
+    "Nile Delta (Nubian)": 10.25455266193158,
+    "Mexico Valley": 10.588831194763845,
+    "Arabian Saq": 13.366605640367418,
+    "Bengal Delta": 12.5460213653342,
+    "Tehran basin": 10.302816534612905,
+    "Bangkok basin": 11.870295044093252,
+    "Mekong Delta": 9.89855870653874,
+    "Houston Galveston": 11.35254788091538,
+    "Gulf Coastal Plain (incl. Mississippi Embayment)": 11.169595996439941,
+    "Murray-Darling Basin (drought)": 12.036479300698753
+   },
+   "alpha_used": {
+    "Central Valley": 9.9,
+    "Iran Central Plateau": 1.5,
+    "North China Plain": 37.0,
+    "Indo-Gangetic Plain": 31.0,
+    "Nile Delta (Nubian)": 29.0,
+    "Mexico Valley": 19.0,
+    "Arabian Saq": 39.0,
+    "Bengal Delta": 2.1,
+    "Tehran basin": 6.8,
+    "Bangkok basin": 7.2,
+    "Mekong Delta": 40.5,
+    "Houston Galveston": 7.7,
+    "Gulf Coastal Plain (incl. Mississippi Embayment)": 9.483749999999999,
+    "Tigris-Euphrates": 0.2,
+    "Colorado River basin": 0.27,
+    "Murray-Darling Basin (drought)": 3.6
+   },
+   "n_basins_field_beats_single_factor": 6,
+   "n_basins_field_beats_geomean_of_others_in_fit": 8,
+   "groups": {
+    "A_direct_InSAR_volume": {
+     "single_factor_all_members": {
+      "n": 2,
+      "geomean": 2.569046515733026,
+      "median": 3.553956197482423
+     },
+     "single_factor_fit_members": {
+      "n": 2,
+      "geomean": 2.569046515733026,
+      "median": 3.553956197482423
+     },
+     "field_loo": {
+      "n": 2,
+      "geomean": 3.384457437825573,
+      "median": 5.654609586514276
+     },
+     "geomean_of_other_fit_basins": {
+      "n": 2,
+      "geomean": 3.107150603433066,
+      "median": 4.854051266596409
+     },
+     "geomean_of_all_other_basins": {
+      "n": 2,
+      "geomean": 2.7358362454245575,
+      "median": 3.257442860492118
+     }
+    },
+    "C_InSAR_rate_literature": {
+     "single_factor_all_members": {
+      "n": 4,
+      "geomean": 1.718906331789263,
+      "median": 1.2888417892363178
+     },
+     "single_factor_fit_members": {
+      "n": 4,
+      "geomean": 1.718906331789263,
+      "median": 1.2888417892363178
+     },
+     "field_loo": {
+      "n": 4,
+      "geomean": 1.9702232376591118,
+      "median": 1.5818860840384705
+     },
+     "geomean_of_other_fit_basins": {
+      "n": 4,
+      "geomean": 1.998915504253042,
+      "median": 1.6352456052778508
+     },
+     "geomean_of_all_other_basins": {
+      "n": 4,
+      "geomean": 1.6871959554908071,
+      "median": 1.0997774807894303
+     }
+    },
+    "B_depletion_x_0.15_with_Murray-Darling": {
+     "single_factor_all_members": {
+      "n": 10,
+      "geomean": 4.839447924062205,
+      "median": 3.7716895523627327
+     },
+     "single_factor_fit_members": {
+      "n": 8,
+      "geomean": 2.8761282743756666,
+      "median": 3.327961369731823
+     },
+     "field_loo": {
+      "n": 8,
+      "geomean": 2.7985379956860443,
+      "median": 2.9515105366942125
+     },
+     "geomean_of_other_fit_basins": {
+      "n": 8,
+      "geomean": 2.913702273951844,
+      "median": 3.1914401912306345
+     },
+     "geomean_of_all_other_basins": {
+      "n": 8,
+      "geomean": 3.5825486260415125,
+      "median": 4.0984315656119765
+     }
+    },
+    "all_14_in_fit": {
+     "single_factor_all_members": {
+      "n": 14,
+      "geomean": 2.4430362650802286,
+      "median": 2.860532400152328
+     },
+     "single_factor_fit_members": {
+      "n": 14,
+      "geomean": 2.4430362650802286,
+      "median": 2.860532400152328
+     },
+     "field_loo": {
+      "n": 14,
+      "geomean": 2.6012244237965594,
+      "median": 2.872865626706324
+     },
+     "geomean_of_other_fit_basins": {
+      "n": 14,
+      "geomean": 2.6404380422112252,
+      "median": 2.9340940035726737
+     },
+     "geomean_of_all_other_basins": {
+      "n": 14,
+      "geomean": 2.7798865678368694,
+      "median": 3.247681011404966
+     }
+    },
+    "all_16": {
+     "single_factor_all_members": {
+      "n": 16,
+      "geomean": 3.451691212314685,
+      "median": 3.327961369731823
+     },
+     "single_factor_fit_members": {
+      "n": 14,
+      "geomean": 2.4430362650802286,
+      "median": 2.860532400152328
+     },
+     "field_loo": {
+      "n": 14,
+      "geomean": 2.6012244237965594,
+      "median": 2.872865626706324
+     },
+     "geomean_of_other_fit_basins": {
+      "n": 14,
+      "geomean": 2.6404380422112252,
+      "median": 2.9340940035726737
+     },
+     "geomean_of_all_other_basins": {
+      "n": 14,
+      "geomean": 2.7798865678368694,
+      "median": 3.247681011404966
+     }
+    }
+   },
+   "per_basin": {
+    "Central Valley": {
+     "single_factor": 1.0982272520115017,
+     "field_loo": 1.1247025866470262,
+     "geomean_other_fit": 1.1247847400081394,
+     "geomean_all_other": 1.4893551851795122
+    },
+    "Iran Central Plateau": {
+     "single_factor": 6.009685142953344,
+     "field_loo": 10.184516586381527,
+     "geomean_other_fit": 8.583317793184678,
+     "geomean_all_other": 5.025530535804724
+    },
+    "North China Plain": {
+     "single_factor": 4.104485689335915,
+     "field_loo": 3.6181785323644426,
+     "geomean_other_fit": 3.6773984868158,
+     "geomean_all_other": 6.077653175150056
+    },
+    "Indo-Gangetic Plain": {
+     "single_factor": 3.4388934153895505,
+     "field_loo": 2.9853020167103996,
+     "geomean_other_fit": 3.0394142217056723,
+     "geomean_all_other": 5.032377527049102
+    },
+    "Nile Delta (Nubian)": {
+     "single_factor": 3.2170293240740957,
+     "field_loo": 2.8280121967346226,
+     "geomean_other_fit": 2.828773785439675,
+     "geomean_all_other": 4.686823569453124
+    },
+    "Mexico Valley": {
+     "single_factor": 2.107708867496821,
+     "field_loo": 1.7943434596818828,
+     "geomean_other_fit": 1.7940202039148776,
+     "geomean_all_other": 2.9853224610391034
+    },
+    "Arabian Saq": {
+     "single_factor": 4.32634978065137,
+     "field_loo": 2.917719056678026,
+     "geomean_other_fit": 3.891905255774521,
+     "geomean_all_other": 6.4286974654077955
+    },
+    "Bengal Delta": {
+     "single_factor": 4.292632244966675,
+     "field_loo": 5.974295888254381,
+     "geomean_other_fit": 5.974293281504562,
+     "geomean_all_other": 3.510039561770829
+    },
+    "Tehran basin": {
+     "single_factor": 1.3256658403573554,
+     "field_loo": 1.515120078619545,
+     "geomean_other_fit": 1.6855586670725509,
+     "geomean_all_other": 1.0023123593464482
+    },
+    "Bangkok basin": {
+     "single_factor": 1.25201773811528,
+     "field_loo": 1.6486520894573962,
+     "geomean_other_fit": 1.5849325434831505,
+     "geomean_all_other": 1.0604138800609502
+    },
+    "Mekong Delta": {
+     "single_factor": 4.492747849137961,
+     "field_loo": 4.091504753439176,
+     "geomean_other_fit": 4.053344127239561,
+     "geomean_all_other": 6.692773057488374
+    },
+    "Houston Galveston": {
+     "single_factor": 1.1707178849909112,
+     "field_loo": 1.4743568676513479,
+     "geomean_other_fit": 1.474380619344468,
+     "geomean_all_other": 1.1391410815179104
+    },
+    "Gulf Coastal Plain (incl. Mississippi Embayment)": {
+     "single_factor": 1.0520517880064726,
+     "field_loo": 1.1777615391000336,
+     "geomean_other_fit": 1.1780385992825069,
+     "geomean_all_other": 1.4226547264528773
+    },
+    "Tigris-Euphrates": {
+     "single_factor": 45.072638572150076,
+     "field_loo": null,
+     "geomean_other_fit": null,
+     "geomean_all_other": null
+    },
+    "Colorado River basin": {
+     "single_factor": 33.38713968307413,
+     "field_loo": null,
+     "geomean_other_fit": null,
+     "geomean_all_other": null
+    },
+    "Murray-Darling Basin (drought)": {
+     "single_factor": 2.50403547623056,
+     "field_loo": 3.34346647241632,
+     "geomean_other_fit": 3.3434661607555967,
+     "geomean_all_other": 1.9752554026554807
+    }
+   }
+  },
+  "type_A_predict_each_from_other": {
+   "factor_error_stored_alpha": 6.6000000000000005,
+   "factor_error_recomputed_alpha": 6.992481203007518,
+   "basins": [
+    "Central Valley",
+    "Iran Central Plateau"
+   ]
+  }
+ },
+ "loo_refit_iran_gulf_variants": {
+  "note": "Iran corrected = 9.0145 x 1.737 / 1.197 (reference volume corrected for a raster stored at one tenth); the anchor table is not edited; Iran 'stored' is the table value 1.5",
+  "variants": {
+   "iran_stored_gulf_stored": {
+    "alpha_values": {
+     "Iran Central Plateau": 1.5,
+     "Gulf Coastal Plain (incl. Mississippi Embayment)": 1.06
+    },
+    "benchmarks": {
+     "alpha_used": {
+      "Central Valley": 9.9,
+      "Iran Central Plateau": 1.5,
+      "North China Plain": 37.0,
+      "Indo-Gangetic Plain": 31.0,
+      "Nile Delta (Nubian)": 29.0,
+      "Mexico Valley": 19.0,
+      "Arabian Saq": 39.0,
+      "Bengal Delta": 2.1,
+      "Tehran basin": 6.8,
+      "Bangkok basin": 7.2,
+      "Mekong Delta": 40.5,
+      "Houston Galveston": 7.7,
+      "Gulf Coastal Plain (incl. Mississippi Embayment)": 1.06,
+      "Tigris-Euphrates": 0.2,
+      "Colorado River basin": 0.27,
+      "Murray-Darling Basin (drought)": 3.6
+     },
+     "n_basins_field_beats_single_factor": 3,
+     "n_basins_field_beats_geomean_of_others_in_fit": 7,
+     "groups": {
+      "A_direct_InSAR_volume": {
+       "single_factor_all_members": {
+        "n": 2,
+        "geomean": 2.569046515733026,
+        "median": 3.553956197482423
+       },
+       "single_factor_fit_members": {
+        "n": 2,
+        "geomean": 2.569046515733026,
+        "median": 3.553956197482423
+       },
+       "field_loo": {
+        "n": 2,
+        "geomean": 3.2867478654720887,
+        "median": 5.5929572111849115
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 2,
+        "geomean": 2.7624402189263173,
+        "median": 4.152076623600119
+       },
+       "geomean_of_all_other_basins": {
+        "n": 2,
+        "geomean": 2.7358362454245566,
+        "median": 3.0330490877001344
+       }
+      },
+      "C_InSAR_rate_literature": {
+       "single_factor_all_members": {
+        "n": 4,
+        "geomean": 1.718906331789263,
+        "median": 1.2888417892363178
+       },
+       "single_factor_fit_members": {
+        "n": 4,
+        "geomean": 1.718906331789263,
+        "median": 1.2888417892363178
+       },
+       "field_loo": {
+        "n": 4,
+        "geomean": 1.8007457102571158,
+        "median": 1.3381974650382682
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 4,
+        "geomean": 1.8373486790435158,
+        "median": 1.3815839536720635
+       },
+       "geomean_of_all_other_basins": {
+        "n": 4,
+        "geomean": 1.9503337296281784,
+        "median": 1.2727695351470663
+       }
+      },
+      "B_depletion_x_0.15_with_Murray-Darling": {
+       "single_factor_all_members": {
+        "n": 10,
+        "geomean": 5.964249740267456,
+        "median": 4.198558967151294
+       },
+       "single_factor_fit_members": {
+        "n": 8,
+        "geomean": 3.734721749397028,
+        "median": 3.7716895523627327
+       },
+       "field_loo": {
+        "n": 8,
+        "geomean": 3.940542810001694,
+        "median": 3.5850862358918185
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 8,
+        "geomean": 4.081845789142165,
+        "median": 3.9750166589193237
+       },
+       "geomean_of_all_other_basins": {
+        "n": 8,
+        "geomean": 4.556887960782881,
+        "median": 5.624002708582685
+       }
+      },
+      "all_14_in_fit": {
+       "single_factor_all_members": {
+        "n": 14,
+        "geomean": 2.8363412741432783,
+        "median": 3.327961369731823
+       },
+       "single_factor_fit_members": {
+        "n": 14,
+        "geomean": 2.8363412741432783,
+        "median": 3.327961369731823
+       },
+       "field_loo": {
+        "n": 14,
+        "geomean": 3.0699260185252295,
+        "median": 3.418620197947479
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 14,
+        "geomean": 3.0731662890792393,
+        "median": 3.4727996891263593
+       },
+       "geomean_of_all_other_basins": {
+        "n": 14,
+        "geomean": 3.3243873697444344,
+        "median": 3.8986885500231456
+       }
+      },
+      "all_16": {
+       "single_factor_all_members": {
+        "n": 16,
+        "geomean": 3.933298771920879,
+        "median": 3.7716895523627327
+       },
+       "single_factor_fit_members": {
+        "n": 14,
+        "geomean": 2.8363412741432783,
+        "median": 3.327961369731823
+       },
+       "field_loo": {
+        "n": 14,
+        "geomean": 3.0699260185252295,
+        "median": 3.418620197947479
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 14,
+        "geomean": 3.0731662890792393,
+        "median": 3.4727996891263593
+       },
+       "geomean_of_all_other_basins": {
+        "n": 14,
+        "geomean": 3.3243873697444344,
+        "median": 3.8986885500231456
+       }
+      }
+     },
+     "per_basin": {
+      "Central Valley": {
+       "single_factor": 1.0982272520115017,
+       "field_loo": 1.0676440910837213,
+       "geomean_other_fit": 1.0522920625209324,
+       "geomean_all_other": 1.723626769798121
+      },
+      "Iran Central Plateau": {
+       "single_factor": 6.009685142953344,
+       "field_loo": 10.118270331286102,
+       "geomean_other_fit": 7.251861184679306,
+       "geomean_all_other": 4.342471405602148
+      },
+      "North China Plain": {
+       "single_factor": 4.104485689335915,
+       "field_loo": 4.233820233499396,
+       "geomean_other_fit": 4.352576402207057,
+       "geomean_all_other": 7.033651753778639
+      },
+      "Indo-Gangetic Plain": {
+       "single_factor": 3.4388934153895505,
+       "field_loo": 3.490113065884837,
+       "geomean_other_fit": 3.59745691563159,
+       "geomean_all_other": 5.823957043736902
+      },
+      "Nile Delta (Nubian)": {
+       "single_factor": 3.2170293240740957,
+       "field_loo": 3.347127330010121,
+       "geomean_other_fit": 3.3481424626211287,
+       "geomean_all_other": 5.424048373428469
+      },
+      "Mexico Valley": {
+       "single_factor": 2.107708867496821,
+       "field_loo": 2.12590226567131,
+       "geomean_other_fit": 2.1234059981908406,
+       "geomean_all_other": 3.454905694444143
+      },
+      "Arabian Saq": {
+       "single_factor": 4.32634978065137,
+       "field_loo": 3.6800594058987994,
+       "geomean_other_fit": 4.6064670545339,
+       "geomean_all_other": 7.439914371382574
+      },
+      "Bengal Delta": {
+       "single_factor": 4.292632244966675,
+       "field_loo": 5.047577935924281,
+       "geomean_other_fit": 5.047552309951054,
+       "geomean_all_other": 3.0329626535801
+      },
+      "Tehran basin": {
+       "single_factor": 1.3256658403573554,
+       "field_loo": 1.221403287165583,
+       "geomean_other_fit": 1.424092380914623,
+       "geomean_all_other": 1.1546274101835996
+      },
+      "Bangkok basin": {
+       "single_factor": 1.25201773811528,
+       "field_loo": 1.4309127033832962,
+       "geomean_other_fit": 1.339075526429504,
+       "geomean_all_other": 1.227214145374092
+      },
+      "Mekong Delta": {
+       "single_factor": 4.492747849137961,
+       "field_loo": 4.830585765654797,
+       "geomean_other_fit": 4.797546434388137,
+       "geomean_all_other": 7.7455283473432575
+      },
+      "Houston Galveston": {
+       "single_factor": 1.1707178849909112,
+       "field_loo": 1.2454822266932402,
+       "geomean_other_fit": 1.2456725758607288,
+       "geomean_all_other": 1.3183249249200406
+      },
+      "Gulf Coastal Plain (incl. Mississippi Embayment)": {
+       "single_factor": 8.504271428707563,
+       "field_loo": 10.537354713622586,
+       "geomean_other_fit": 10.539833552778747,
+       "geomean_all_other": 6.2889004590535125
+      },
+      "Tigris-Euphrates": {
+       "single_factor": 45.072638572150076,
+       "field_loo": null,
+       "geomean_other_fit": null,
+       "geomean_all_other": null
+      },
+      "Colorado River basin": {
+       "single_factor": 33.38713968307413,
+       "field_loo": null,
+       "geomean_other_fit": null,
+       "geomean_all_other": null
+      },
+      "Murray-Darling Basin (drought)": {
+       "single_factor": 2.50403547623056,
+       "field_loo": 2.8248246770964593,
+       "geomean_other_fit": 2.8248228782492877,
+       "geomean_all_other": 1.7067830040394127
+      }
+     }
+    },
+    "regional_factors": {
+     "fit_14": {
+      "min": 1.06,
+      "max": 40.5,
+      "geomean": 9.442349338486013
+     },
+     "all_16": {
+      "min": 0.2,
+      "max": 40.5,
+      "geomean": 5.942506507300678
+     }
+    },
+    "type_A_single_factor_error": {
+     "Central Valley": 1.0982272520115017,
+     "Iran Central Plateau": 6.009685142953344
+    },
+    "type_A_predict_each_from_other": 6.6000000000000005
+   },
+   "iran_stored_gulf_corrected": {
+    "alpha_values": {
+     "Iran Central Plateau": 1.5,
+     "Gulf Coastal Plain (incl. Mississippi Embayment)": 9.483749999999999
+    },
+    "benchmarks": {
+     "alpha_used": {
+      "Central Valley": 9.9,
+      "Iran Central Plateau": 1.5,
+      "North China Plain": 37.0,
+      "Indo-Gangetic Plain": 31.0,
+      "Nile Delta (Nubian)": 29.0,
+      "Mexico Valley": 19.0,
+      "Arabian Saq": 39.0,
+      "Bengal Delta": 2.1,
+      "Tehran basin": 6.8,
+      "Bangkok basin": 7.2,
+      "Mekong Delta": 40.5,
+      "Houston Galveston": 7.7,
+      "Gulf Coastal Plain (incl. Mississippi Embayment)": 9.483749999999999,
+      "Tigris-Euphrates": 0.2,
+      "Colorado River basin": 0.27,
+      "Murray-Darling Basin (drought)": 3.6
+     },
+     "n_basins_field_beats_single_factor": 6,
+     "n_basins_field_beats_geomean_of_others_in_fit": 8,
+     "groups": {
+      "A_direct_InSAR_volume": {
+       "single_factor_all_members": {
+        "n": 2,
+        "geomean": 2.569046515733026,
+        "median": 3.553956197482423
+       },
+       "single_factor_fit_members": {
+        "n": 2,
+        "geomean": 2.569046515733026,
+        "median": 3.553956197482423
+       },
+       "field_loo": {
+        "n": 2,
+        "geomean": 3.384457437825573,
+        "median": 5.654609586514276
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 2,
+        "geomean": 3.107150603433066,
+        "median": 4.854051266596409
+       },
+       "geomean_of_all_other_basins": {
+        "n": 2,
+        "geomean": 2.7358362454245575,
+        "median": 3.257442860492118
+       }
+      },
+      "C_InSAR_rate_literature": {
+       "single_factor_all_members": {
+        "n": 4,
+        "geomean": 1.718906331789263,
+        "median": 1.2888417892363178
+       },
+       "single_factor_fit_members": {
+        "n": 4,
+        "geomean": 1.718906331789263,
+        "median": 1.2888417892363178
+       },
+       "field_loo": {
+        "n": 4,
+        "geomean": 1.9702232376591118,
+        "median": 1.5818860840384705
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 4,
+        "geomean": 1.998915504253042,
+        "median": 1.6352456052778508
+       },
+       "geomean_of_all_other_basins": {
+        "n": 4,
+        "geomean": 1.6871959554908071,
+        "median": 1.0997774807894303
+       }
+      },
+      "B_depletion_x_0.15_with_Murray-Darling": {
+       "single_factor_all_members": {
+        "n": 10,
+        "geomean": 4.839447924062205,
+        "median": 3.7716895523627327
+       },
+       "single_factor_fit_members": {
+        "n": 8,
+        "geomean": 2.8761282743756666,
+        "median": 3.327961369731823
+       },
+       "field_loo": {
+        "n": 8,
+        "geomean": 2.7985379956860443,
+        "median": 2.9515105366942125
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 8,
+        "geomean": 2.913702273951844,
+        "median": 3.1914401912306345
+       },
+       "geomean_of_all_other_basins": {
+        "n": 8,
+        "geomean": 3.5825486260415125,
+        "median": 4.0984315656119765
+       }
+      },
+      "all_14_in_fit": {
+       "single_factor_all_members": {
+        "n": 14,
+        "geomean": 2.4430362650802286,
+        "median": 2.860532400152328
+       },
+       "single_factor_fit_members": {
+        "n": 14,
+        "geomean": 2.4430362650802286,
+        "median": 2.860532400152328
+       },
+       "field_loo": {
+        "n": 14,
+        "geomean": 2.6012244237965594,
+        "median": 2.872865626706324
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 14,
+        "geomean": 2.6404380422112252,
+        "median": 2.9340940035726737
+       },
+       "geomean_of_all_other_basins": {
+        "n": 14,
+        "geomean": 2.7798865678368694,
+        "median": 3.247681011404966
+       }
+      },
+      "all_16": {
+       "single_factor_all_members": {
+        "n": 16,
+        "geomean": 3.451691212314685,
+        "median": 3.327961369731823
+       },
+       "single_factor_fit_members": {
+        "n": 14,
+        "geomean": 2.4430362650802286,
+        "median": 2.860532400152328
+       },
+       "field_loo": {
+        "n": 14,
+        "geomean": 2.6012244237965594,
+        "median": 2.872865626706324
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 14,
+        "geomean": 2.6404380422112252,
+        "median": 2.9340940035726737
+       },
+       "geomean_of_all_other_basins": {
+        "n": 14,
+        "geomean": 2.7798865678368694,
+        "median": 3.247681011404966
+       }
+      }
+     },
+     "per_basin": {
+      "Central Valley": {
+       "single_factor": 1.0982272520115017,
+       "field_loo": 1.1247025866470262,
+       "geomean_other_fit": 1.1247847400081394,
+       "geomean_all_other": 1.4893551851795122
+      },
+      "Iran Central Plateau": {
+       "single_factor": 6.009685142953344,
+       "field_loo": 10.184516586381527,
+       "geomean_other_fit": 8.583317793184678,
+       "geomean_all_other": 5.025530535804724
+      },
+      "North China Plain": {
+       "single_factor": 4.104485689335915,
+       "field_loo": 3.6181785323644426,
+       "geomean_other_fit": 3.6773984868158,
+       "geomean_all_other": 6.077653175150056
+      },
+      "Indo-Gangetic Plain": {
+       "single_factor": 3.4388934153895505,
+       "field_loo": 2.9853020167103996,
+       "geomean_other_fit": 3.0394142217056723,
+       "geomean_all_other": 5.032377527049102
+      },
+      "Nile Delta (Nubian)": {
+       "single_factor": 3.2170293240740957,
+       "field_loo": 2.8280121967346226,
+       "geomean_other_fit": 2.828773785439675,
+       "geomean_all_other": 4.686823569453124
+      },
+      "Mexico Valley": {
+       "single_factor": 2.107708867496821,
+       "field_loo": 1.7943434596818828,
+       "geomean_other_fit": 1.7940202039148776,
+       "geomean_all_other": 2.9853224610391034
+      },
+      "Arabian Saq": {
+       "single_factor": 4.32634978065137,
+       "field_loo": 2.917719056678026,
+       "geomean_other_fit": 3.891905255774521,
+       "geomean_all_other": 6.4286974654077955
+      },
+      "Bengal Delta": {
+       "single_factor": 4.292632244966675,
+       "field_loo": 5.974295888254381,
+       "geomean_other_fit": 5.974293281504562,
+       "geomean_all_other": 3.510039561770829
+      },
+      "Tehran basin": {
+       "single_factor": 1.3256658403573554,
+       "field_loo": 1.515120078619545,
+       "geomean_other_fit": 1.6855586670725509,
+       "geomean_all_other": 1.0023123593464482
+      },
+      "Bangkok basin": {
+       "single_factor": 1.25201773811528,
+       "field_loo": 1.6486520894573962,
+       "geomean_other_fit": 1.5849325434831505,
+       "geomean_all_other": 1.0604138800609502
+      },
+      "Mekong Delta": {
+       "single_factor": 4.492747849137961,
+       "field_loo": 4.091504753439176,
+       "geomean_other_fit": 4.053344127239561,
+       "geomean_all_other": 6.692773057488374
+      },
+      "Houston Galveston": {
+       "single_factor": 1.1707178849909112,
+       "field_loo": 1.4743568676513479,
+       "geomean_other_fit": 1.474380619344468,
+       "geomean_all_other": 1.1391410815179104
+      },
+      "Gulf Coastal Plain (incl. Mississippi Embayment)": {
+       "single_factor": 1.0520517880064726,
+       "field_loo": 1.1777615391000336,
+       "geomean_other_fit": 1.1780385992825069,
+       "geomean_all_other": 1.4226547264528773
+      },
+      "Tigris-Euphrates": {
+       "single_factor": 45.072638572150076,
+       "field_loo": null,
+       "geomean_other_fit": null,
+       "geomean_all_other": null
+      },
+      "Colorado River basin": {
+       "single_factor": 33.38713968307413,
+       "field_loo": null,
+       "geomean_other_fit": null,
+       "geomean_all_other": null
+      },
+      "Murray-Darling Basin (drought)": {
+       "single_factor": 2.50403547623056,
+       "field_loo": 3.34346647241632,
+       "geomean_other_fit": 3.3434661607555967,
+       "geomean_all_other": 1.9752554026554807
+      }
+     }
+    },
+    "regional_factors": {
+     "fit_14": {
+      "min": 1.5,
+      "max": 40.5,
+      "geomean": 11.042230151303375
+     },
+     "all_16": {
+      "min": 0.2,
+      "max": 40.5,
+      "geomean": 6.814740226481141
+     }
+    },
+    "type_A_single_factor_error": {
+     "Central Valley": 1.0982272520115017,
+     "Iran Central Plateau": 6.009685142953344
+    },
+    "type_A_predict_each_from_other": 6.6000000000000005
+   },
+   "iran_corrected_gulf_stored": {
+    "alpha_values": {
+     "Iran Central Plateau": 13.081231946503708,
+     "Gulf Coastal Plain (incl. Mississippi Embayment)": 1.06
+    },
+    "benchmarks": {
+     "alpha_used": {
+      "Central Valley": 9.9,
+      "Iran Central Plateau": 13.081231946503708,
+      "North China Plain": 37.0,
+      "Indo-Gangetic Plain": 31.0,
+      "Nile Delta (Nubian)": 29.0,
+      "Mexico Valley": 19.0,
+      "Arabian Saq": 39.0,
+      "Bengal Delta": 2.1,
+      "Tehran basin": 6.8,
+      "Bangkok basin": 7.2,
+      "Mekong Delta": 40.5,
+      "Houston Galveston": 7.7,
+      "Gulf Coastal Plain (incl. Mississippi Embayment)": 1.06,
+      "Tigris-Euphrates": 0.2,
+      "Colorado River basin": 0.27,
+      "Murray-Darling Basin (drought)": 3.6
+     },
+     "n_basins_field_beats_single_factor": 6,
+     "n_basins_field_beats_geomean_of_others_in_fit": 7,
+     "groups": {
+      "A_direct_InSAR_volume": {
+       "single_factor_all_members": {
+        "n": 2,
+        "geomean": 1.2624056866081521,
+        "median": 1.274677535780187
+       },
+       "single_factor_fit_members": {
+        "n": 2,
+        "geomean": 1.2624056866081521,
+        "median": 1.274677535780187
+       },
+       "field_loo": {
+        "n": 2,
+        "geomean": 1.1862892359302757,
+        "median": 1.1865815952332948
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 2,
+        "geomean": 1.1618795006070066,
+        "median": 1.1625676816329782
+       },
+       "geomean_of_all_other_basins": {
+        "n": 2,
+        "geomean": 1.730931623080615,
+        "median": 1.7500805825816674
+       }
+      },
+      "C_InSAR_rate_literature": {
+       "single_factor_all_members": {
+        "n": 4,
+        "geomean": 1.718906331789263,
+        "median": 1.2888417892363178
+       },
+       "single_factor_fit_members": {
+        "n": 4,
+        "geomean": 1.718906331789263,
+        "median": 1.2888417892363178
+       },
+       "field_loo": {
+        "n": 4,
+        "geomean": 2.4737037948346146,
+        "median": 2.41704249534281
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 4,
+        "geomean": 1.9969485034271373,
+        "median": 1.6320289141649753
+       },
+       "geomean_of_all_other_basins": {
+        "n": 4,
+        "geomean": 1.6886361686889606,
+        "median": 1.1016558518972923
+       }
+      },
+      "B_depletion_x_0.15_with_Murray-Darling": {
+       "single_factor_all_members": {
+        "n": 10,
+        "geomean": 5.964249740267456,
+        "median": 4.198558967151294
+       },
+       "single_factor_fit_members": {
+        "n": 8,
+        "geomean": 3.734721749397028,
+        "median": 3.7716895523627327
+       },
+       "field_loo": {
+        "n": 8,
+        "geomean": 2.9724864699501454,
+        "median": 2.6542943503856185
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 8,
+        "geomean": 3.9153352205282026,
+        "median": 3.510767891707401
+       },
+       "geomean_of_all_other_basins": {
+        "n": 8,
+        "geomean": 4.395339179691664,
+        "median": 4.8679005302247695
+       }
+      },
+      "all_14_in_fit": {
+       "single_factor_all_members": {
+        "n": 14,
+        "geomean": 2.5625752306209786,
+        "median": 2.860532400152328
+       },
+       "single_factor_fit_members": {
+        "n": 14,
+        "geomean": 2.5625752306209786,
+        "median": 2.860532400152328
+       },
+       "field_loo": {
+        "n": 14,
+        "geomean": 2.4736481864059483,
+        "median": 2.28070114063281
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 14,
+        "geomean": 2.7155196291055637,
+        "median": 2.9398770347577936
+       },
+       "geomean_of_all_other_basins": {
+        "n": 14,
+        "geomean": 2.9273491422458617,
+        "median": 3.2472380255101982
+       }
+      },
+      "all_16": {
+       "single_factor_all_members": {
+        "n": 16,
+        "geomean": 3.5990286869020167,
+        "median": 3.327961369731823
+       },
+       "single_factor_fit_members": {
+        "n": 14,
+        "geomean": 2.5625752306209786,
+        "median": 2.860532400152328
+       },
+       "field_loo": {
+        "n": 14,
+        "geomean": 2.4736481864059483,
+        "median": 2.28070114063281
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 14,
+        "geomean": 2.7155196291055637,
+        "median": 2.9398770347577936
+       },
+       "geomean_of_all_other_basins": {
+        "n": 14,
+        "geomean": 2.9273491422458617,
+        "median": 3.2472380255101982
+       }
+      }
+     },
+     "per_basin": {
+      "Central Valley": {
+       "single_factor": 1.0982272520115017,
+       "field_loo": 1.2129203663199157,
+       "geomean_other_fit": 1.1225721763018652,
+       "geomean_all_other": 1.4918989377095038
+      },
+      "Iran Central Plateau": {
+       "single_factor": 1.4511278195488722,
+       "field_loo": 1.1602428241466738,
+       "geomean_other_fit": 1.2025631869640914,
+       "geomean_all_other": 2.008262227453831
+      },
+      "North China Plain": {
+       "single_factor": 4.104485689335915,
+       "field_loo": 2.969584010502659,
+       "geomean_other_fit": 3.6846465538864077,
+       "geomean_all_other": 6.088033536929798
+      },
+      "Indo-Gangetic Plain": {
+       "single_factor": 3.4388934153895505,
+       "field_loo": 2.339004690268578,
+       "geomean_other_fit": 3.045404836596408,
+       "geomean_all_other": 5.0409726044313725
+      },
+      "Nile Delta (Nubian)": {
+       "single_factor": 3.2170293240740957,
+       "field_loo": 1.0264873966304444,
+       "geomean_other_fit": 2.834349232919179,
+       "geomean_all_other": 4.6948284560181675
+      },
+      "Mexico Valley": {
+       "single_factor": 2.107708867496821,
+       "field_loo": 1.9988489334341917,
+       "geomean_other_fit": 1.797556176100275,
+       "geomean_all_other": 2.9904212592563963
+      },
+      "Arabian Saq": {
+       "single_factor": 4.32634978065137,
+       "field_loo": 1.7365794864321755,
+       "geomean_other_fit": 3.8995761107083666,
+       "geomean_all_other": 6.439677395249183
+      },
+      "Bengal Delta": {
+       "single_factor": 4.292632244966675,
+       "field_loo": 5.9694356475258,
+       "geomean_other_fit": 5.962541251080327,
+       "geomean_all_other": 3.504054791764
+      },
+      "Tehran basin": {
+       "single_factor": 1.3256658403573554,
+       "field_loo": 2.2223975909970415,
+       "geomean_other_fit": 1.682243005151734,
+       "geomean_all_other": 1.0006033732110713
+      },
+      "Bangkok basin": {
+       "single_factor": 1.25201773811528,
+       "field_loo": 2.6116873996885785,
+       "geomean_other_fit": 1.5818148231782168,
+       "geomean_all_other": 1.0622250198864833
+      },
+      "Mekong Delta": {
+       "single_factor": 4.492747849137961,
+       "field_loo": 4.64173236765999,
+       "geomean_other_fit": 4.061333174442309,
+       "geomean_all_other": 6.704204016716269
+      },
+      "Houston Galveston": {
+       "single_factor": 1.1707178849909112,
+       "field_loo": 1.3898493665147904,
+       "geomean_other_fit": 1.4714803656945372,
+       "geomean_all_other": 1.141086683908101
+      },
+      "Gulf Coastal Plain (incl. Mississippi Embayment)": {
+       "single_factor": 8.504271428707563,
+       "field_loo": 12.318272690676821,
+       "geomean_other_fit": 12.450429134546837,
+       "geomean_all_other": 7.265718146071227
+      },
+      "Tigris-Euphrates": {
+       "single_factor": 45.072638572150076,
+       "field_loo": null,
+       "geomean_other_fit": null,
+       "geomean_all_other": null
+      },
+      "Colorado River basin": {
+       "single_factor": 33.38713968307413,
+       "field_loo": null,
+       "geomean_other_fit": null,
+       "geomean_all_other": null
+      },
+      "Murray-Darling Basin (drought)": {
+       "single_factor": 2.50403547623056,
+       "field_loo": 3.3490453912615217,
+       "geomean_other_fit": 3.3368892295283943,
+       "geomean_all_other": 1.9718875063450265
+      }
+     }
+    },
+    "regional_factors": {
+     "fit_14": {
+      "min": 1.06,
+      "max": 40.5,
+      "geomean": 11.022059077838902
+     },
+     "all_16": {
+      "min": 0.2,
+      "max": 40.5,
+      "geomean": 6.803846431708647
+     }
+    },
+    "type_A_single_factor_error": {
+     "Central Valley": 1.0982272520115017,
+     "Iran Central Plateau": 1.4511278195488722
+    },
+    "type_A_predict_each_from_other": 1.3213365602529
+   },
+   "iran_corrected_gulf_corrected": {
+    "alpha_values": {
+     "Iran Central Plateau": 13.081231946503708,
+     "Gulf Coastal Plain (incl. Mississippi Embayment)": 9.483749999999999
+    },
+    "benchmarks": {
+     "alpha_used": {
+      "Central Valley": 9.9,
+      "Iran Central Plateau": 13.081231946503708,
+      "North China Plain": 37.0,
+      "Indo-Gangetic Plain": 31.0,
+      "Nile Delta (Nubian)": 29.0,
+      "Mexico Valley": 19.0,
+      "Arabian Saq": 39.0,
+      "Bengal Delta": 2.1,
+      "Tehran basin": 6.8,
+      "Bangkok basin": 7.2,
+      "Mekong Delta": 40.5,
+      "Houston Galveston": 7.7,
+      "Gulf Coastal Plain (incl. Mississippi Embayment)": 9.483749999999999,
+      "Tigris-Euphrates": 0.2,
+      "Colorado River basin": 0.27,
+      "Murray-Darling Basin (drought)": 3.6
+     },
+     "n_basins_field_beats_single_factor": 7,
+     "n_basins_field_beats_geomean_of_others_in_fit": 7,
+     "groups": {
+      "A_direct_InSAR_volume": {
+       "single_factor_all_members": {
+        "n": 2,
+        "geomean": 1.2624056866081521,
+        "median": 1.274677535780187
+       },
+       "single_factor_fit_members": {
+        "n": 2,
+        "geomean": 1.2624056866081521,
+        "median": 1.274677535780187
+       },
+       "field_loo": {
+        "n": 2,
+        "geomean": 1.2398811151574254,
+        "median": 1.2421031864975822
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 2,
+        "geomean": 1.1618795006070066,
+        "median": 1.172349294176529
+       },
+       "geomean_of_all_other_basins": {
+        "n": 2,
+        "geomean": 1.49566717876414,
+        "median": 1.512213453528151
+       }
+      },
+      "C_InSAR_rate_literature": {
+       "single_factor_all_members": {
+        "n": 4,
+        "geomean": 1.718906331789263,
+        "median": 1.2888417892363178
+       },
+       "single_factor_fit_members": {
+        "n": 4,
+        "geomean": 1.718906331789263,
+        "median": 1.2888417892363178
+       },
+       "field_loo": {
+        "n": 4,
+        "geomean": 2.601416762334687,
+        "median": 2.540255068603307
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 4,
+        "geomean": 2.1725497017656017,
+        "median": 1.9316727749199982
+       },
+       "geomean_of_all_other_basins": {
+        "n": 4,
+        "geomean": 1.6500267292426904,
+        "median": 1.1237492924971644
+       }
+      },
+      "B_depletion_x_0.15_with_Murray-Darling": {
+       "single_factor_all_members": {
+        "n": 10,
+        "geomean": 4.839447924062205,
+        "median": 3.7716895523627327
+       },
+       "single_factor_fit_members": {
+        "n": 8,
+        "geomean": 2.8761282743756666,
+        "median": 3.327961369731823
+       },
+       "field_loo": {
+        "n": 8,
+        "geomean": 2.330370710110475,
+        "median": 2.0315249654100946
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 8,
+        "geomean": 2.794843736057527,
+        "median": 2.843038066718896
+       },
+       "geomean_of_all_other_basins": {
+        "n": 8,
+        "geomean": 3.333037353864207,
+        "median": 4.0559754312223575
+       }
+      },
+      "all_14_in_fit": {
+       "single_factor_all_members": {
+        "n": 14,
+        "geomean": 2.207232351577426,
+        "median": 2.3058721718636903
+       },
+       "single_factor_fit_members": {
+        "n": 14,
+        "geomean": 2.207232351577426,
+        "median": 2.3058721718636903
+       },
+       "field_loo": {
+        "n": 14,
+        "geomean": 2.1974983953296308,
+        "median": 2.0315249654100946
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 14,
+        "geomean": 2.2942843162793847,
+        "median": 2.192893588544381
+       },
+       "geomean_of_all_other_basins": {
+        "n": 14,
+        "geomean": 2.431546173059234,
+        "median": 2.433014934550628
+       }
+      },
+      "all_16": {
+       "single_factor_all_members": {
+        "n": 16,
+        "geomean": 3.15835038521148,
+        "median": 2.860532400152328
+       },
+       "single_factor_fit_members": {
+        "n": 14,
+        "geomean": 2.207232351577426,
+        "median": 2.3058721718636903
+       },
+       "field_loo": {
+        "n": 14,
+        "geomean": 2.1974983953296308,
+        "median": 2.0315249654100946
+       },
+       "geomean_of_other_fit_basins": {
+        "n": 14,
+        "geomean": 2.2942843162793847,
+        "median": 2.192893588544381
+       },
+       "geomean_of_all_other_basins": {
+        "n": 14,
+        "geomean": 2.431546173059234,
+        "median": 2.433014934550628
+       }
+      }
+     },
+     "per_basin": {
+      "Central Valley": {
+       "single_factor": 1.0982272520115017,
+       "field_loo": 1.31636721671024,
+       "geomean_other_fit": 1.328678733583887,
+       "geomean_all_other": 1.2891232937288988
+      },
+      "Iran Central Plateau": {
+       "single_factor": 1.4511278195488722,
+       "field_loo": 1.1678391562849244,
+       "geomean_other_fit": 1.0160198547691712,
+       "geomean_all_other": 1.7353036133274033
+      },
+      "North China Plain": {
+       "single_factor": 4.104485689335915,
+       "field_loo": 2.771598201299379,
+       "geomean_other_fit": 3.113078877798031,
+       "geomean_all_other": 5.2605613202649195
+      },
+      "Indo-Gangetic Plain": {
+       "single_factor": 3.4388934153895505,
+       "field_loo": 2.225788209486924,
+       "geomean_other_fit": 2.5729972556397613,
+       "geomean_all_other": 4.355814622000262
+      },
+      "Nile Delta (Nubian)": {
+       "single_factor": 3.2170293240740957,
+       "field_loo": 1.2864766221335584,
+       "geomean_other_fit": 2.3946809009393415,
+       "geomean_all_other": 4.056717629953001
+      },
+      "Mexico Valley": {
+       "single_factor": 2.107708867496821,
+       "field_loo": 1.553944765542384,
+       "geomean_other_fit": 1.5187166751640828,
+       "geomean_all_other": 2.5839697354353635
+      },
+      "Arabian Saq": {
+       "single_factor": 4.32634978065137,
+       "field_loo": 1.8372617213332654,
+       "geomean_other_fit": 3.294668252456285,
+       "geomean_all_other": 5.564410513664165
+      },
+      "Bengal Delta": {
+       "single_factor": 4.292632244966675,
+       "field_loo": 7.057654615852204,
+       "geomean_other_fit": 7.057276071571495,
+       "geomean_all_other": 4.055233232491713
+      },
+      "Tehran basin": {
+       "single_factor": 1.3256658403573554,
+       "field_loo": 2.289155480645193,
+       "geomean_other_fit": 1.991106276149421,
+       "geomean_all_other": 1.157995605869548
+      },
+      "Bangkok basin": {
+       "single_factor": 1.25201773811528,
+       "field_loo": 2.791354656561421,
+       "geomean_other_fit": 1.8722392736905755,
+       "geomean_all_other": 1.0895029791247808
+      },
+      "Mekong Delta": {
+       "single_factor": 4.492747849137961,
+       "field_loo": 4.150171322318776,
+       "geomean_other_fit": 3.431333327675949,
+       "geomean_all_other": 5.792983254702623
+      },
+      "Houston Galveston": {
+       "single_factor": 1.1707178849909112,
+       "field_loo": 1.7269644656267797,
+       "geomean_other_fit": 1.7416471831908558,
+       "geomean_all_other": 1.0142063175284652
+      },
+      "Gulf Coastal Plain (incl. Mississippi Embayment)": {
+       "single_factor": 1.0520517880064726,
+       "field_loo": 1.376814978475543,
+       "geomean_other_fit": 1.3915861217998842,
+       "geomean_all_other": 1.2313901781480474
+      },
+      "Tigris-Euphrates": {
+       "single_factor": 45.072638572150076,
+       "field_loo": null,
+       "geomean_other_fit": null,
+       "geomean_all_other": null
+      },
+      "Colorado River basin": {
+       "single_factor": 33.38713968307413,
+       "field_loo": null,
+       "geomean_other_fit": null,
+       "geomean_all_other": null
+      },
+      "Murray-Darling Basin (drought)": {
+       "single_factor": 2.50403547623056,
+       "field_loo": 3.9504039782051867,
+       "geomean_other_fit": 3.949548945890912,
+       "geomean_all_other": 2.2820601336658926
+      }
+     }
+    },
+    "regional_factors": {
+     "fit_14": {
+      "min": 2.1,
+      "max": 40.5,
+      "geomean": 12.889600746150156
+     },
+     "all_16": {
+      "min": 0.2,
+      "max": 40.5,
+      "geomean": 7.80250655443145
+     }
+    },
+    "type_A_single_factor_error": {
+     "Central Valley": 1.0982272520115017,
+     "Iran Central Plateau": 1.4511278195488722
+    },
+    "type_A_predict_each_from_other": 1.3213365602529
+   }
+  }
+ },
+ "modelled_volume_conventions": {
+  "rows": {
+   "Central Valley": {
+    "csv_modelled": 0.56,
+    "a_raster_whole_cell": 0.3047487388149174,
+    "b_raster_eligible": 0.12575147414722324,
+    "c_field_2010_2014": 2.1684514380579367,
+    "relative_difference_to_csv": {
+     "a": -0.45580582354479043,
+     "b": -0.7754437961656728,
+     "c": 2.872234710817744
+    },
+    "reference_volume": 0.62,
+    "factor_under_c": 2.5774186522489617
+   },
+   "Iran Central Plateau": {
+    "csv_modelled": 1.2,
+    "a_raster_whole_cell": 0.8937705583541085,
+    "b_raster_eligible": 0.11248368332572972,
+    "c_field_2010_2014": 1.2021081346490539,
+    "relative_difference_to_csv": {
+     "a": -0.25519120137157625,
+     "b": -0.9062635972285586,
+     "c": 0.001756778874211588
+    },
+    "reference_volume": 1.737,
+    "factor_under_c": 13.025645687470737
+   },
+   "North China Plain": {
+    "csv_modelled": 0.2,
+    "a_raster_whole_cell": 0.2373267750410767,
+    "b_raster_eligible": 0.09816007562968884,
+    "c_field_2010_2014": 1.682001409316365,
+    "relative_difference_to_csv": {
+     "a": 0.18663387520538338,
+     "b": -0.5091996218515558,
+     "c": 7.410007046581826
+    },
+    "reference_volume": 0.825,
+    "factor_under_c": 4.42150959161649
+   },
+   "Indo-Gangetic Plain": {
+    "csv_modelled": 0.35,
+    "a_raster_whole_cell": 0.5910415055446885,
+    "b_raster_eligible": 0.29423892101555804,
+    "c_field_2010_2014": 4.731778414742114,
+    "relative_difference_to_csv": {
+     "a": 0.6886900158419672,
+     "b": -0.15931736852697698,
+     "c": 12.519366899263185
+    },
+    "reference_volume": 1.2,
+    "factor_under_c": 2.2861242241635233
+   },
+   "Nile Delta (Nubian)": {
+    "csv_modelled": 0.23,
+    "a_raster_whole_cell": 0.28827107441541083,
+    "b_raster_eligible": 0.03983623918738469,
+    "c_field_2010_2014": 0.34601835662541375,
+    "relative_difference_to_csv": {
+     "a": 0.2533524974583079,
+     "b": -0.8267989600548492,
+     "c": 0.5044276375017989
+    },
+    "reference_volume": 0.735,
+    "factor_under_c": 19.148342113186693
+   },
+   "Mexico Valley": {
+    "csv_modelled": 0.17,
+    "a_raster_whole_cell": 0.04105807007520826,
+    "b_raster_eligible": 0.0025113511426081638,
+    "c_field_2010_2014": 0.05659181073313914,
+    "relative_difference_to_csv": {
+     "a": -0.758481940734069,
+     "b": -0.9852273462199519,
+     "c": -0.6671069956874168
+    },
+    "reference_volume": 0.36,
+    "factor_under_c": 57.34451566672451
+   },
+   "Arabian Saq": {
+    "csv_modelled": 0.12,
+    "a_raster_whole_cell": 0.04549183423000931,
+    "b_raster_eligible": 0.003364560642704813,
+    "c_field_2010_2014": 0.022711085470479613,
+    "relative_difference_to_csv": {
+     "a": -0.620901381416589,
+     "b": -0.9719619946441266,
+     "c": -0.8107409544126698
+    },
+    "reference_volume": 0.525,
+    "factor_under_c": 208.38400948414971
+   },
+   "Bengal Delta": {
+    "csv_modelled": 0.32,
+    "a_raster_whole_cell": 0.3182394697972495,
+    "b_raster_eligible": 0.26447135993470694,
+    "c_field_2010_2014": 4.562677242163882,
+    "relative_difference_to_csv": {
+     "a": -0.005501656883595378,
+     "b": -0.17352700020404083,
+     "c": 13.25836638176213
+    },
+    "reference_volume": 0.075,
+    "factor_under_c": 0.14817826085406186
+   },
+   "Tehran basin": {
+    "csv_modelled": 0.08,
+    "a_raster_whole_cell": 0.0024064808070649096,
+    "b_raster_eligible": 0.0001759205909888509,
+    "c_field_2010_2014": 0.0,
+    "relative_difference_to_csv": {
+     "a": -0.9699189899116887,
+     "b": -0.9978009926126393,
+     "c": -1.0
+    },
+    "reference_volume": 0.06,
+    "factor_under_c": null
+   },
+   "Bangkok basin": {
+    "csv_modelled": 0.05,
+    "a_raster_whole_cell": 1.617791503542718e-05,
+    "b_raster_eligible": 1.596919917603009e-05,
+    "c_field_2010_2014": 0.0,
+    "relative_difference_to_csv": {
+     "a": -0.9996764416992915,
+     "b": -0.9996806160164795,
+     "c": -1.0
+    },
+    "reference_volume": 0.04,
+    "factor_under_c": null
+   },
+   "Mekong Delta": {
+    "csv_modelled": 0.04,
+    "a_raster_whole_cell": 0.0027439240484977727,
+    "b_raster_eligible": 0.0015322218124371111,
+    "c_field_2010_2014": 0.0,
+    "relative_difference_to_csv": {
+     "a": -0.9314018987875557,
+     "b": -0.9616944546890722,
+     "c": -1.0
+    },
+    "reference_volume": 0.18,
+    "factor_under_c": null
+   },
+   "Houston Galveston": {
+    "csv_modelled": 0.07,
+    "a_raster_whole_cell": 0.007452058557534618,
+    "b_raster_eligible": 0.0051101650029403535,
+    "c_field_2010_2014": 0.11322081086535456,
+    "relative_difference_to_csv": {
+     "a": -0.8935420206066484,
+     "b": -0.9269976428151377,
+     "c": 0.6174401552193507
+    },
+    "reference_volume": 0.06,
+    "factor_under_c": 4.777139986296523
+   },
+   "Gulf Coastal Plain (incl. Mississippi Embayment)": {
+    "csv_modelled": 1.2,
+    "a_raster_whole_cell": 0.028441946312712428,
+    "b_raster_eligible": 0.011128482574198363,
+    "c_field_2010_2014": 0.1580782236922697,
+    "relative_difference_to_csv": {
+     "a": -0.9762983780727397,
+     "b": -0.9907262645215014,
+     "c": -0.8682681469231085
+    },
+    "reference_volume": 1.2645,
+    "factor_under_c": 72.10904847391818
+   },
+   "Tigris-Euphrates": {
+    "csv_modelled": 87.83,
+    "a_raster_whole_cell": 0.223712088263031,
+    "b_raster_eligible": 0.04867633457065142,
+    "c_field_2010_2014": 0.37162190151784547,
+    "relative_difference_to_csv": {
+     "a": -0.997452896638244,
+     "b": -0.9994457891999242,
+     "c": -0.9957688500339538
+    },
+    "reference_volume": 1.95,
+    "factor_under_c": 47.301649798738815
+   },
+   "Colorado River basin": {
+    "csv_modelled": 28.06,
+    "a_raster_whole_cell": 0.06896861597887902,
+    "b_raster_eligible": 0.01771574142378418,
+    "c_field_2010_2014": 0.22008267886889812,
+    "relative_difference_to_csv": {
+     "a": -0.9975421020677521,
+     "b": -0.999368647846622,
+     "c": -0.9921567113731683
+    },
+    "reference_volume": 0.84,
+    "factor_under_c": 34.406175529297
+   },
+   "Murray-Darling Basin (drought)": {
+    "csv_modelled": 6.45,
+    "a_raster_whole_cell": 0.01624064808520253,
+    "b_raster_eligible": 0.0028135770003001707,
+    "c_field_2010_2014": 0.045452421931868325,
+    "relative_difference_to_csv": {
+     "a": -0.9974820700643098,
+     "b": -0.9995637865115813,
+     "c": -0.9929531128787801
+    },
+    "reference_volume": 2.5799999999999996,
+    "factor_under_c": 511.6884978778828
+   }
+  },
+  "single_factor_error_by_basin": {
+   "Central Valley": 3.4975023194482855,
+   "Iran Central Plateau": 1.4449615221238843,
+   "North China Plain": 2.03878958705014,
+   "Indo-Gangetic Plain": 3.9431486789517614,
+   "Nile Delta (Nubian)": 2.1241647615698116,
+   "Mexico Valley": 6.36134443016135,
+   "Arabian Saq": 23.116464454436006,
+   "Bengal Delta": 60.83569656218509,
+   "Houston Galveston": 1.8870135144225757,
+   "Gulf Coastal Plain (incl. Mississippi Embayment)": 7.999204257643973,
+   "Tigris-Euphrates": 5.247268775159529,
+   "Colorado River basin": 3.8167474347237595,
+   "Murray-Darling Basin (drought)": 56.76265180912327
+  },
+  "single_factor_error_by_type": {
+   "A": {
+    "n": 2,
+    "geomean": 2.248056110318826,
+    "median": 2.471231920786085
+   },
+   "C": {
+    "n": 1,
+    "geomean": 1.8870135144225757,
+    "median": 1.8870135144225757
+   },
+   "B_with_Murray-Darling": {
+    "n": 10,
+    "geomean": 8.208747107085523,
+    "median": 5.804306602660439
+   },
+   "all_finite": {
+    "n": 13,
+    "geomean": 6.006583843278493,
+    "median": 3.9431486789517614
+   }
+  },
+  "n_zero_modelled_loss_under_c": 3,
+  "stored_raster_global_total": {
+   "eligible_area_km3_yr": 1.5366100157778815,
+   "whole_cell_km3_yr": 9.114830901779793,
+   "field_c_total_km3_yr": 16.99999984916866,
+   "spearman_vs_field_c_eligible_cells": 0.30310886750283766,
+   "spearman_vs_field_c_cells_with_positive_field": 0.8155468300750677
+  },
+  "note": "raster unit taken as mm/yr (volume = value x 1e-6 x area in km2); Iran reference 1.737; Gaussian process not refitted"
+ }
+}

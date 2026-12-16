@@ -1,0 +1,563 @@
+{
+ "n_eligible": 10857,
+ "region_rules_order": [
+  "Antarctica",
+  "North America",
+  "South America",
+  "Oceania",
+  "Middle East",
+  "Africa",
+  "Europe",
+  "South Asia",
+  "Southeast Asia",
+  "East Asia",
+  "North and Central Asia"
+ ],
+ "region_boxes": {
+  "Antarctica": "lat < -60",
+  "North America": "lon <= -50 and (lat >= 13 or (lat >= 7 and lon <= -77))",
+  "South America": "lon -82..-34, lat -56..13",
+  "Oceania": "(lon >= 110 and lat < -9) or lon >= 165",
+  "Middle East": "lon 34.5..63.5, lat 12.5..42",
+  "Africa": "lon -20..52, lat -36..37.5",
+  "Europe": "lon -25..40, lat > 36",
+  "South Asia": "lon 60..93, lat 5..38",
+  "Southeast Asia": "lon 92..141, lat -10..20",
+  "East Asia": "lon 93..150, lat 20..55",
+  "North and Central Asia": "lon >= 40, lat > 36",
+  "Other": "all remaining cells"
+ },
+ "watergap": {
+  "alpha": 9.014527714430017,
+  "baseline_raw_1e4_any_model": {
+   "n": 8260,
+   "count_fraction": 0.7607994842037396,
+   "total_area_fraction": 0.7504610783792995,
+   "eligible_area_fraction": 0.7073735081915185
+  },
+  "thresholds_mm_calibrated": {
+   "0.45": {
+    "n": 8546,
+    "count_fraction": 0.7871419360781063,
+    "total_area_fraction": 0.7749265707697486,
+    "eligible_area_fraction": 0.7388176120576819
+   },
+   "0.9": {
+    "n": 8260,
+    "count_fraction": 0.7607994842037396,
+    "total_area_fraction": 0.7504610783792995,
+    "eligible_area_fraction": 0.7073735081915185
+   },
+   "2.0": {
+    "n": 7810,
+    "count_fraction": 0.7193515704154002,
+    "total_area_fraction": 0.7111016684229713,
+    "eligible_area_fraction": 0.6608804664068362
+   },
+   "4.5": {
+    "n": 7187,
+    "count_fraction": 0.6619692364373215,
+    "total_area_fraction": 0.6560800583039381,
+    "eligible_area_fraction": 0.6082800913719146
+   },
+   "9.0": {
+    "n": 6424,
+    "count_fraction": 0.5916919959473151,
+    "total_area_fraction": 0.5890890007717005,
+    "eligible_area_fraction": 0.5467629657763383
+   }
+  },
+  "agreement_at_0.9mm_calibrated": {
+   ">=1_of_5": {
+    "n": 8260,
+    "count_fraction": 0.7607994842037396,
+    "total_area_fraction": 0.7504610783792995,
+    "eligible_area_fraction": 0.7073735081915185
+   },
+   ">=2_of_5": {
+    "n": 6189,
+    "count_fraction": 0.5700469743022935,
+    "total_area_fraction": 0.5514237123098168,
+    "eligible_area_fraction": 0.4571223070220794
+   },
+   ">=3_of_5": {
+    "n": 0,
+    "count_fraction": 0.0,
+    "total_area_fraction": 0.0,
+    "eligible_area_fraction": 0.0
+   },
+   ">=4_of_5": {
+    "n": 0,
+    "count_fraction": 0.0,
+    "total_area_fraction": 0.0,
+    "eligible_area_fraction": 0.0
+   },
+   ">=5_of_5": {
+    "n": 0,
+    "count_fraction": 0.0,
+    "total_area_fraction": 0.0,
+    "eligible_area_fraction": 0.0
+   },
+   "ensemble_mean_state": {
+    "n": 7428,
+    "count_fraction": 0.6841668969328544,
+    "total_area_fraction": 0.6768628142109503,
+    "eligible_area_fraction": 0.6251992697376358
+   }
+  }
+ },
+ "cwatm": {
+  "alpha": 11.585377421304978,
+  "baseline_raw_1e4_any_model": {
+   "n": 8134,
+   "count_fraction": 0.7491940683430045,
+   "total_area_fraction": 0.7530869150215641,
+   "eligible_area_fraction": 0.8290795588072497
+  },
+  "thresholds_mm_calibrated": {
+   "0.45": {
+    "n": 8292,
+    "count_fraction": 0.7637468914064659,
+    "total_area_fraction": 0.7668737930873979,
+    "eligible_area_fraction": 0.8506340076122368
+   },
+   "0.9": {
+    "n": 8181,
+    "count_fraction": 0.7535230726720088,
+    "total_area_fraction": 0.7572777157525301,
+    "eligible_area_fraction": 0.8341894651081132
+   },
+   "2.0": {
+    "n": 8005,
+    "count_fraction": 0.7373123330570139,
+    "total_area_fraction": 0.7417068664725267,
+    "eligible_area_fraction": 0.810445566429758
+   },
+   "4.5": {
+    "n": 7773,
+    "count_fraction": 0.7159436308372479,
+    "total_area_fraction": 0.7212361833633726,
+    "eligible_area_fraction": 0.7822815607596191
+   },
+   "9.0": {
+    "n": 7503,
+    "count_fraction": 0.6910748825642443,
+    "total_area_fraction": 0.6978011055774532,
+    "eligible_area_fraction": 0.7514347953524945
+   }
+  },
+  "agreement_at_0.9mm_calibrated": {
+   ">=1_of_5": {
+    "n": 8181,
+    "count_fraction": 0.7535230726720088,
+    "total_area_fraction": 0.7572777157525301,
+    "eligible_area_fraction": 0.8341894651081132
+   },
+   ">=2_of_5": {
+    "n": 6862,
+    "count_fraction": 0.6320346320346321,
+    "total_area_fraction": 0.6276749094540164,
+    "eligible_area_fraction": 0.62781679322955
+   },
+   ">=3_of_5": {
+    "n": 0,
+    "count_fraction": 0.0,
+    "total_area_fraction": 0.0,
+    "eligible_area_fraction": 0.0
+   },
+   ">=4_of_5": {
+    "n": 0,
+    "count_fraction": 0.0,
+    "total_area_fraction": 0.0,
+    "eligible_area_fraction": 0.0
+   },
+   ">=5_of_5": {
+    "n": 0,
+    "count_fraction": 0.0,
+    "total_area_fraction": 0.0,
+    "eligible_area_fraction": 0.0
+   },
+   "ensemble_mean_state": {
+    "n": 7844,
+    "count_fraction": 0.7224831905682969,
+    "total_area_fraction": 0.727449330276734,
+    "eligible_area_fraction": 0.7892691621921307
+   }
+  }
+ },
+ "baseline_crossed_by_2014_regions": {
+  "Antarctica": 0,
+  "North America": 1437,
+  "South America": 1119,
+  "Oceania": 348,
+  "Middle East": 607,
+  "Africa": 850,
+  "Europe": 1058,
+  "South Asia": 410,
+  "Southeast Asia": 811,
+  "East Asia": 1058,
+  "North and Central Asia": 476,
+  "Other": 86
+ },
+ "baseline_not_crossed_by_2014_regions": {
+  "Antarctica": 0,
+  "North America": 393,
+  "South America": 347,
+  "Oceania": 299,
+  "Middle East": 184,
+  "Africa": 423,
+  "Europe": 55,
+  "South Asia": 107,
+  "Southeast Asia": 330,
+  "East Asia": 153,
+  "North and Central Asia": 279,
+  "Other": 27
+ },
+ "tic_multi_ssp": {
+  "ssp126": {
+   "crossed_by_2014": {
+    "n": 8260,
+    "percent": 76.07994842037395,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 1437,
+     "South America": 1119,
+     "Oceania": 348,
+     "Middle East": 607,
+     "Africa": 850,
+     "Europe": 1058,
+     "South Asia": 410,
+     "Southeast Asia": 811,
+     "East Asia": 1058,
+     "North and Central Asia": 476,
+     "Other": 86
+    }
+   },
+   "crossing_2015_2100": {
+    "n": 87,
+    "percent": 0.8013263332412268,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 18,
+     "South America": 8,
+     "Oceania": 5,
+     "Middle East": 10,
+     "Africa": 11,
+     "Europe": 7,
+     "South Asia": 6,
+     "Southeast Asia": 7,
+     "East Asia": 4,
+     "North and Central Asia": 10,
+     "Other": 1
+    }
+   },
+   "not_crossed_by_2100": {
+    "n": 2510,
+    "percent": 23.11872524638482,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 375,
+     "South America": 339,
+     "Oceania": 294,
+     "Middle East": 174,
+     "Africa": 412,
+     "Europe": 48,
+     "South Asia": 101,
+     "Southeast Asia": 323,
+     "East Asia": 149,
+     "North and Central Asia": 269,
+     "Other": 26
+    }
+   },
+   "crossed_by_2100_regions": {
+    "Antarctica": 0,
+    "North America": 1455,
+    "South America": 1127,
+    "Oceania": 353,
+    "Middle East": 617,
+    "Africa": 861,
+    "Europe": 1065,
+    "South Asia": 416,
+    "Southeast Asia": 818,
+    "East Asia": 1062,
+    "North and Central Asia": 486,
+    "Other": 87
+   },
+   "category_counts_outside_eligible_mask": {
+    "0": 0,
+    "1": 0,
+    "2": 248343
+   }
+  },
+  "ssp370": {
+   "crossed_by_2014": {
+    "n": 8260,
+    "percent": 76.07994842037395,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 1437,
+     "South America": 1119,
+     "Oceania": 348,
+     "Middle East": 607,
+     "Africa": 850,
+     "Europe": 1058,
+     "South Asia": 410,
+     "Southeast Asia": 811,
+     "East Asia": 1058,
+     "North and Central Asia": 476,
+     "Other": 86
+    }
+   },
+   "crossing_2015_2100": {
+    "n": 219,
+    "percent": 2.017131804365847,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 54,
+     "South America": 38,
+     "Oceania": 12,
+     "Middle East": 11,
+     "Africa": 21,
+     "Europe": 12,
+     "South Asia": 6,
+     "Southeast Asia": 50,
+     "East Asia": 5,
+     "North and Central Asia": 8,
+     "Other": 2
+    }
+   },
+   "not_crossed_by_2100": {
+    "n": 2378,
+    "percent": 21.9029197752602,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 339,
+     "South America": 309,
+     "Oceania": 287,
+     "Middle East": 173,
+     "Africa": 402,
+     "Europe": 43,
+     "South Asia": 101,
+     "Southeast Asia": 280,
+     "East Asia": 148,
+     "North and Central Asia": 271,
+     "Other": 25
+    }
+   },
+   "crossed_by_2100_regions": {
+    "Antarctica": 0,
+    "North America": 1491,
+    "South America": 1157,
+    "Oceania": 360,
+    "Middle East": 618,
+    "Africa": 871,
+    "Europe": 1070,
+    "South Asia": 416,
+    "Southeast Asia": 861,
+    "East Asia": 1063,
+    "North and Central Asia": 484,
+    "Other": 88
+   },
+   "category_counts_outside_eligible_mask": {
+    "0": 0,
+    "1": 0,
+    "2": 248343
+   }
+  },
+  "ssp585": {
+   "crossed_by_2014": {
+    "n": 8260,
+    "percent": 76.07994842037395,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 1437,
+     "South America": 1119,
+     "Oceania": 348,
+     "Middle East": 607,
+     "Africa": 850,
+     "Europe": 1058,
+     "South Asia": 410,
+     "Southeast Asia": 811,
+     "East Asia": 1058,
+     "North and Central Asia": 476,
+     "Other": 86
+    }
+   },
+   "crossing_2015_2100": {
+    "n": 255,
+    "percent": 2.3487151146725616,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 78,
+     "South America": 51,
+     "Oceania": 16,
+     "Middle East": 11,
+     "Africa": 26,
+     "Europe": 11,
+     "South Asia": 8,
+     "Southeast Asia": 37,
+     "East Asia": 8,
+     "North and Central Asia": 8,
+     "Other": 1
+    }
+   },
+   "not_crossed_by_2100": {
+    "n": 2342,
+    "percent": 21.571336464953486,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 315,
+     "South America": 296,
+     "Oceania": 283,
+     "Middle East": 173,
+     "Africa": 397,
+     "Europe": 44,
+     "South Asia": 99,
+     "Southeast Asia": 293,
+     "East Asia": 145,
+     "North and Central Asia": 271,
+     "Other": 26
+    }
+   },
+   "crossed_by_2100_regions": {
+    "Antarctica": 0,
+    "North America": 1515,
+    "South America": 1170,
+    "Oceania": 364,
+    "Middle East": 618,
+    "Africa": 876,
+    "Europe": 1069,
+    "South Asia": 418,
+    "Southeast Asia": 848,
+    "East Asia": 1066,
+    "North and Central Asia": 484,
+    "Other": 87
+   },
+   "category_counts_outside_eligible_mask": {
+    "0": 0,
+    "1": 0,
+    "2": 248343
+   }
+  },
+  "median_envelope": {
+   "crossed_by_2014": {
+    "n": 8260,
+    "percent": 76.07994842037395,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 1437,
+     "South America": 1119,
+     "Oceania": 348,
+     "Middle East": 607,
+     "Africa": 850,
+     "Europe": 1058,
+     "South Asia": 410,
+     "Southeast Asia": 811,
+     "East Asia": 1058,
+     "North and Central Asia": 476,
+     "Other": 86
+    }
+   },
+   "crossing_2015_2100": {
+    "n": 189,
+    "percent": 1.7408123791102514,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 50,
+     "South America": 32,
+     "Oceania": 11,
+     "Middle East": 11,
+     "Africa": 19,
+     "Europe": 11,
+     "South Asia": 6,
+     "Southeast Asia": 35,
+     "East Asia": 5,
+     "North and Central Asia": 8,
+     "Other": 1
+    }
+   },
+   "not_crossed_by_2100": {
+    "n": 2408,
+    "percent": 22.179239200515795,
+    "regions": {
+     "Antarctica": 0,
+     "North America": 343,
+     "South America": 315,
+     "Oceania": 288,
+     "Middle East": 173,
+     "Africa": 404,
+     "Europe": 44,
+     "South Asia": 101,
+     "Southeast Asia": 295,
+     "East Asia": 148,
+     "North and Central Asia": 271,
+     "Other": 26
+    }
+   },
+   "crossed_by_2100_regions": {
+    "Antarctica": 0,
+    "North America": 1487,
+    "South America": 1151,
+    "Oceania": 359,
+    "Middle East": 618,
+    "Africa": 869,
+    "Europe": 1069,
+    "South Asia": 416,
+    "Southeast Asia": 846,
+    "East Asia": 1063,
+    "North and Central Asia": 484,
+    "Other": 87
+   },
+   "category_counts_outside_eligible_mask": {
+    "0": 0,
+    "1": 0,
+    "2": 248343
+   }
+  }
+ },
+ "tic_rule": "2014: raw delta_inel > 1e-4 m in at least one of 5 WaterGAP2-2e climate models; 2015-2100: median year over climate models, needs at least 3 models with new raw increment > 1e-4 m; historical cells override",
+ "tic_multi_ssp_rule": "2014: raw delta_inel > 1e-4 m in at least one of 5 WaterGAP2-2e climate models; 2015-2100: median year over climate models, needs at least 3 models with new raw increment > 1e-4 m; historical cells override",
+ "continuation_accounting_to_2100": {
+  "rule": "calibrated cumulative compaction above 0.9 mm in at least k of the five climate-model trajectories; SSP3-7.0 business as usual continued from the rerun 2014 state",
+  "watergap": {
+   "alpha": 9.014527714430017,
+   "n_eligible": 10857,
+   "at_least_1_of_5": {
+    "crossed_by_2014": 8260,
+    "crossing_2015_2100": 684,
+    "not_crossed_by_2100": 1913,
+    "crossed_by_2014_percent": 76.07994842037395,
+    "crossing_2015_2100_percent": 6.300082895827576,
+    "not_crossed_by_2100_percent": 17.619968683798472
+   },
+   "at_least_2_of_5": {
+    "crossed_by_2014": 6189,
+    "crossing_2015_2100": 1678,
+    "not_crossed_by_2100": 2990,
+    "crossed_by_2014_percent": 57.00469743022934,
+    "crossing_2015_2100_percent": 15.455466519296307,
+    "not_crossed_by_2100_percent": 27.53983605047435
+   }
+  },
+  "cwatm": {
+   "alpha": 11.585377421304978,
+   "n_eligible": 10857,
+   "at_least_1_of_5": {
+    "crossed_by_2014": 8181,
+    "crossing_2015_2100": 191,
+    "not_crossed_by_2100": 2485,
+    "crossed_by_2014_percent": 75.35230726720089,
+    "crossing_2015_2100_percent": 1.7592336741272911,
+    "not_crossed_by_2100_percent": 22.888459058671824
+   },
+   "at_least_2_of_5": {
+    "crossed_by_2014": 6862,
+    "crossing_2015_2100": 779,
+    "not_crossed_by_2100": 3216,
+    "crossed_by_2014_percent": 63.2034632034632,
+    "crossing_2015_2100_percent": 7.175094409136962,
+    "not_crossed_by_2100_percent": 29.621442387399835
+   }
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "definition": "unbreached = responsive (|elastic| or |inelastic| > 1e-6 m in the ensemble mean) and ensemble-mean inelastic <= 1e-6 m and h_eff - h_pc > 0",
+ "n_responsive_cells": 10522,
+ "n_responsive_and_eligible": 10522,
+ "all_unbreached": {
+  "n_cells": 1359,
+  "total_km3_by_sy": {
+   "0.05": 731.0050087284338,
+   "0.06": 877.2060104741206,
+   "0.08": 1169.6080139654941,
+   "0.1": 1462.0100174568677,
+   "0.12": 1754.4120209482412,
+   "0.15": 2193.0150261853014,
+   "0.18": 2631.618031422361,
+   "0.2": 2924.0200349137353,
+   "0.25": 3655.025043642169
+  },
+  "head_margin_m": {
+   "median": 2.4451910018920895,
+   "p05": 0.0950615367482533,
+   "p95": 11.259889068603512,
+   "mean": 3.637049032497399
+  },
+  "regional_share_at_any_sy": {
+   "Antarctica": {
+    "n": 0,
+    "share": 0.0
+   },
+   "North America": {
+    "n": 226,
+    "share": 0.11244231034830554
+   },
+   "South America": {
+    "n": 174,
+    "share": 0.17708269259750728
+   },
+   "Oceania": {
+    "n": 229,
+    "share": 0.09531070576177272
+   },
+   "Middle East": {
+    "n": 40,
+    "share": 0.027286801762837532
+   },
+   "Africa": {
+    "n": 271,
+    "share": 0.15000514301629772
+   },
+   "Europe": {
+    "n": 21,
+    "share": 0.009200717132973733
+   },
+   "South Asia": {
+    "n": 65,
+    "share": 0.058560160851305006
+   },
+   "Southeast Asia": {
+    "n": 262,
+    "share": 0.3384535387988966
+   },
+   "East Asia": {
+    "n": 33,
+    "share": 0.015380575538524632
+   },
+   "North and Central Asia": {
+    "n": 25,
+    "share": 0.005197561287423313
+   },
+   "Other": {
+    "n": 13,
+    "share": 0.011079792904155849
+   }
+  },
+  "largest_cell_share_at_sy_0_12": 0.014122738663644952
+ },
+ "eligible_10857_unbreached": {
+  "n_cells": 1359,
+  "total_km3_by_sy": {
+   "0.05": 731.0050087284338,
+   "0.06": 877.2060104741206,
+   "0.08": 1169.6080139654941,
+   "0.1": 1462.0100174568677,
+   "0.12": 1754.4120209482412,
+   "0.15": 2193.0150261853014,
+   "0.18": 2631.618031422361,
+   "0.2": 2924.0200349137353,
+   "0.25": 3655.025043642169
+  },
+  "head_margin_m": {
+   "median": 2.4451910018920895,
+   "p05": 0.0950615367482533,
+   "p95": 11.259889068603512,
+   "mean": 3.637049032497399
+  },
+  "regional_share_at_any_sy": {
+   "Antarctica": {
+    "n": 0,
+    "share": 0.0
+   },
+   "North America": {
+    "n": 226,
+    "share": 0.11244231034830554
+   },
+   "South America": {
+    "n": 174,
+    "share": 0.17708269259750728
+   },
+   "Oceania": {
+    "n": 229,
+    "share": 0.09531070576177272
+   },
+   "Middle East": {
+    "n": 40,
+    "share": 0.027286801762837532
+   },
+   "Africa": {
+    "n": 271,
+    "share": 0.15000514301629772
+   },
+   "Europe": {
+    "n": 21,
+    "share": 0.009200717132973733
+   },
+   "South Asia": {
+    "n": 65,
+    "share": 0.058560160851305006
+   },
+   "Southeast Asia": {
+    "n": 262,
+    "share": 0.3384535387988966
+   },
+   "East Asia": {
+    "n": 33,
+    "share": 0.015380575538524632
+   },
+   "North and Central Asia": {
+    "n": 25,
+    "share": 0.005197561287423313
+   },
+   "Other": {
+    "n": 13,
+    "share": 0.011079792904155849
+   }
+  },
+  "largest_cell_share_at_sy_0_12": 0.014122738663644952
+ },
+ "overlap_with_headline_breach_rule": {
+  "n_unbreached": 1359,
+  "unbreached_as_share_of_10857": 0.12517269964078476,
+  "n_eligible_not_crossed_raw_1e4_any_model": 2597,
+  "n_unbreached_inside_not_crossed": 1359,
+  "n_unbreached_inside_crossed": 0,
+  "n_not_crossed_with_nonpositive_margin_or_breached_by_1e6": 1238
+ },
+ "populations_sy_0.12": {
+  "i_positive_margin_ensemble_mean": {
+   "n_cells": 1359,
+   "volume_km3": 1754.4120209482412
+  },
+  "ii_of_i_not_crossed_by_2014_at_least_1_of_5_stored_rule_raw_1e-4": {
+   "n_cells": 1359,
+   "volume_km3": 1754.4120209482412
+  },
+  "ii_of_i_not_crossed_by_2014_at_least_1_of_5_rerun_0.9mm": {
+   "n_cells": 1359,
+   "volume_km3": 1754.4120209482412
+  },
+  "iii_of_i_not_crossed_by_2100_at_least_1_of_5_0.9mm": {
+   "n_cells": 849,
+   "volume_km3": 805.9554263145506
+  }
+ },
+ "top_ten_cells_share_of_population_i": 0.057704136993787965,
+ "stored_country_table": {
+  "n_countries": 84,
+  "n_cells": 1082,
+  "sum_km3_sy_0_12": 1384.8251429888114,
+  "sum_km3_sy_0_06": 692.4125714944057,
+  "sum_km3_sy_0_18": 2077.23784326552,
+  "n_countries_for_50_percent": 5,
+  "n_countries_for_90_percent": 31
+ }
+}

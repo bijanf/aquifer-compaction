@@ -1,0 +1,1386 @@
+{
+  "eligible_cells": 10857,
+  "eligible_area_km2": 4612713.08678725,
+  "alpha": 9.014527714430017,
+  "consolidation_fields": {
+    "mean_1901_2014_total_km3_yr": 1.536610018410687,
+    "pattern_2010_2014_total_km3_yr": 17.000000000000004,
+    "cumulative_1901_2014_total_km3": 173.63693163550272
+  },
+  "groundwater_trends": {
+    "watergap": {
+      "2002_2014": {
+        "n_land_cells": 67374,
+        "net_all_land": -126.5775988672222,
+        "declining_cells_only": -143.05202383163018,
+        "n_eligible_cells_with_trend": 10527,
+        "eligible_cells_total_cell_area": -44.06471790802782,
+        "eligible_cells_declining_total_cell_area": -48.99211909175992,
+        "eligible_cells_scaled_by_eligible_area": -8.370935422897443,
+        "eligible_cells_declining_scaled_by_eligible_area": -9.256282669400967
+      },
+      "1991_2014": {
+        "n_land_cells": 67373,
+        "net_all_land": -107.7126390456392,
+        "declining_cells_only": -118.05721107740172,
+        "n_eligible_cells_with_trend": 10526,
+        "eligible_cells_total_cell_area": -38.63271442046426,
+        "eligible_cells_declining_total_cell_area": -41.21609697529757,
+        "eligible_cells_scaled_by_eligible_area": -7.070341375517196,
+        "eligible_cells_declining_scaled_by_eligible_area": -7.618375193300181
+      },
+      "1901_2014": {
+        "n_land_cells": 67373,
+        "net_all_land": -34.58637717915913,
+        "declining_cells_only": -36.347508246629495,
+        "n_eligible_cells_with_trend": 10526,
+        "eligible_cells_total_cell_area": -12.398007971155879,
+        "eligible_cells_declining_total_cell_area": -13.057590444420656,
+        "eligible_cells_scaled_by_eligible_area": -2.0849148898454137,
+        "eligible_cells_declining_scaled_by_eligible_area": -2.294842777449416
+      },
+      "2010_2014": {
+        "n_land_cells": 67374,
+        "net_all_land": -124.9324400768623,
+        "declining_cells_only": -198.60934845134344,
+        "n_eligible_cells_with_trend": 10527,
+        "eligible_cells_total_cell_area": -50.94799174492412,
+        "eligible_cells_declining_total_cell_area": -68.11560258591719,
+        "eligible_cells_scaled_by_eligible_area": -8.379326427456668,
+        "eligible_cells_declining_scaled_by_eligible_area": -12.400705333423371
+      }
+    },
+    "cwatm": {
+      "2002_2014": {
+        "n_land_cells": 67420,
+        "net_all_land": 14.883955024161601,
+        "declining_cells_only": -139.18525038399417,
+        "n_eligible_cells_with_trend": 10556,
+        "eligible_cells_total_cell_area": -11.621843845041397,
+        "eligible_cells_declining_total_cell_area": -45.711297215654106,
+        "eligible_cells_scaled_by_eligible_area": -3.3625107659902858,
+        "eligible_cells_declining_scaled_by_eligible_area": -8.683245441279942
+      },
+      "1991_2014": {
+        "n_land_cells": 67420,
+        "net_all_land": -17.096464694227905,
+        "declining_cells_only": -99.36592529230263,
+        "n_eligible_cells_with_trend": 10556,
+        "eligible_cells_total_cell_area": -26.988040458547243,
+        "eligible_cells_declining_total_cell_area": -39.60145083054924,
+        "eligible_cells_scaled_by_eligible_area": -6.248336476426313,
+        "eligible_cells_declining_scaled_by_eligible_area": -8.146293888389387
+      },
+      "1901_2014": {
+        "n_land_cells": 67420,
+        "net_all_land": -40.13930321353631,
+        "declining_cells_only": -45.85821301841311,
+        "n_eligible_cells_with_trend": 10556,
+        "eligible_cells_total_cell_area": -12.708450374764073,
+        "eligible_cells_declining_total_cell_area": -13.533606034119433,
+        "eligible_cells_scaled_by_eligible_area": -1.989556693469507,
+        "eligible_cells_declining_scaled_by_eligible_area": -2.217926543821319
+      },
+      "2010_2014": {
+        "n_land_cells": 67420,
+        "net_all_land": 9.588675743104623,
+        "declining_cells_only": -432.4631863493604,
+        "n_eligible_cells_with_trend": 10556,
+        "eligible_cells_total_cell_area": -2.9898689204593,
+        "eligible_cells_declining_total_cell_area": -117.39848868654278,
+        "eligible_cells_scaled_by_eligible_area": 6.272125963467991,
+        "eligible_cells_declining_scaled_by_eligible_area": -19.101107402303874
+      }
+    }
+  },
+  "ratio_consolidation": {
+    "watergap": {
+      "mean_1901_2014_field_vs_1901_2014_trend": {
+        "loss_total_km3_yr": 1.536610018410687,
+        "declining_and_positive_loss": {
+          "n_cells": 6583,
+          "mean": 1.2073068197027084,
+          "share_cells_ratio_gt_1": 0.1377791280571168,
+          "share_of_loss_in_cells_ratio_gt_1": 0.38456003489251867,
+          "sum_loss_km3_yr": 1.4124611434325565,
+          "sum_decline_km3_yr": 12.939885968969033,
+          "aggregate_ratio": 0.10915560978046951,
+          "p10": 0.0036901421155314347,
+          "p25": 0.016333092735142087,
+          "p50": 0.08305897481577504,
+          "p75": 0.39875184560881705,
+          "p90": 1.485777155928731
+        },
+        "declining_and_positive_loss_decline_scaled_by_eligible_share": {
+          "n_cells": 6583,
+          "mean": 11.014905104337371,
+          "share_cells_ratio_gt_1": 0.6860094181983898,
+          "share_of_loss_in_cells_ratio_gt_1": 0.6119041063229137,
+          "sum_loss_km3_yr": 1.4124611434325565,
+          "sum_decline_km3_yr": 2.26614492379443,
+          "aggregate_ratio": 0.6232880909785475,
+          "p10": 0.22471800752852245,
+          "p25": 0.7386727206516464,
+          "p50": 2.051261965112185,
+          "p75": 5.107374740974638,
+          "p90": 12.411566647722509
+        },
+        "aggregate_all_eligible_cells": {
+          "loss_km3_yr": 1.5366100184106868,
+          "decline_km3_yr_total_cell_area": 13.057590444420656,
+          "decline_km3_yr_eligible_area": 2.294842777449416,
+          "ratio_total_cell_area": 0.1176794466751912,
+          "ratio_eligible_area": 0.6695927204732253,
+          "ratio_vs_net_change_total_cell_area": 0.12394007343644473
+        },
+        "aggregate_all_land": {
+          "loss_km3_yr": 1.536610018410687,
+          "decline_km3_yr": 36.347508246629495,
+          "ratio": 0.042275525683474514,
+          "ratio_vs_net_change": 0.044428186579096494
+        },
+        "calibrated_global_rate_vs_global_depletion": {
+          "loss_km3_yr": 1.536610018410687,
+          "gross_decline_km3_yr": 36.347508246629495,
+          "ratio_gross": 0.042275525683474514,
+          "net_change_km3_yr": -34.58637717915913,
+          "ratio_net": 0.044428186579096494
+        }
+      },
+      "pattern_2010_2014_field_vs_2002_2014_trend": {
+        "loss_total_km3_yr": 17.000000000000004,
+        "declining_and_positive_loss": {
+          "n_cells": 5008,
+          "mean": 2.571697915893068,
+          "share_cells_ratio_gt_1": 0.19149361022364217,
+          "share_of_loss_in_cells_ratio_gt_1": 0.5792006534681324,
+          "sum_loss_km3_yr": 13.820450478058174,
+          "sum_decline_km3_yr": 48.21993978256543,
+          "aggregate_ratio": 0.286612769331063,
+          "p10": 0.004558391523079357,
+          "p25": 0.025549111253179636,
+          "p50": 0.13355394213967076,
+          "p75": 0.6602420529045101,
+          "p90": 2.213991612973129
+        },
+        "declining_and_positive_loss_decline_scaled_by_eligible_share": {
+          "n_cells": 5008,
+          "mean": 19.235714183143237,
+          "share_cells_ratio_gt_1": 0.7104632587859425,
+          "share_of_loss_in_cells_ratio_gt_1": 0.8212415623916531,
+          "sum_loss_km3_yr": 13.820450478058174,
+          "sum_decline_km3_yr": 9.060549978135903,
+          "aggregate_ratio": 1.5253434406750617,
+          "p10": 0.20671749886552268,
+          "p25": 0.8118481586621068,
+          "p50": 2.499678620076554,
+          "p75": 6.547362982705255,
+          "p90": 18.609105779714483
+        },
+        "aggregate_all_eligible_cells": {
+          "loss_km3_yr": 17.0,
+          "decline_km3_yr_total_cell_area": 48.99211909175992,
+          "decline_km3_yr_eligible_area": 9.256282669400967,
+          "ratio_total_cell_area": 0.3469945843363053,
+          "ratio_eligible_area": 1.836590411850525,
+          "ratio_vs_net_change_total_cell_area": 0.38579618359256296
+        },
+        "aggregate_all_land": {
+          "loss_km3_yr": 17.000000000000004,
+          "decline_km3_yr": 143.05202383163018,
+          "ratio": 0.11883788529974744,
+          "ratio_vs_net_change": 0.13430496511339832
+        },
+        "calibrated_global_rate_vs_global_depletion": {
+          "loss_km3_yr": 17.0,
+          "gross_decline_km3_yr": 143.05202383163018,
+          "ratio_gross": 0.11883788529974741,
+          "net_change_km3_yr": -126.5775988672222,
+          "ratio_net": 0.1343049651133983
+        }
+      },
+      "pattern_2010_2014_field_vs_1991_2014_trend": {
+        "loss_total_km3_yr": 17.000000000000004,
+        "declining_and_positive_loss": {
+          "n_cells": 4963,
+          "mean": 5.635441292916693,
+          "share_cells_ratio_gt_1": 0.26455772718114046,
+          "share_of_loss_in_cells_ratio_gt_1": 0.6535548244869928,
+          "sum_loss_km3_yr": 14.412996953821672,
+          "sum_decline_km3_yr": 40.64700040686586,
+          "aggregate_ratio": 0.3545894361097089,
+          "p10": 0.008073301416118409,
+          "p25": 0.04502743534952286,
+          "p50": 0.22974813339238143,
+          "p75": 1.1325580851381924,
+          "p90": 4.233649289825571
+        },
+        "declining_and_positive_loss_decline_scaled_by_eligible_share": {
+          "n_cells": 4963,
+          "mean": 40.3755928745344,
+          "share_cells_ratio_gt_1": 0.8077775538988515,
+          "share_of_loss_in_cells_ratio_gt_1": 0.8696565632316076,
+          "sum_loss_km3_yr": 14.412996953821672,
+          "sum_decline_km3_yr": 7.472966721451437,
+          "aggregate_ratio": 1.9286847501205395,
+          "p10": 0.33819201648995045,
+          "p25": 1.535029821273982,
+          "p50": 5.068004932121184,
+          "p75": 13.726226295029086,
+          "p90": 39.51719524495523
+        },
+        "aggregate_all_eligible_cells": {
+          "loss_km3_yr": 17.0,
+          "decline_km3_yr_total_cell_area": 41.21609697529757,
+          "decline_km3_yr_eligible_area": 7.618375193300181,
+          "ratio_total_cell_area": 0.41246020966489794,
+          "ratio_eligible_area": 2.2314469383117665,
+          "ratio_vs_net_change_total_cell_area": 0.4400415620548494
+        },
+        "aggregate_all_land": {
+          "loss_km3_yr": 17.000000000000004,
+          "decline_km3_yr": 118.05721107740172,
+          "ratio": 0.14399798068119968,
+          "ratio_vs_net_change": 0.1578273464527862
+        },
+        "calibrated_global_rate_vs_global_depletion": {
+          "loss_km3_yr": 17.0,
+          "gross_decline_km3_yr": 118.05721107740172,
+          "ratio_gross": 0.14399798068119962,
+          "net_change_km3_yr": -107.7126390456392,
+          "ratio_net": 0.15782734645278618
+        }
+      }
+    },
+    "cwatm": {
+      "mean_1901_2014_field_vs_1901_2014_trend": {
+        "loss_total_km3_yr": 1.536610018410687,
+        "declining_and_positive_loss": {
+          "n_cells": 5861,
+          "mean": 480.12712694327274,
+          "share_cells_ratio_gt_1": 0.13461866575669681,
+          "share_of_loss_in_cells_ratio_gt_1": 0.6686943128268642,
+          "sum_loss_km3_yr": 0.9463045198858955,
+          "sum_decline_km3_yr": 11.375855714608367,
+          "aggregate_ratio": 0.08318534830489221,
+          "p10": 0.00041226189286752143,
+          "p25": 0.0025953460243057303,
+          "p50": 0.019806120431203347,
+          "p75": 0.18251082824087023,
+          "p90": 2.0289953828589207
+        },
+        "declining_and_positive_loss_decline_scaled_by_eligible_share": {
+          "n_cells": 5861,
+          "mean": 4146.402277898477,
+          "share_cells_ratio_gt_1": 0.3458454188704999,
+          "share_of_loss_in_cells_ratio_gt_1": 0.812050391914079,
+          "sum_loss_km3_yr": 0.9463045198858955,
+          "sum_decline_km3_yr": 1.6466930399110473,
+          "aggregate_ratio": 0.5746696542404854,
+          "p10": 0.022901099609336804,
+          "p25": 0.08526355777127875,
+          "p50": 0.3729836481895081,
+          "p75": 2.269446616168381,
+          "p90": 20.654403199578425
+        },
+        "aggregate_all_eligible_cells": {
+          "loss_km3_yr": 1.5366100184106868,
+          "decline_km3_yr_total_cell_area": 13.533606034119433,
+          "decline_km3_yr_eligible_area": 2.217926543821319,
+          "ratio_total_cell_area": 0.11354032432573812,
+          "ratio_eligible_area": 0.6928137555733583,
+          "ratio_vs_net_change_total_cell_area": 0.12091246163749632
+        },
+        "aggregate_all_land": {
+          "loss_km3_yr": 1.536610018410687,
+          "decline_km3_yr": 45.85821301841311,
+          "ratio": 0.03350784771734789,
+          "ratio_vs_net_change": 0.03828193056157714
+        },
+        "calibrated_global_rate_vs_global_depletion": {
+          "loss_km3_yr": 1.536610018410687,
+          "gross_decline_km3_yr": 45.85821301841311,
+          "ratio_gross": 0.03350784771734789,
+          "net_change_km3_yr": -40.13930321353631,
+          "ratio_net": 0.03828193056157714
+        }
+      },
+      "pattern_2010_2014_field_vs_2002_2014_trend": {
+        "loss_total_km3_yr": 17.000000000000004,
+        "declining_and_positive_loss": {
+          "n_cells": 4004,
+          "mean": 3954.9041430412117,
+          "share_cells_ratio_gt_1": 0.1853146853146853,
+          "share_of_loss_in_cells_ratio_gt_1": 0.8277477731034901,
+          "sum_loss_km3_yr": 7.83018739963701,
+          "sum_decline_km3_yr": 37.04879066688817,
+          "aggregate_ratio": 0.21134798892734516,
+          "p10": 0.0008045888773285961,
+          "p25": 0.004998978854287562,
+          "p50": 0.04278927228386529,
+          "p75": 0.38903726772369596,
+          "p90": 6.644786499977724
+        },
+        "declining_and_positive_loss_decline_scaled_by_eligible_share": {
+          "n_cells": 4004,
+          "mean": 55018.3935947636,
+          "share_cells_ratio_gt_1": 0.43631368631368633,
+          "share_of_loss_in_cells_ratio_gt_1": 0.8882077953936709,
+          "sum_loss_km3_yr": 7.83018739963701,
+          "sum_decline_km3_yr": 6.2927577419358345,
+          "aggregate_ratio": 1.2443173121786535,
+          "p10": 0.037584359064011065,
+          "p25": 0.1534583448297595,
+          "p50": 0.6509124323065496,
+          "p75": 4.192155800665198,
+          "p90": 76.84507100965499
+        },
+        "aggregate_all_eligible_cells": {
+          "loss_km3_yr": 17.0,
+          "decline_km3_yr_total_cell_area": 45.711297215654106,
+          "decline_km3_yr_eligible_area": 8.683245441279942,
+          "ratio_total_cell_area": 0.3718993123253183,
+          "ratio_eligible_area": 1.957793329114297,
+          "ratio_vs_net_change_total_cell_area": 1.462762727383681
+        },
+        "aggregate_all_land": {
+          "loss_km3_yr": 17.000000000000004,
+          "decline_km3_yr": 139.18525038399417,
+          "ratio": 0.12213937865613773,
+          "ratio_vs_net_change": -1.1421695357452613
+        },
+        "calibrated_global_rate_vs_global_depletion": {
+          "loss_km3_yr": 17.0,
+          "gross_decline_km3_yr": 139.18525038399417,
+          "ratio_gross": 0.1221393786561377,
+          "net_change_km3_yr": 14.883955024161601,
+          "ratio_net": -1.142169535745261
+        }
+      },
+      "pattern_2010_2014_field_vs_1991_2014_trend": {
+        "loss_total_km3_yr": 17.000000000000004,
+        "declining_and_positive_loss": {
+          "n_cells": 4209,
+          "mean": 48345.12431812204,
+          "share_cells_ratio_gt_1": 0.21549061534806369,
+          "share_of_loss_in_cells_ratio_gt_1": 0.8303943317015468,
+          "sum_loss_km3_yr": 8.498125997203841,
+          "sum_decline_km3_yr": 30.85643226222384,
+          "aggregate_ratio": 0.275408573647956,
+          "p10": 0.001215852775759911,
+          "p25": 0.0073560222792031105,
+          "p50": 0.06112437184803819,
+          "p75": 0.6495385987825477,
+          "p90": 9.363580518076013
+        },
+        "declining_and_positive_loss_decline_scaled_by_eligible_share": {
+          "n_cells": 4209,
+          "mean": 139103.8916995122,
+          "share_cells_ratio_gt_1": 0.5119980993110003,
+          "share_of_loss_in_cells_ratio_gt_1": 0.8998787078535464,
+          "sum_loss_km3_yr": 8.498125997203841,
+          "sum_decline_km3_yr": 5.660595733920855,
+          "aggregate_ratio": 1.5012776740580889,
+          "p10": 0.05231041478937545,
+          "p25": 0.2254689588610546,
+          "p50": 1.088073671551518,
+          "p75": 7.620158736194132,
+          "p90": 94.12419187580817
+        },
+        "aggregate_all_eligible_cells": {
+          "loss_km3_yr": 17.0,
+          "decline_km3_yr_total_cell_area": 39.60145083054924,
+          "decline_km3_yr_eligible_area": 8.146293888389387,
+          "ratio_total_cell_area": 0.4292772018060992,
+          "ratio_eligible_area": 2.086838534542619,
+          "ratio_vs_net_change_total_cell_area": 0.629908645131589
+        },
+        "aggregate_all_land": {
+          "loss_km3_yr": 17.000000000000004,
+          "decline_km3_yr": 99.36592529230263,
+          "ratio": 0.1710848054802636,
+          "ratio_vs_net_change": 0.9943576232891898
+        },
+        "calibrated_global_rate_vs_global_depletion": {
+          "loss_km3_yr": 17.0,
+          "gross_decline_km3_yr": 99.36592529230263,
+          "ratio_gross": 0.17108480548026359,
+          "net_change_km3_yr": -17.096464694227905,
+          "ratio_net": 0.9943576232891895
+        }
+      }
+    }
+  },
+  "stored_watergap_trend_check": {
+    "n_both": 67374,
+    "correlation_with_2002_2014_recomputed": 0.9996064793508918,
+    "max_abs_difference_cm_yr": 3.799179502633903,
+    "stored_sum_cm_yr": -6013.366411342476
+  },
+  "consolidation_per_cell_2010_2014": {
+    "note": "per-cell 2010-2014 rate fields from consolidation_cell_fields.npz; denominator is the groundwater trend of the same hydrological model as the field",
+    "ratio": {
+      "watergap_R0": {
+        "2002_2014": {
+          "cells_with_loss": 1683,
+          "cells_with_loss_but_nondeclining_storage": 350,
+          "loss_share_in_nondeclining_cells": 0.004899164924784293,
+          "global_ratio_17_over_gross_decline_all_declining_land_cells": 0.11883788424536637,
+          "gross_decline_all_declining_land_cells_km3_yr": 143.05202383163018,
+          "whole_cell_area": {
+            "n_cells": 1333,
+            "mean": 1.9716270508678766,
+            "share_cells_ratio_gt_1": 0.17329332333083272,
+            "share_of_loss_in_cells_ratio_gt_1": 0.6181777017806481,
+            "sum_loss_km3_yr": 16.91671404618628,
+            "sum_decline_km3_yr": 44.62609062813419,
+            "aggregate_ratio": 0.3790767644683906,
+            "p10": 0.003745377214748997,
+            "p25": 0.022818079543780137,
+            "p50": 0.13146815372059562,
+            "p75": 0.5503677219249854,
+            "p90": 1.8519111712278045
+          },
+          "eligible_area": {
+            "n_cells": 1333,
+            "mean": 13.390506115941513,
+            "share_cells_ratio_gt_1": 0.7261815453863466,
+            "share_of_loss_in_cells_ratio_gt_1": 0.9253886446562776,
+            "sum_loss_km3_yr": 16.91671404618628,
+            "sum_decline_km3_yr": 8.477606265253122,
+            "aggregate_ratio": 1.9954588025068163,
+            "p10": 0.22095585934254697,
+            "p25": 0.8502515235917709,
+            "p50": 2.4040376856008216,
+            "p75": 4.774198905425897,
+            "p90": 10.097593746138061
+          }
+        },
+        "2010_2014": {
+          "cells_with_loss": 1683,
+          "cells_with_loss_but_nondeclining_storage": 587,
+          "loss_share_in_nondeclining_cells": 0.03947357532364961,
+          "global_ratio_17_over_gross_decline_all_declining_land_cells": 0.08559516448609379,
+          "gross_decline_all_declining_land_cells_km3_yr": 198.60934845134344,
+          "whole_cell_area": {
+            "n_cells": 1096,
+            "mean": 0.9758303175496658,
+            "share_cells_ratio_gt_1": 0.12043795620437957,
+            "share_of_loss_in_cells_ratio_gt_1": 0.6106025369203565,
+            "sum_loss_km3_yr": 16.328949074620475,
+            "sum_decline_km3_yr": 48.47481829798476,
+            "aggregate_ratio": 0.3368542605821241,
+            "p10": 0.0012415010915281127,
+            "p25": 0.00815579145170878,
+            "p50": 0.06457651822537724,
+            "p75": 0.3267327733750287,
+            "p90": 1.2059990667214158
+          },
+          "eligible_area": {
+            "n_cells": 1096,
+            "mean": 6.238832082144493,
+            "share_cells_ratio_gt_1": 0.5775547445255474,
+            "share_of_loss_in_cells_ratio_gt_1": 0.9134520368480569,
+            "sum_loss_km3_yr": 16.328949074620475,
+            "sum_decline_km3_yr": 9.171462724128466,
+            "aggregate_ratio": 1.7804083782254223,
+            "p10": 0.09983625255613038,
+            "p25": 0.3986959738656267,
+            "p50": 1.4260232410256668,
+            "p75": 3.2751896822377793,
+            "p90": 6.127490005808047
+          }
+        }
+      },
+      "watergap_R1": {
+        "2002_2014": {
+          "cells_with_loss": 3010,
+          "cells_with_loss_but_nondeclining_storage": 923,
+          "loss_share_in_nondeclining_cells": 0.009610428054991063,
+          "global_ratio_17_over_gross_decline_all_declining_land_cells": 0.11883788823424503,
+          "gross_decline_all_declining_land_cells_km3_yr": 143.05202383163018,
+          "whole_cell_area": {
+            "n_cells": 2087,
+            "mean": 1.6247452548936407,
+            "share_cells_ratio_gt_1": 0.08097747963584093,
+            "share_of_loss_in_cells_ratio_gt_1": 0.5060422547456809,
+            "sum_loss_km3_yr": 16.836623138816655,
+            "sum_decline_km3_yr": 45.9097043108231,
+            "aggregate_ratio": 0.36673342578787776,
+            "p10": 0.0018073231529011828,
+            "p25": 0.009138524370676374,
+            "p50": 0.06368281609547724,
+            "p75": 0.2421690849016433,
+            "p90": 0.8340741231543302
+          },
+          "eligible_area": {
+            "n_cells": 2087,
+            "mean": 6.224916936977534,
+            "share_cells_ratio_gt_1": 0.5539051269765213,
+            "share_of_loss_in_cells_ratio_gt_1": 0.99235879112322,
+            "sum_loss_km3_yr": 16.836623138816655,
+            "sum_decline_km3_yr": 8.6615118980719,
+            "aggregate_ratio": 1.943843446380831,
+            "p10": 0.08240147826142707,
+            "p25": 0.3547822839164225,
+            "p50": 1.3532672081504167,
+            "p75": 2.049357149299274,
+            "p90": 3.7629080282152922
+          }
+        },
+        "2010_2014": {
+          "cells_with_loss": 3010,
+          "cells_with_loss_but_nondeclining_storage": 1205,
+          "loss_share_in_nondeclining_cells": 0.027828018105444573,
+          "global_ratio_17_over_gross_decline_all_declining_land_cells": 0.08559516735915676,
+          "gross_decline_all_declining_land_cells_km3_yr": 198.60934845134344,
+          "whole_cell_area": {
+            "n_cells": 1805,
+            "mean": 0.3498307473151935,
+            "share_cells_ratio_gt_1": 0.04875346260387812,
+            "share_of_loss_in_cells_ratio_gt_1": 0.49549229366085956,
+            "sum_loss_km3_yr": 16.526924100311454,
+            "sum_decline_km3_yr": 52.60736127384371,
+            "aggregate_ratio": 0.31415611237906005,
+            "p10": 0.0003428967669771004,
+            "p25": 0.002784753434287372,
+            "p50": 0.020850657698233313,
+            "p75": 0.11887747239168492,
+            "p90": 0.45454646023632617
+          },
+          "eligible_area": {
+            "n_cells": 1805,
+            "mean": 1.8328691309751903,
+            "share_cells_ratio_gt_1": 0.3994459833795014,
+            "share_of_loss_in_cells_ratio_gt_1": 0.9862726325355148,
+            "sum_loss_km3_yr": 16.526924100311454,
+            "sum_decline_km3_yr": 9.852132438707747,
+            "aggregate_ratio": 1.6774971513151122,
+            "p10": 0.02040767774519277,
+            "p25": 0.09101985615782096,
+            "p50": 0.40052697822906297,
+            "p75": 1.798406554837861,
+            "p90": 2.2117862941125233
+          }
+        }
+      },
+      "cwatm_R0": {
+        "2002_2014": {
+          "cells_with_loss": 1718,
+          "cells_with_loss_but_nondeclining_storage": 568,
+          "loss_share_in_nondeclining_cells": 0.17375539042231405,
+          "global_ratio_17_over_gross_decline_all_declining_land_cells": 0.12213937775358805,
+          "gross_decline_all_declining_land_cells_km3_yr": 139.18525038399417,
+          "whole_cell_area": {
+            "n_cells": 1150,
+            "mean": 0.816790736226563,
+            "share_cells_ratio_gt_1": 0.1408695652173913,
+            "share_of_loss_in_cells_ratio_gt_1": 0.6714662477256319,
+            "sum_loss_km3_yr": 14.046158259026491,
+            "sum_decline_km3_yr": 24.508367365066967,
+            "aggregate_ratio": 0.5731168482094487,
+            "p10": 0.003676231565017917,
+            "p25": 0.019057366077430266,
+            "p50": 0.10299982601302642,
+            "p75": 0.46373637339858487,
+            "p90": 1.4725681083334237
+          },
+          "eligible_area": {
+            "n_cells": 1150,
+            "mean": 8.340728666954766,
+            "share_cells_ratio_gt_1": 0.7034782608695652,
+            "share_of_loss_in_cells_ratio_gt_1": 0.9542744430708299,
+            "sum_loss_km3_yr": 14.046158259026491,
+            "sum_decline_km3_yr": 4.561704314576136,
+            "aggregate_ratio": 3.079147022779277,
+            "p10": 0.16259561656372445,
+            "p25": 0.7660257169541838,
+            "p50": 2.388489255053365,
+            "p75": 5.524113984733049,
+            "p90": 11.459192854903538
+          }
+        },
+        "2010_2014": {
+          "cells_with_loss": 1718,
+          "cells_with_loss_but_nondeclining_storage": 759,
+          "loss_share_in_nondeclining_cells": 0.5218339867798596,
+          "global_ratio_17_over_gross_decline_all_declining_land_cells": 0.039309704064949345,
+          "gross_decline_all_declining_land_cells_km3_yr": 432.4631863493604,
+          "whole_cell_area": {
+            "n_cells": 959,
+            "mean": 1.2364510714374743,
+            "share_cells_ratio_gt_1": 0.09176225234619395,
+            "share_of_loss_in_cells_ratio_gt_1": 0.5016914308505565,
+            "sum_loss_km3_yr": 8.12882216467441,
+            "sum_decline_km3_yr": 35.6714178301006,
+            "aggregate_ratio": 0.22788054580255762,
+            "p10": 0.0011943836492765332,
+            "p25": 0.007825435541337487,
+            "p50": 0.04615251800515703,
+            "p75": 0.2222154969421608,
+            "p90": 0.919895967294022
+          },
+          "eligible_area": {
+            "n_cells": 959,
+            "mean": 10.003722433466676,
+            "share_cells_ratio_gt_1": 0.5015641293013556,
+            "share_of_loss_in_cells_ratio_gt_1": 0.8801546940031871,
+            "sum_loss_km3_yr": 8.12882216467441,
+            "sum_decline_km3_yr": 4.8810217610614774,
+            "aggregate_ratio": 1.6653935513097637,
+            "p10": 0.06399383339708065,
+            "p25": 0.28665108218885504,
+            "p50": 1.0028373217854978,
+            "p75": 3.150396884623425,
+            "p90": 8.646399325410806
+          }
+        }
+      },
+      "cwatm_R1": {
+        "2002_2014": {
+          "cells_with_loss": 3039,
+          "cells_with_loss_but_nondeclining_storage": 1132,
+          "loss_share_in_nondeclining_cells": 0.14905788287601884,
+          "global_ratio_17_over_gross_decline_all_declining_land_cells": 0.12213938137128776,
+          "gross_decline_all_declining_land_cells_km3_yr": 139.18525038399417,
+          "whole_cell_area": {
+            "n_cells": 1907,
+            "mean": 0.6172506168772476,
+            "share_cells_ratio_gt_1": 0.10277923439958049,
+            "share_of_loss_in_cells_ratio_gt_1": 0.5601227131589893,
+            "sum_loss_km3_yr": 14.466016312686232,
+            "sum_decline_km3_yr": 31.908483222977367,
+            "aggregate_ratio": 0.45335957248726955,
+            "p10": 0.001464220951095538,
+            "p25": 0.010098107334850163,
+            "p50": 0.07070260694928884,
+            "p75": 0.3320192145347205,
+            "p90": 1.0198422806901617
+          },
+          "eligible_area": {
+            "n_cells": 1907,
+            "mean": 5.553473635616691,
+            "share_cells_ratio_gt_1": 0.6040901940220241,
+            "share_of_loss_in_cells_ratio_gt_1": 0.9481836309602405,
+            "sum_loss_km3_yr": 14.466016312686232,
+            "sum_decline_km3_yr": 5.916283494679637,
+            "aggregate_ratio": 2.4451188530257473,
+            "p10": 0.0612585915990223,
+            "p25": 0.45940835657283097,
+            "p50": 1.4624172510566442,
+            "p75": 3.2473305956269574,
+            "p90": 6.947690671588366
+          }
+        },
+        "2010_2014": {
+          "cells_with_loss": 3039,
+          "cells_with_loss_but_nondeclining_storage": 1384,
+          "loss_share_in_nondeclining_cells": 0.49392887746759706,
+          "global_ratio_17_over_gross_decline_all_declining_land_cells": 0.039309705229280685,
+          "gross_decline_all_declining_land_cells_km3_yr": 432.4631863493604,
+          "whole_cell_area": {
+            "n_cells": 1655,
+            "mean": 0.47178535216148765,
+            "share_cells_ratio_gt_1": 0.056193353474320244,
+            "share_of_loss_in_cells_ratio_gt_1": 0.3769567476273134,
+            "sum_loss_km3_yr": 8.603209274299605,
+            "sum_decline_km3_yr": 58.63318599109532,
+            "aggregate_ratio": 0.14672935009204827,
+            "p10": 0.0004189956806401857,
+            "p25": 0.0035882713216618184,
+            "p50": 0.024584204724319644,
+            "p75": 0.12316773812492104,
+            "p90": 0.5159962920983919
+          },
+          "eligible_area": {
+            "n_cells": 1655,
+            "mean": 4.154466635566605,
+            "share_cells_ratio_gt_1": 0.3564954682779456,
+            "share_of_loss_in_cells_ratio_gt_1": 0.774261920208771,
+            "sum_loss_km3_yr": 8.603209274299605,
+            "sum_decline_km3_yr": 8.945943115755922,
+            "aggregate_ratio": 0.9616883500127916,
+            "p10": 0.02077602623932286,
+            "p25": 0.13101402212894545,
+            "p50": 0.5051544165613842,
+            "p75": 1.7122920208494525,
+            "p90": 4.802510357106834
+          }
+        }
+      }
+    },
+    "regional_breakdown_2010_2014": {
+      "Bengal Delta": {
+        "watergap_R0": {
+          "km3_yr": 4.558845531005846,
+          "percent_of_17": 26.816738655611132
+        },
+        "watergap_R1": {
+          "km3_yr": 3.862821228247266,
+          "percent_of_17": 22.72247725212663
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.3076611128191254,
+          "percent_of_17": 1.8097712652505236
+        },
+        "cwatm_R1": {
+          "km3_yr": 0.8174993945007049,
+          "percent_of_17": 4.808819860751467
+        }
+      },
+      "Mexico Valley": {
+        "watergap_R0": {
+          "km3_yr": 0.0749645031709961,
+          "percent_of_17": 0.44096766962419726
+        },
+        "watergap_R1": {
+          "km3_yr": 0.18461137647950537,
+          "percent_of_17": 1.0859492465932021
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.01669493333748974,
+          "percent_of_17": 0.09820549094621793
+        },
+        "cwatm_R1": {
+          "km3_yr": 0.013240733624783596,
+          "percent_of_17": 0.07788666664966469
+        }
+      },
+      "North China Plain": {
+        "watergap_R0": {
+          "km3_yr": 1.570733783601028,
+          "percent_of_17": 9.239610573748568
+        },
+        "watergap_R1": {
+          "km3_yr": 2.131924130358973,
+          "percent_of_17": 12.540729868910393
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.004052126844721034,
+          "percent_of_17": 0.023836040439201466
+        },
+        "cwatm_R1": {
+          "km3_yr": 0.004607851094189817,
+          "percent_of_17": 0.027105005833868257
+        }
+      },
+      "Central Valley": {
+        "watergap_R0": {
+          "km3_yr": 2.1684514380579363,
+          "percent_of_17": 12.755596807631612
+        },
+        "watergap_R1": {
+          "km3_yr": 2.094714029486804,
+          "percent_of_17": 12.321846928008453
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.08190311458675525,
+          "percent_of_17": 0.4817830305410518
+        },
+        "cwatm_R1": {
+          "km3_yr": 0.0421453489204441,
+          "percent_of_17": 0.24791381166797585
+        }
+      },
+      "Indo-Gangetic": {
+        "watergap_R0": {
+          "km3_yr": 0.05551161217057777,
+          "percent_of_17": 0.32653889801823976
+        },
+        "watergap_R1": {
+          "km3_yr": 0.023352530267400886,
+          "percent_of_17": 0.13736782171029555
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.0005212092380580008,
+          "percent_of_17": 0.003065936717114586
+        },
+        "cwatm_R1": {
+          "km3_yr": 0.10792706078851916,
+          "percent_of_17": 0.6348650493488707
+        }
+      },
+      "Nubian Sandstone": {
+        "watergap_R0": {
+          "km3_yr": 0.011663843626185534,
+          "percent_of_17": 0.06861084546865996
+        },
+        "watergap_R1": {
+          "km3_yr": 0.008226505889605945,
+          "percent_of_17": 0.04839120992039121
+        },
+        "cwatm_R0": {
+          "km3_yr": 4.3330741679537966e-07,
+          "percent_of_17": 2.5488671764547498e-06
+        },
+        "cwatm_R1": {
+          "km3_yr": 1.1257985506171979e-06,
+          "percent_of_17": 6.6223442681810204e-06
+        }
+      },
+      "Nile Delta": {
+        "watergap_R0": {
+          "km3_yr": 0.274384216451058,
+          "percent_of_17": 1.6140248169736073
+        },
+        "watergap_R1": {
+          "km3_yr": 0.5269174235409464,
+          "percent_of_17": 3.099514179586031
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.0,
+          "percent_of_17": 0.0
+        },
+        "cwatm_R1": {
+          "km3_yr": 0.0,
+          "percent_of_17": 0.0
+        }
+      },
+      "Java (Jakarta)": {
+        "watergap_R0": {
+          "km3_yr": 2.9248310673171885e-06,
+          "percent_of_17": 1.7204888783926783e-05
+        },
+        "watergap_R1": {
+          "km3_yr": 0.00020485325913527074,
+          "percent_of_17": 0.001205019141628066
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.2079476182551144,
+          "percent_of_17": 1.2232212928926152
+        },
+        "cwatm_R1": {
+          "km3_yr": 0.15314255512923483,
+          "percent_of_17": 0.900838539558155
+        }
+      },
+      "High Plains": {
+        "watergap_R0": {
+          "km3_yr": 0.0002297917369376026,
+          "percent_of_17": 0.0013517161116259654
+        },
+        "watergap_R1": {
+          "km3_yr": 0.00018997828904102426,
+          "percent_of_17": 0.0011175193197049212
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.0,
+          "percent_of_17": 0.0
+        },
+        "cwatm_R1": {
+          "km3_yr": 0.0,
+          "percent_of_17": 0.0
+        }
+      },
+      "Iran Central": {
+        "watergap_R0": {
+          "km3_yr": 1.206536494705567,
+          "percent_of_17": 7.097273561238117
+        },
+        "watergap_R1": {
+          "km3_yr": 0.9429098086798813,
+          "percent_of_17": 5.546528149390249
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.0004385210788569652,
+          "percent_of_17": 0.0025795357770436434
+        },
+        "cwatm_R1": {
+          "km3_yr": 0.0002793022833079264,
+          "percent_of_17": 0.0016429545711709168
+        }
+      },
+      "Arabian Shield": {
+        "watergap_R0": {
+          "km3_yr": 0.20555400381911015,
+          "percent_of_17": 1.2091412096639649
+        },
+        "watergap_R1": {
+          "km3_yr": 0.16129030945610623,
+          "percent_of_17": 0.9487665027842291
+        },
+        "cwatm_R0": {
+          "km3_yr": 4.5163498078372755e-08,
+          "percent_of_17": 2.656676377182864e-07
+        },
+        "cwatm_R1": {
+          "km3_yr": 2.267850855887643e-05,
+          "percent_of_17": 0.0001334029885572632
+        }
+      },
+      "Murray-Darling": {
+        "watergap_R0": {
+          "km3_yr": 0.04121698173399357,
+          "percent_of_17": 0.24245283588052016
+        },
+        "watergap_R1": {
+          "km3_yr": 0.01534808312952428,
+          "percent_of_17": 0.09028283970899835
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.00016765560175174268,
+          "percent_of_17": 0.000986209429356675
+        },
+        "cwatm_R1": {
+          "km3_yr": 0.002892551223806517,
+          "percent_of_17": 0.017015006820619426
+        }
+      },
+      "NW Sahara": {
+        "watergap_R0": {
+          "km3_yr": 0.1697517875765554,
+          "percent_of_17": 0.9985399357803917
+        },
+        "watergap_R1": {
+          "km3_yr": 0.13806213742566434,
+          "percent_of_17": 0.8121302000968053
+        },
+        "cwatm_R0": {
+          "km3_yr": 0.0,
+          "percent_of_17": 0.0
+        },
+        "cwatm_R1": {
+          "km3_yr": 2.0503384169645936e-06,
+          "percent_of_17": 1.2060813949327714e-05
+        }
+      },
+      "Rest of world": {
+        "watergap_R0": {
+          "km3_yr": 6.662152936681804,
+          "percent_of_17": 39.1891352693606
+        },
+        "watergap_R1": {
+          "km3_yr": 6.909428025275969,
+          "percent_of_17": 40.643693262702975
+        },
+        "cwatm_R0": {
+          "km3_yr": 16.380613104145613,
+          "percent_of_17": 96.35654838347207
+        },
+        "cwatm_R1": {
+          "km3_yr": 15.858239725698326,
+          "percent_of_17": 93.28376101865146
+        }
+      }
+    },
+    "agreement_between_fields": {
+      "n_cells_union_with_loss": 4878,
+      "top5pct_cells_share_of_loss": {
+        "watergap_R0": 0.7507813278141162,
+        "watergap_R1": 0.8747138271777868,
+        "cwatm_R0": 0.6540174391202294,
+        "cwatm_R1": 0.6906138827332347
+      },
+      "spearman": {
+        "watergap_R0|watergap_R1": 0.6722237802646814,
+        "watergap_R0|cwatm_R0": -0.17429825032890853,
+        "watergap_R0|cwatm_R1": -0.35167574753780606,
+        "watergap_R1|cwatm_R0": -0.2645132685613576,
+        "watergap_R1|cwatm_R1": -0.41161212886619714,
+        "cwatm_R0|cwatm_R1": 0.6049612710392124
+      },
+      "share_of_loss_a_where_b_below_1pct_of_b_cell_max": {
+        "watergap_R0|watergap_R1": 0.08791991095986093,
+        "watergap_R0|cwatm_R0": 0.9740444075146142,
+        "watergap_R0|cwatm_R1": 0.970949145654888,
+        "watergap_R1|watergap_R0": 0.09867144301555596,
+        "watergap_R1|cwatm_R0": 0.9603183773016459,
+        "watergap_R1|cwatm_R1": 0.9689567042408728,
+        "cwatm_R0|watergap_R0": 0.9614539169445673,
+        "cwatm_R0|watergap_R1": 0.9878205808739722,
+        "cwatm_R0|cwatm_R1": 0.11492600124090854,
+        "cwatm_R1|watergap_R0": 0.9748596727454342,
+        "cwatm_R1|watergap_R1": 0.9815535389858016,
+        "cwatm_R1|cwatm_R0": 0.2781248108853055
+      }
+    }
+  },
+  "labels": {
+    "ratio_consolidation": "cumulative-pattern proxy (superseded by consolidation_per_cell_2010_2014)",
+    "reference_1deg_raster_*": "classifier-based map (includes the porosity and inelastic-share prefactor)"
+  },
+  "reference_1deg_raster_stored_trends": {
+    "capacity_loss_file": "capacity_loss_1deg_global_alpha9.tif",
+    "total_loss_km3_yr": 18.087587638653176,
+    "groundwater_trend_used": "watergap_trend_2002_2019.tif (block mean to 1 degree)",
+    "groundwater_trend_below_0.0": {
+      "n_cells": 2118,
+      "mean": 37.01978168984249,
+      "share_cells_ratio_gt_1": 0.3857412653446648,
+      "share_of_loss_in_cells_ratio_gt_1": 0.7111918873221655,
+      "sum_loss_km3_yr": 11.819356016818908,
+      "sum_decline_km3_yr": 113.02134728584758,
+      "aggregate_ratio": 0.10457631501176518,
+      "p10": 0.008934437725006175,
+      "p25": 0.06246854793504378,
+      "p50": 0.4902901484333766,
+      "p75": 2.6835937962771794,
+      "p90": 14.2363939494604
+    },
+    "grace_tws_trend_below_0.0": {
+      "n_cells": 1842,
+      "mean": 0.31306573288080497,
+      "share_cells_ratio_gt_1": 0.0494028230184582,
+      "share_of_loss_in_cells_ratio_gt_1": 0.16173214419710785,
+      "sum_loss_km3_yr": 10.208578335066884,
+      "sum_decline_km3_yr": 140.80006032751328,
+      "aggregate_ratio": 0.07250407642809836,
+      "p10": 0.0011497989837322702,
+      "p25": 0.005154315577257332,
+      "p50": 0.02662989180147749,
+      "p75": 0.14363043634336356,
+      "p90": 0.5205004222587828
+    },
+    "groundwater_trend_below_-0.1": {
+      "n_cells": 444,
+      "mean": 0.1549233230469568,
+      "share_cells_ratio_gt_1": 0.033783783783783786,
+      "share_of_loss_in_cells_ratio_gt_1": 0.1868066978013079,
+      "sum_loss_km3_yr": 3.0637150572067564,
+      "sum_decline_km3_yr": 108.01635848958301,
+      "aggregate_ratio": 0.028363435872560155,
+      "p10": 0.0007789271902691986,
+      "p25": 0.00443774052158369,
+      "p50": 0.023134334788101625,
+      "p75": 0.11767291333408739,
+      "p90": 0.42291798042142537
+    },
+    "grace_tws_trend_below_-0.1": {
+      "n_cells": 1608,
+      "mean": 0.12421480581475318,
+      "share_cells_ratio_gt_1": 0.020522388059701493,
+      "share_of_loss_in_cells_ratio_gt_1": 0.12502955186260553,
+      "sum_loss_km3_yr": 9.552030250627197,
+      "sum_decline_km3_yr": 139.73653795004793,
+      "aggregate_ratio": 0.06835742741845939,
+      "p10": 0.0009747130315328615,
+      "p25": 0.004134438352177303,
+      "p50": 0.02164349377590332,
+      "p75": 0.09911386971957861,
+      "p90": 0.3143229542843406
+    },
+    "basins": {
+      "Bengal Delta": {
+        "groundwater": {
+          "n_cells": 23,
+          "loss_km3_yr": 0.5630492221555686,
+          "decline_km3_yr": 2.0413252356827445,
+          "aggregate_ratio": 0.2758253375372839,
+          "median_ratio": 1.0199285263069706
+        },
+        "grace_tws": {
+          "n_cells": 19,
+          "loss_km3_yr": 0.5332125519689707,
+          "decline_km3_yr": 1.566388693999667,
+          "aggregate_ratio": 0.34040883594955523,
+          "median_ratio": 0.27491666815617116
+        }
+      },
+      "Mexico Valley": {
+        "groundwater": {
+          "n_cells": 3,
+          "loss_km3_yr": 0.026538573526538274,
+          "decline_km3_yr": 2.7437696241191767,
+          "aggregate_ratio": 0.00967230386008004,
+          "median_ratio": 0.007549546622432432
+        },
+        "grace_tws": {
+          "n_cells": 3,
+          "loss_km3_yr": 0.026538573526538274,
+          "decline_km3_yr": 0.10117824246969856,
+          "aggregate_ratio": 0.2622952611030598,
+          "median_ratio": 0.16765916068358702
+        }
+      },
+      "North China Plain": {
+        "groundwater": {
+          "n_cells": 26,
+          "loss_km3_yr": 0.7604594329913572,
+          "decline_km3_yr": 4.986974559218538,
+          "aggregate_ratio": 0.1524891342358325,
+          "median_ratio": 0.17531359537165053
+        },
+        "grace_tws": {
+          "n_cells": 30,
+          "loss_km3_yr": 1.0869603132063186,
+          "decline_km3_yr": 4.643942879287875,
+          "aggregate_ratio": 0.2340597938993165,
+          "median_ratio": 0.07370888125715558
+        }
+      },
+      "Central Valley": {
+        "groundwater": {
+          "n_cells": 7,
+          "loss_km3_yr": 0.2147853889211554,
+          "decline_km3_yr": 1.8368595479587082,
+          "aggregate_ratio": 0.11693076324743784,
+          "median_ratio": 0.1776395558839582
+        },
+        "grace_tws": {
+          "n_cells": 20,
+          "loss_km3_yr": 0.2826680243681861,
+          "decline_km3_yr": 2.527041454961532,
+          "aggregate_ratio": 0.11185729613307394,
+          "median_ratio": 0.017394941411030714
+        }
+      },
+      "Indo-Gangetic": {
+        "groundwater": {
+          "n_cells": 19,
+          "loss_km3_yr": 0.3441435675828297,
+          "decline_km3_yr": 2.061723298914205,
+          "aggregate_ratio": 0.16692034656836394,
+          "median_ratio": 0.275527311247595
+        },
+        "grace_tws": {
+          "n_cells": 30,
+          "loss_km3_yr": 0.3487043134317935,
+          "decline_km3_yr": 3.2334835990081627,
+          "aggregate_ratio": 0.10784168305005626,
+          "median_ratio": 0.012019485778692877
+        }
+      },
+      "Nubian Sandstone": {
+        "groundwater": {
+          "n_cells": 9,
+          "loss_km3_yr": 0.0074720493040690335,
+          "decline_km3_yr": 0.13159747628534407,
+          "aggregate_ratio": 0.056779579023744475,
+          "median_ratio": 0.053978414908487364
+        },
+        "grace_tws": {
+          "n_cells": 7,
+          "loss_km3_yr": 0.0010015168616371722,
+          "decline_km3_yr": 0.2597099137019441,
+          "aggregate_ratio": 0.0038562904563842044,
+          "median_ratio": 0.002471825862460122
+        }
+      },
+      "Nile Delta": {
+        "groundwater": {
+          "n_cells": 5,
+          "loss_km3_yr": 0.001663840265808602,
+          "decline_km3_yr": 2.1687758599099967,
+          "aggregate_ratio": 0.0007671794474315344,
+          "median_ratio": 0.0037885551990330863
+        },
+        "grace_tws": {
+          "n_cells": 2,
+          "loss_km3_yr": 0.0009128157994523157,
+          "decline_km3_yr": 0.10027732137533339,
+          "aggregate_ratio": 0.009102913669140485,
+          "median_ratio": 0.02102211117827921
+        }
+      },
+      "Java (Jakarta)": {
+        "groundwater": {
+          "n_cells": 3,
+          "loss_km3_yr": 0.0689779503888009,
+          "decline_km3_yr": 0.0230188541142482,
+          "aggregate_ratio": 2.9965848884764843,
+          "median_ratio": 3.115931100564676
+        },
+        "grace_tws": {
+          "n_cells": 2,
+          "loss_km3_yr": 0.001038583756024721,
+          "decline_km3_yr": 0.06003158631760154,
+          "aggregate_ratio": 0.01730062155162812,
+          "median_ratio": 0.01730062155162812
+        }
+      }
+    }
+  },
+  "reference_1deg_raster_recomputed_2002_2014_trend": {
+    "capacity_loss_file": "capacity_loss_1deg_global_alpha9.tif",
+    "total_loss_km3_yr": 18.087587638653176,
+    "groundwater_trend_used": "ensemble-mean 2002-2014 groundwstor trend",
+    "groundwater_trend_below_0.0": {
+      "n_cells": 2111,
+      "mean": 37.166234473508396,
+      "share_cells_ratio_gt_1": 0.388915206063477,
+      "share_of_loss_in_cells_ratio_gt_1": 0.7133696870546202,
+      "sum_loss_km3_yr": 11.804539561542054,
+      "sum_decline_km3_yr": 74.0499992433639,
+      "aggregate_ratio": 0.15941309496502035,
+      "p10": 0.009680350205982659,
+      "p25": 0.06734116813239154,
+      "p50": 0.5004944307384991,
+      "p75": 2.705853186946742,
+      "p90": 14.244138362963694
+    },
+    "grace_tws_trend_below_0.0": {
+      "n_cells": 1842,
+      "mean": 0.31306573288080497,
+      "share_cells_ratio_gt_1": 0.0494028230184582,
+      "share_of_loss_in_cells_ratio_gt_1": 0.16173214419710785,
+      "sum_loss_km3_yr": 10.208578335066884,
+      "sum_decline_km3_yr": 140.80006032751328,
+      "aggregate_ratio": 0.07250407642809836,
+      "p10": 0.0011497989837322702,
+      "p25": 0.005154315577257332,
+      "p50": 0.02662989180147749,
+      "p75": 0.14363043634336356,
+      "p90": 0.5205004222587828
+    },
+    "groundwater_trend_below_-0.1": {
+      "n_cells": 432,
+      "mean": 0.16145754204968182,
+      "share_cells_ratio_gt_1": 0.034722222222222224,
+      "share_of_loss_in_cells_ratio_gt_1": 0.1886619910049822,
+      "sum_loss_km3_yr": 3.033586626496618,
+      "sum_decline_km3_yr": 69.04054756736048,
+      "aggregate_ratio": 0.04393920287982728,
+      "p10": 0.0009369512866246064,
+      "p25": 0.0052278808428434425,
+      "p50": 0.024606888529402036,
+      "p75": 0.1200005114192037,
+      "p90": 0.43453832444389834
+    },
+    "grace_tws_trend_below_-0.1": {
+      "n_cells": 1608,
+      "mean": 0.12421480581475318,
+      "share_cells_ratio_gt_1": 0.020522388059701493,
+      "share_of_loss_in_cells_ratio_gt_1": 0.12502955186260553,
+      "sum_loss_km3_yr": 9.552030250627197,
+      "sum_decline_km3_yr": 139.73653795004793,
+      "aggregate_ratio": 0.06835742741845939,
+      "p10": 0.0009747130315328615,
+      "p25": 0.004134438352177303,
+      "p50": 0.02164349377590332,
+      "p75": 0.09911386971957861,
+      "p90": 0.3143229542843406
+    },
+    "basins": {
+      "Bengal Delta": {
+        "groundwater": {
+          "n_cells": 23,
+          "loss_km3_yr": 0.5630492221555686,
+          "decline_km3_yr": 2.041325208216052,
+          "aggregate_ratio": 0.27582534124860325,
+          "median_ratio": 1.0199286433211143
+        },
+        "grace_tws": {
+          "n_cells": 19,
+          "loss_km3_yr": 0.5332125519689707,
+          "decline_km3_yr": 1.566388693999667,
+          "aggregate_ratio": 0.34040883594955523,
+          "median_ratio": 0.27491666815617116
+        }
+      },
+      "Mexico Valley": {
+        "groundwater": {
+          "n_cells": 3,
+          "loss_km3_yr": 0.026538573526538274,
+          "decline_km3_yr": 1.85087478859787,
+          "aggregate_ratio": 0.014338394844441405,
+          "median_ratio": 0.007549546950615483
+        },
+        "grace_tws": {
+          "n_cells": 3,
+          "loss_km3_yr": 0.026538573526538274,
+          "decline_km3_yr": 0.10117824246969856,
+          "aggregate_ratio": 0.2622952611030598,
+          "median_ratio": 0.16765916068358702
+        }
+      },
+      "North China Plain": {
+        "groundwater": {
+          "n_cells": 26,
+          "loss_km3_yr": 0.7604594329913572,
+          "decline_km3_yr": 4.986974747993436,
+          "aggregate_ratio": 0.1524891284635713,
+          "median_ratio": 0.17531360169417118
+        },
+        "grace_tws": {
+          "n_cells": 30,
+          "loss_km3_yr": 1.0869603132063186,
+          "decline_km3_yr": 4.643942879287875,
+          "aggregate_ratio": 0.2340597938993165,
+          "median_ratio": 0.07370888125715558
+        }
+      },
+      "Central Valley": {
+        "groundwater": {
+          "n_cells": 7,
+          "loss_km3_yr": 0.2147853889211554,
+          "decline_km3_yr": 1.8368595826639356,
+          "aggregate_ratio": 0.1169307610381733,
+          "median_ratio": 0.17763956678660198
+        },
+        "grace_tws": {
+          "n_cells": 20,
+          "loss_km3_yr": 0.2826680243681861,
+          "decline_km3_yr": 2.527041454961532,
+          "aggregate_ratio": 0.11185729613307394,
+          "median_ratio": 0.017394941411030714
+        }
+      },
+      "Indo-Gangetic": {
+        "groundwater": {
+          "n_cells": 19,
+          "loss_km3_yr": 0.3441435675828297,
+          "decline_km3_yr": 2.0617232678173423,
+          "aggregate_ratio": 0.1669203490860147,
+          "median_ratio": 0.2755273096004371
+        },
+        "grace_tws": {
+          "n_cells": 30,
+          "loss_km3_yr": 0.3487043134317935,
+          "decline_km3_yr": 3.2334835990081627,
+          "aggregate_ratio": 0.10784168305005626,
+          "median_ratio": 0.012019485778692877
+        }
+      },
+      "Nubian Sandstone": {
+        "groundwater": {
+          "n_cells": 9,
+          "loss_km3_yr": 0.0074720493040690335,
+          "decline_km3_yr": 0.13159746697480462,
+          "aggregate_ratio": 0.056779583040907744,
+          "median_ratio": 0.05397841991369038
+        },
+        "grace_tws": {
+          "n_cells": 7,
+          "loss_km3_yr": 0.0010015168616371722,
+          "decline_km3_yr": 0.2597099137019441,
+          "aggregate_ratio": 0.0038562904563842044,
+          "median_ratio": 0.002471825862460122
+        }
+      },
+      "Nile Delta": {
+        "groundwater": {
+          "n_cells": 5,
+          "loss_km3_yr": 0.001663840265808602,
+          "decline_km3_yr": 2.1687759931909216,
+          "aggregate_ratio": 0.0007671794002849472,
+          "median_ratio": 0.0037885552392431035
+        },
+        "grace_tws": {
+          "n_cells": 2,
+          "loss_km3_yr": 0.0009128157994523157,
+          "decline_km3_yr": 0.10027732137533339,
+          "aggregate_ratio": 0.009102913669140485,
+          "median_ratio": 0.02102211117827921
+        }
+      },
+      "Java (Jakarta)": {
+        "groundwater": {
+          "n_cells": 3,
+          "loss_km3_yr": 0.0689779503888009,
+          "decline_km3_yr": 0.023018853555449154,
+          "aggregate_ratio": 2.996584961220714,
+          "median_ratio": 3.1159310433587026
+        },
+        "grace_tws": {
+          "n_cells": 2,
+          "loss_km3_yr": 0.001038583756024721,
+          "decline_km3_yr": 0.06003158631760154,
+          "aggregate_ratio": 0.01730062155162812,
+          "median_ratio": 0.01730062155162812
+        }
+      }
+    }
+  },
+  "stored_grace_trend_1deg_vs_block_mean_of_0.5deg_max_abs_diff": 2.86102294921875e-06,
+  "runtime_s": 12.1
+}

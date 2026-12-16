@@ -1,0 +1,291 @@
+{
+  "grid_population_millions": 7840.952858389434,
+  "reproduction": {
+    "stored": {
+      "exposure_summary.json": {
+        "population_exposed_millions": 580.990208,
+        "population_exposed_supp_millions": 833.669248,
+        "total_power_plants_exposed": 1292,
+        "total_exposed_capacity_mw": 321675.13118,
+        "total_dams_reservoirs_exposed": 92,
+        "exposure_cells_2km": 322571,
+        "exposure_cells_2km_supp": 541318
+      },
+      "exposure_summary_alpha_field.json": {
+        "population_exposed_millions": 529.98096,
+        "population_exposed_supp_millions": 796.21568,
+        "total_power_plants_exposed": 1264,
+        "total_exposed_capacity_mw": 308973.73118,
+        "total_dams_reservoirs_exposed": 93,
+        "exposure_cells_2km": 329908,
+        "exposure_cells_2km_supp": 540999
+      }
+    },
+    "computed": {
+      "global_alpha9": {
+        "main": {
+          "pop_millions": 528.930624,
+          "cells": 327914,
+          "plants": 1264,
+          "capacity_mw": 309441.53118,
+          "dams": 92
+        },
+        "supp": {
+          "pop_millions": 786.47168,
+          "cells": 533425,
+          "plants": 1990,
+          "capacity_mw": 511580.87476,
+          "dams": 187
+        }
+      },
+      "regional_polygon": {
+        "main": {
+          "pop_millions": 580.990208,
+          "cells": 322571,
+          "plants": 1292,
+          "capacity_mw": 321675.13118,
+          "dams": 92
+        },
+        "supp": {
+          "pop_millions": 833.669248,
+          "cells": 541318,
+          "plants": 2072,
+          "capacity_mw": 528633.9247600001,
+          "dams": 189
+        }
+      },
+      "current_default_v17": {
+        "main": {
+          "pop_millions": 529.8992,
+          "cells": 299848,
+          "plants": 1233,
+          "capacity_mw": 307447.23118,
+          "dams": 86
+        },
+        "supp": {
+          "pop_millions": 770.488128,
+          "cells": 516714,
+          "plants": 2028,
+          "capacity_mw": 503551.52476000006,
+          "dams": 183
+        }
+      },
+      "alpha_field": {
+        "main": {
+          "pop_millions": 555.313024,
+          "cells": 300350,
+          "plants": 1242,
+          "capacity_mw": 313366.03118,
+          "dams": 86
+        },
+        "supp": {
+          "pop_millions": 823.651968,
+          "cells": 522760,
+          "plants": 2049,
+          "capacity_mw": 519159.52476,
+          "dams": 183
+        }
+      }
+    }
+  },
+  "concentration_m1_thr0.5": {
+    "total_millions": 528.9306705694838,
+    "countries_top15": {
+      "China": [
+        100.27880482684085,
+        18.958780499318305
+      ],
+      "India": [
+        86.92287756729301,
+        16.433699613922133
+      ],
+      "Bangladesh": [
+        34.02389940171442,
+        6.432582055618348
+      ],
+      "Mexico": [
+        32.38432363649875,
+        6.122602722513995
+      ],
+      "United States of America": [
+        30.262251072384252,
+        5.721402209443024
+      ],
+      "South Korea": [
+        29.021642757075213,
+        5.486851939561093
+      ],
+      "Iran": [
+        19.575560398413078,
+        3.7009690471034054
+      ],
+      "Pakistan": [
+        19.561773436739085,
+        3.6983624745521952
+      ],
+      "Japan": [
+        18.768059615906445,
+        3.548302388231606
+      ],
+      "Egypt": [
+        13.478572224787488,
+        2.5482682277198094
+      ],
+      "Morocco": [
+        11.469830620044728,
+        2.168494144553105
+      ],
+      "Brazil": [
+        10.082607197281703,
+        1.9062247206096146
+      ],
+      "Turkey": [
+        9.795133751694584,
+        1.8518747912932438
+      ],
+      "Spain": [
+        8.619093302005021,
+        1.6295317669374514
+      ],
+      "Argentina": [
+        8.457162664352797,
+        1.598917048097669
+      ]
+    },
+    "unassigned_share_pct": 0.00011648361172767408,
+    "basin_boxes": {
+      "Central Valley": [
+        4.798454570656496,
+        0.9071991543788043
+      ],
+      "High Plains": [
+        0.05599819088894615,
+        0.01058705686865437
+      ],
+      "Indo-Gangetic": [
+        1.7018236711921693,
+        0.3217479654488303
+      ],
+      "North China Plain": [
+        53.224658592019296,
+        10.062690925960846
+      ],
+      "Iran Central": [
+        15.916691291799577,
+        3.009220712170567
+      ],
+      "Arabian": [
+        6.167861056567841,
+        1.1661000958645658
+      ],
+      "Bengal Delta": [
+        54.561605483540625,
+        10.315455033983145
+      ],
+      "Mexico Valley": [
+        10.67876031675843,
+        2.018933843496148
+      ],
+      "Murray-Darling": [
+        0.0028898462045856867,
+        0.0005463563308730567
+      ],
+      "Mekong delta": [
+        0.0,
+        0.0
+      ],
+      "Nile Delta": [
+        12.296687397712207,
+        2.324820261315671
+      ],
+      "Java": [
+        0.0,
+        0.0
+      ],
+      "Po plain": [
+        0.0,
+        0.0
+      ],
+      "Mesopotamia": [
+        0.4016032416088253,
+        0.07592738783259272
+      ]
+    },
+    "basin_boxes_outside_all_pct": 69.81883199494085,
+    "loss_rank_concentration": {
+      "n_cells_with_loss": 9979,
+      "top1pct_cells": {
+        "n_cells": 100,
+        "share_of_loss_volume_pct": 75.51937039129999,
+        "share_of_exposed_pop_pct": 38.210204841907625,
+        "share_of_exposed_2km_cells_pct": 23.625715022683476
+      },
+      "top5pct_cells": {
+        "n_cells": 499,
+        "share_of_loss_volume_pct": 96.80262601617748,
+        "share_of_exposed_pop_pct": 86.1296730204278,
+        "share_of_exposed_2km_cells_pct": 78.346255582361
+      }
+    }
+  },
+  "volumes_eligible_area_km3": {
+    "watergap_cum_to_2100": 1761270699347.1797,
+    "cwatm_cum_to_2100": 3910097858010.5005
+  },
+  "overlap_watergap_cwatm": {
+    "thr0.5": {
+      "as_stored": {
+        "jaccard": 0.013483850736908122,
+        "cells_a": 542,
+        "cells_b": 2690,
+        "cells_common": 43,
+        "pop_a_millions": 148.1605346116641,
+        "pop_b_millions": 174.642846526228,
+        "pop_common_millions": 12.328388766825398,
+        "common_share_of_a_pct": 8.32096671299054,
+        "common_share_of_b_pct": 7.0592005410160965,
+        "pop_weighted_jaccard": 0.03970815386023434
+      },
+      "cwatm_scaled_to_watergap_volume": {
+        "jaccard": 0.01232394366197183,
+        "cells_a": 542,
+        "cells_b": 1758,
+        "cells_common": 28,
+        "pop_a_millions": 148.1605346116641,
+        "pop_b_millions": 114.70090112314325,
+        "pop_common_millions": 11.193419773431913,
+        "common_share_of_a_pct": 7.5549266900058125,
+        "common_share_of_b_pct": 9.75878974256237,
+        "pop_weighted_jaccard": 0.04447692620245321
+      },
+      "scale_applied": 0.45044159080032153
+    },
+    "thr0.1": {
+      "as_stored": {
+        "jaccard": 0.03890909090909091,
+        "cells_a": 826,
+        "cells_b": 4888,
+        "cells_common": 214,
+        "pop_a_millions": 221.20716753299303,
+        "pop_b_millions": 477.6057584885767,
+        "pop_common_millions": 60.436563334372046,
+        "common_share_of_a_pct": 27.321250033798268,
+        "common_share_of_b_pct": 12.654069231834347,
+        "pop_weighted_jaccard": 0.0946723075396602
+      },
+      "cwatm_scaled_to_watergap_volume": {
+        "jaccard": 0.03273542600896861,
+        "cells_a": 826,
+        "cells_b": 3780,
+        "cells_common": 146,
+        "pop_a_millions": 221.20716753299303,
+        "pop_b_millions": 319.4551678148691,
+        "pop_common_millions": 26.51191052341898,
+        "common_share_of_a_pct": 11.985104650582686,
+        "common_share_of_b_pct": 8.299102094596003,
+        "pop_weighted_jaccard": 0.05156450183323583
+      },
+      "scale_applied": 0.45044159080032153
+    }
+  }
+}

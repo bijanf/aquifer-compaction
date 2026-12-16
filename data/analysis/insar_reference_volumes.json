@@ -1,0 +1,593 @@
+{
+  "iran_native": {
+    "unit": "km3/yr",
+    "native_rate_units": "cm/yr (raster metadata)",
+    "valid_pixels": 7842872,
+    "rate_min_cm_yr": 0.0,
+    "rate_max_cm_yr": 37.0,
+    "negative_pixels": 0,
+    "total_volume_all_valid": 1.73714673234594,
+    "total_volume_above_1_cm_yr": 1.632031515844874,
+    "area_valid_km2": 55999.09674460686,
+    "area_above_1_cm_yr_km2": 39569.288677521305,
+    "volume_on_stored_2km_grid": 1.73714673234594,
+    "volume_outside_stored_2km_grid": 0.0,
+    "volume_on_0p5deg_grid": 1.7371467323459377,
+    "volume_outside_0p5deg_grid": 0.0
+  },
+  "block_factor_stored_vs_native": {
+    "blocks_with_stored_positive_and_native_valid": 20577,
+    "nodata_ignored": {
+      "n": 20577,
+      "median": 9.999508032462465,
+      "p05": 9.94522552746015,
+      "p95": 10.037656396869059
+    },
+    "nodata_as_zero": {
+      "n": 20577,
+      "median": 8.300928378786846,
+      "p05": 0.27682233066410394,
+      "p95": 10.01158257237342
+    },
+    "blocks_without_any_nodata_pixel": {
+      "n": 6981,
+      "median": 9.999878095000545,
+      "p05": 9.978227935590436,
+      "p95": 10.02285281582538
+    },
+    "native_pixels_per_block_median": 576.0,
+    "valid_fraction_per_block_median": 0.8298611111111112,
+    "stored_cells_valid": 20865,
+    "stored_cells_positive": 20828,
+    "stored_cells_zero": 37
+  },
+  "model_units": "mm/yr",
+  "calibration_factor": 9.014527714430017,
+  "area_in_stored_script": "whole 0.5 degree cell",
+  "comparison": {
+    "rate_2010_2014_mean": {
+      "Iran": {
+        "stored_json_regional_volume": {
+          "model": 1.1971189975738525,
+          "insar": 0.1937720626592636,
+          "ratio_model_over_insar": 6.1779752000623205
+        },
+        "stored_json_gate_2deg": {
+          "n_pairs": 21,
+          "model_mean_mm_yr": 1.9218389987945557,
+          "insar_mean_mm_yr": 0.20668722689151764,
+          "spearman_rho": 0.425974025974026,
+          "spearman_p": 0.05417854233992367,
+          "relative_bias": 8.298295974731445,
+          "rho_gate": 0.4,
+          "bias_gate": 0.6,
+          "rho_gate_pass": true,
+          "bias_gate_pass": false
+        },
+        "stored_raster_uplift_set_to_zero": {
+          "model_km3_yr": 0.3125231664950988,
+          "obs_km3_yr": 0.19377206909354128,
+          "ratio_model_over_obs": 1.6128390843792444,
+          "regional_factor": 5.589229453662181,
+          "model_eligible_area_km3_yr": 0.04026616455231968,
+          "gate_2deg": {
+            "n_pairs": 21,
+            "model_mean_mm_yr": 0.29532378911972046,
+            "obs_mean_mm_yr": 0.20668722689151764,
+            "spearman_rho": 0.4402597402597402,
+            "relative_bias": 0.4288439154624939
+          }
+        },
+        "native_observation_mass_conserving_0p5deg": {
+          "model_km3_yr": 0.3125231664950988,
+          "obs_km3_yr": 1.737146733144508,
+          "ratio_model_over_obs": 0.1799060266655672,
+          "regional_factor": 50.10686902216676,
+          "model_eligible_area_km3_yr": 0.04026616455231968,
+          "gate_2deg": {
+            "n_pairs": 35,
+            "model_mean_mm_yr": 0.23586174845695496,
+            "obs_mean_mm_yr": 1.2052785158157349,
+            "spearman_rho": 0.4473389355742297,
+            "relative_bias": -0.8043093085289001
+          }
+        }
+      },
+      "California": {
+        "stored_json_regional_volume": {
+          "model": 0.559602677822113,
+          "insar": 0.6153813600540161,
+          "ratio_model_over_insar": 0.90935916189108
+        },
+        "stored_json_gate_2deg": {
+          "n_pairs": 11,
+          "model_mean_mm_yr": 1.9623271226882935,
+          "insar_mean_mm_yr": 1.411199688911438,
+          "spearman_rho": 0.44545454545454555,
+          "spearman_p": 0.16973260492681186,
+          "relative_bias": 0.3905382454395294,
+          "rho_gate": 0.4,
+          "bias_gate": 0.6,
+          "rho_gate_pass": true,
+          "bias_gate_pass": true
+        },
+        "stored_raster_uplift_set_to_zero": {
+          "model_km3_yr": 0.5900775080148545,
+          "obs_km3_yr": 0.6153813459568445,
+          "ratio_model_over_obs": 0.9588810448866539,
+          "regional_factor": 9.401090742695402,
+          "model_eligible_area_km3_yr": 0.1591693820921588,
+          "gate_2deg": {
+            "n_pairs": 11,
+            "model_mean_mm_yr": 2.074312686920166,
+            "obs_mean_mm_yr": 1.411199688911438,
+            "spearman_rho": 0.48181818181818187,
+            "relative_bias": 0.46989309787750244
+          }
+        },
+        "stored_raster_uplift_kept_negative": {
+          "model_km3_yr": 0.5900775080148545,
+          "obs_km3_yr": -0.024349865704211354,
+          "ratio_model_over_obs": -24.23329619895191,
+          "regional_factor": -0.3719893340312448,
+          "model_eligible_area_km3_yr": 0.1591693820921588,
+          "gate_2deg": {
+            "n_pairs": 4,
+            "model_mean_mm_yr": 1.2339422702789307,
+            "obs_mean_mm_yr": 4.560983180999756,
+            "spearman_rho": 0.7999999999999999,
+            "relative_bias": -0.7294569611549377
+          }
+        },
+        "fraction_of_valid_stored_pixels_negative": 0.5532091234584272
+      }
+    },
+    "rate_2010_2014_mean_global_alpha9": {
+      "Iran": {
+        "stored_json_regional_volume": {
+          "model": 1.1971189975738525,
+          "insar": 0.1937720626592636,
+          "ratio_model_over_insar": 6.1779752000623205
+        },
+        "stored_json_gate_2deg": {
+          "n_pairs": 21,
+          "model_mean_mm_yr": 1.9218389987945557,
+          "insar_mean_mm_yr": 0.20668722689151764,
+          "spearman_rho": 0.425974025974026,
+          "spearman_p": 0.05417854233992367,
+          "relative_bias": 8.298295974731445,
+          "rho_gate": 0.4,
+          "bias_gate": 0.6,
+          "rho_gate_pass": true,
+          "bias_gate_pass": false
+        },
+        "stored_raster_uplift_set_to_zero": {
+          "model_km3_yr": 1.1971190164998233,
+          "obs_km3_yr": 0.19377206909354128,
+          "ratio_model_over_obs": 6.177975092591532,
+          "regional_factor": 1.459139536713252,
+          "model_eligible_area_km3_yr": 0.1721667158040549,
+          "gate_2deg": {
+            "n_pairs": 21,
+            "model_mean_mm_yr": 1.9218389987945557,
+            "obs_mean_mm_yr": 0.20668722689151764,
+            "spearman_rho": 0.425974025974026,
+            "relative_bias": 8.298295974731445
+          }
+        },
+        "native_observation_mass_conserving_0p5deg": {
+          "model_km3_yr": 1.1971190164998233,
+          "obs_km3_yr": 1.737146733144508,
+          "ratio_model_over_obs": 0.6891294751669309,
+          "regional_factor": 13.081036349876614,
+          "model_eligible_area_km3_yr": 0.1721667158040549,
+          "gate_2deg": {
+            "n_pairs": 35,
+            "model_mean_mm_yr": 1.3260663747787476,
+            "obs_mean_mm_yr": 1.2052785158157349,
+            "spearman_rho": 0.584873949579832,
+            "relative_bias": 0.10021572560071945
+          }
+        }
+      },
+      "California": {
+        "stored_json_regional_volume": {
+          "model": 0.559602677822113,
+          "insar": 0.6153813600540161,
+          "ratio_model_over_insar": 0.90935916189108
+        },
+        "stored_json_gate_2deg": {
+          "n_pairs": 11,
+          "model_mean_mm_yr": 1.9623271226882935,
+          "insar_mean_mm_yr": 1.411199688911438,
+          "spearman_rho": 0.44545454545454555,
+          "spearman_p": 0.16973260492681186,
+          "relative_bias": 0.3905382454395294,
+          "rho_gate": 0.4,
+          "bias_gate": 0.6,
+          "rho_gate_pass": true,
+          "bias_gate_pass": true
+        },
+        "stored_raster_uplift_set_to_zero": {
+          "model_km3_yr": 0.5596026609580528,
+          "obs_km3_yr": 0.6153813459568445,
+          "ratio_model_over_obs": 0.9093591553184595,
+          "regional_factor": 9.91305543217752,
+          "model_eligible_area_km3_yr": 0.14659424649797212,
+          "gate_2deg": {
+            "n_pairs": 11,
+            "model_mean_mm_yr": 1.9623271226882935,
+            "obs_mean_mm_yr": 1.411199688911438,
+            "spearman_rho": 0.44545454545454555,
+            "relative_bias": 0.3905382454395294
+          }
+        },
+        "stored_raster_uplift_kept_negative": {
+          "model_km3_yr": 0.5596026609580528,
+          "obs_km3_yr": -0.024349865704211354,
+          "ratio_model_over_obs": -22.981755536387556,
+          "regional_factor": -0.3922471327378408,
+          "model_eligible_area_km3_yr": 0.14659424649797212,
+          "gate_2deg": {
+            "n_pairs": 4,
+            "model_mean_mm_yr": 1.127482295036316,
+            "obs_mean_mm_yr": 4.560983180999756,
+            "spearman_rho": 0.7999999999999999,
+            "relative_bias": -0.7527983784675598
+          }
+        },
+        "fraction_of_valid_stored_pixels_negative": 0.5532091234584272
+      }
+    }
+  },
+  "cell_level_comparison": {
+    "global_sums_km3_yr": {
+      "watergap_s1_R0_rate_2010_2014_km3_per_yr": 16.99999984916866,
+      "watergap_s1_R1_rate_2010_2014_km3_per_yr": 17.000000419785824,
+      "cwatm_s1_R0_rate_2010_2014_km3_per_yr": 16.9999998743784,
+      "cwatm_s1_R1_rate_2010_2014_km3_per_yr": 17.00000037790884
+    },
+    "array_names": [
+      "watergap_s1_R0_rate_2010_2014_m_per_yr",
+      "watergap_s1_R0_cumulative_2014_m",
+      "watergap_s1_R0_rate_2010_2014_km3_per_yr",
+      "watergap_s1_R0_cumulative_2014_km3",
+      "watergap_s1_R1_rate_2010_2014_m_per_yr",
+      "watergap_s1_R1_cumulative_2014_m",
+      "watergap_s1_R1_rate_2010_2014_km3_per_yr",
+      "watergap_s1_R1_cumulative_2014_km3",
+      "cwatm_s1_R0_rate_2010_2014_m_per_yr",
+      "cwatm_s1_R0_cumulative_2014_m",
+      "cwatm_s1_R0_rate_2010_2014_km3_per_yr",
+      "cwatm_s1_R0_cumulative_2014_km3",
+      "cwatm_s1_R1_rate_2010_2014_m_per_yr",
+      "cwatm_s1_R1_cumulative_2014_m",
+      "cwatm_s1_R1_rate_2010_2014_km3_per_yr",
+      "cwatm_s1_R1_cumulative_2014_km3",
+      "eligible_area_km2",
+      "lat_deg_north_to_south",
+      "lon_deg_west_to_east"
+    ],
+    "california_net_volume_uplift_kept_km3_yr": 0.24225242647163459,
+    "regions": {
+      "Iran": {
+        "watergap_R0_2010_2014_eligible_area": {
+          "footprint_cells": 316,
+          "footprint_cells_eligible": 211,
+          "obs_km3_yr": 1.737146732345938,
+          "obs_inside_eligible_km3_yr": 1.3582470287113684,
+          "obs_outside_eligible_km3_yr": 0.37889970363456943,
+          "model_km3_yr": 1.5053833563130568,
+          "model_in_window_outside_footprint_km3_yr": 0.1213838993605546,
+          "obs_share_inside_eligible_pct": 78.18838808608398,
+          "ratio_model_over_obs": 0.8665838804993201,
+          "implied_factor": 10.402371792602354,
+          "obs_share_in_cells_with_zero_model_pct": 42.485452210694405,
+          "model_share_in_cells_with_zero_obs_pct": 0.0,
+          "spearman_cell": {
+            "n": 316,
+            "rho": 0.30628460935401197,
+            "ci95": [
+              0.19819149922648638,
+              0.4057967033516132
+            ]
+          },
+          "spearman_2deg_blocks": {
+            "n": 50,
+            "rho": 0.5009469873279353,
+            "ci95": [
+              0.2398219219487433,
+              0.6793733117494801
+            ]
+          }
+        },
+        "watergap_R1_2010_2014_eligible_area": {
+          "footprint_cells": 316,
+          "footprint_cells_eligible": 211,
+          "obs_km3_yr": 1.737146732345938,
+          "obs_inside_eligible_km3_yr": 1.3582470287113684,
+          "obs_outside_eligible_km3_yr": 0.37889970363456943,
+          "model_km3_yr": 1.1409864927729645,
+          "model_in_window_outside_footprint_km3_yr": 0.17143226773879516,
+          "obs_share_inside_eligible_pct": 78.18838808608398,
+          "ratio_model_over_obs": 0.6568164171325435,
+          "implied_factor": 2.736039857993898,
+          "obs_share_in_cells_with_zero_model_pct": 35.42459256983888,
+          "model_share_in_cells_with_zero_obs_pct": 0.0,
+          "spearman_cell": {
+            "n": 316,
+            "rho": 0.322187543231751,
+            "ci95": [
+              0.216193746380519,
+              0.42005508576052775
+            ]
+          },
+          "spearman_2deg_blocks": {
+            "n": 50,
+            "rho": 0.5094169878910546,
+            "ci95": [
+              0.24237252802208928,
+              0.6931489998090009
+            ]
+          }
+        },
+        "watergap_stored_mean_raster_whole_cell": {
+          "footprint_cells": 316,
+          "footprint_cells_eligible": 211,
+          "obs_km3_yr": 1.737146732345938,
+          "obs_inside_eligible_km3_yr": 1.3582470287113684,
+          "obs_outside_eligible_km3_yr": 0.37889970363456943,
+          "model_km3_yr": 1.0419975853195385,
+          "model_in_window_outside_footprint_km3_yr": 0.1551214303963614,
+          "obs_share_inside_eligible_pct": 78.18838808608398,
+          "ratio_model_over_obs": 0.5998327981841626,
+          "implied_factor": 15.028400817226316,
+          "obs_share_in_cells_with_zero_model_pct": 22.212085745382947,
+          "model_share_in_cells_with_zero_obs_pct": 0.0,
+          "spearman_cell": {
+            "n": 316,
+            "rho": 0.30977732573069333,
+            "ci95": [
+              0.20254644043056666,
+              0.4084515961581362
+            ]
+          },
+          "spearman_2deg_blocks": {
+            "n": 50,
+            "rho": 0.62837941243896,
+            "ci95": [
+              0.3908574598844486,
+              0.7741287995160784
+            ]
+          }
+        },
+        "cwatm_R0_2010_2014_eligible_area": {
+          "footprint_cells": 316,
+          "footprint_cells_eligible": 211,
+          "obs_km3_yr": 1.737146732345938,
+          "obs_inside_eligible_km3_yr": 1.3582470287113684,
+          "obs_outside_eligible_km3_yr": 0.37889970363456943,
+          "model_km3_yr": 0.00043010126622663927,
+          "model_in_window_outside_footprint_km3_yr": 0.00013311940933729373,
+          "obs_share_inside_eligible_pct": 78.18838808608398,
+          "ratio_model_over_obs": 0.00024759063711665106,
+          "implied_factor": 46792.46984548365,
+          "obs_share_in_cells_with_zero_model_pct": 96.58761509693964,
+          "model_share_in_cells_with_zero_obs_pct": 0.0,
+          "spearman_cell": {
+            "n": 316,
+            "rho": -0.0553663578587053,
+            "ci95": [
+              -0.15565196583544633,
+              0.06400188268336923
+            ]
+          },
+          "spearman_2deg_blocks": {
+            "n": 50,
+            "rho": -0.001989684676785576,
+            "ci95": [
+              -0.3234847637434253,
+              0.3026513144562869
+            ]
+          }
+        },
+        "cwatm_R1_2010_2014_eligible_area": {
+          "footprint_cells": 316,
+          "footprint_cells_eligible": 211,
+          "obs_km3_yr": 1.737146732345938,
+          "obs_inside_eligible_km3_yr": 1.3582470287113684,
+          "obs_outside_eligible_km3_yr": 0.37889970363456943,
+          "model_km3_yr": 0.00027961357266373583,
+          "model_in_window_outside_footprint_km3_yr": 0.0002790502917465449,
+          "obs_share_inside_eligible_pct": 78.18838808608398,
+          "ratio_model_over_obs": 0.00016096140150816758,
+          "implied_factor": 29047.364600210523,
+          "obs_share_in_cells_with_zero_model_pct": 94.77732626977635,
+          "model_share_in_cells_with_zero_obs_pct": 0.0,
+          "spearman_cell": {
+            "n": 316,
+            "rho": -0.028218278629974895,
+            "ci95": [
+              -0.13775708477906165,
+              0.09195011697686968
+            ]
+          },
+          "spearman_2deg_blocks": {
+            "n": 50,
+            "rho": -0.046034604529335936,
+            "ci95": [
+              -0.34987910163222513,
+              0.24574565637839857
+            ]
+          }
+        }
+      },
+      "California": {
+        "watergap_R0_2010_2014_eligible_area": {
+          "footprint_cells": 144,
+          "footprint_cells_eligible": 90,
+          "obs_km3_yr": 0.615383206588387,
+          "obs_inside_eligible_km3_yr": 0.5881702192889913,
+          "obs_outside_eligible_km3_yr": 0.02721298729939563,
+          "model_km3_yr": 2.2306287904859214,
+          "model_in_window_outside_footprint_km3_yr": 0.013402790196661088,
+          "obs_share_inside_eligible_pct": 95.5778794403147,
+          "ratio_model_over_obs": 3.62478008272645,
+          "implied_factor": 2.4869171394391354,
+          "obs_share_in_cells_with_zero_model_pct": 35.73770718357652,
+          "model_share_in_cells_with_zero_obs_pct": 9.948421885998698e-06,
+          "spearman_cell": {
+            "n": 144,
+            "rho": 0.3103842996788843,
+            "ci95": [
+              0.14446855669370598,
+              0.465949702392336
+            ]
+          },
+          "spearman_2deg_blocks": {
+            "n": 18,
+            "rho": 0.41365639612183824,
+            "ci95": [
+              -0.1754271616051499,
+              0.8066603999809548
+            ]
+          }
+        },
+        "watergap_R1_2010_2014_eligible_area": {
+          "footprint_cells": 144,
+          "footprint_cells_eligible": 90,
+          "obs_km3_yr": 0.615383206588387,
+          "obs_inside_eligible_km3_yr": 0.5881702192889913,
+          "obs_outside_eligible_km3_yr": 0.02721298729939563,
+          "model_km3_yr": 2.1249584133865675,
+          "model_in_window_outside_footprint_km3_yr": 0.008703303234110492,
+          "obs_share_inside_eligible_pct": 95.5778794403147,
+          "ratio_model_over_obs": 3.4530653268344618,
+          "implied_factor": 0.5204291626613459,
+          "obs_share_in_cells_with_zero_model_pct": 31.11675718768681,
+          "model_share_in_cells_with_zero_obs_pct": 2.0818750516842838e-06,
+          "spearman_cell": {
+            "n": 144,
+            "rho": 0.36506820995421313,
+            "ci95": [
+              0.20340294730929837,
+              0.5086383825889562
+            ]
+          },
+          "spearman_2deg_blocks": {
+            "n": 18,
+            "rho": 0.57001747466693,
+            "ci95": [
+              0.026223525741293458,
+              0.8906699466457635
+            ]
+          }
+        },
+        "watergap_stored_mean_raster_whole_cell": {
+          "footprint_cells": 144,
+          "footprint_cells_eligible": 90,
+          "obs_km3_yr": 0.615383206588387,
+          "obs_inside_eligible_km3_yr": 0.5881702192889913,
+          "obs_outside_eligible_km3_yr": 0.02721298729939563,
+          "model_km3_yr": 0.47891511703763484,
+          "model_in_window_outside_footprint_km3_yr": 0.08068754749472483,
+          "obs_share_inside_eligible_pct": 95.5778794403147,
+          "ratio_model_over_obs": 0.7782388468035789,
+          "implied_factor": 11.583240481318724,
+          "obs_share_in_cells_with_zero_model_pct": 6.78368701011371,
+          "model_share_in_cells_with_zero_obs_pct": 0.010494341127052786,
+          "spearman_cell": {
+            "n": 144,
+            "rho": 0.5081215106033973,
+            "ci95": [
+              0.37227017821459796,
+              0.6362780901923806
+            ]
+          },
+          "spearman_2deg_blocks": {
+            "n": 18,
+            "rho": 0.7103769661179254,
+            "ci95": [
+              0.290779801888523,
+              0.9194668925386148
+            ]
+          }
+        },
+        "cwatm_R0_2010_2014_eligible_area": {
+          "footprint_cells": 144,
+          "footprint_cells_eligible": 90,
+          "obs_km3_yr": 0.615383206588387,
+          "obs_inside_eligible_km3_yr": 0.5881702192889913,
+          "obs_outside_eligible_km3_yr": 0.02721298729939563,
+          "model_km3_yr": 0.09054550509756382,
+          "model_in_window_outside_footprint_km3_yr": 0.0032198449439156283,
+          "obs_share_inside_eligible_pct": 95.5778794403147,
+          "ratio_model_over_obs": 0.14713678262287588,
+          "implied_factor": 78.73882529427932,
+          "obs_share_in_cells_with_zero_model_pct": 89.16856443838302,
+          "model_share_in_cells_with_zero_obs_pct": 0.0,
+          "spearman_cell": {
+            "n": 144,
+            "rho": 0.18526061208558792,
+            "ci95": [
+              0.05080760566094049,
+              0.3115870710126163
+            ]
+          },
+          "spearman_2deg_blocks": {
+            "n": 18,
+            "rho": 0.5456096766215269,
+            "ci95": [
+              0.12387430298204025,
+              0.8137793834525493
+            ]
+          }
+        },
+        "cwatm_R1_2010_2014_eligible_area": {
+          "footprint_cells": 144,
+          "footprint_cells_eligible": 90,
+          "obs_km3_yr": 0.615383206588387,
+          "obs_inside_eligible_km3_yr": 0.5881702192889913,
+          "obs_outside_eligible_km3_yr": 0.02721298729939563,
+          "model_km3_yr": 0.04575499118742533,
+          "model_in_window_outside_footprint_km3_yr": 0.0016552017840643178,
+          "obs_share_inside_eligible_pct": 95.5778794403147,
+          "ratio_model_over_obs": 0.0743520308932148,
+          "implied_factor": 62.88334642645647,
+          "obs_share_in_cells_with_zero_model_pct": 88.16279490570844,
+          "model_share_in_cells_with_zero_obs_pct": 7.86066348536942e-07,
+          "spearman_cell": {
+            "n": 144,
+            "rho": 0.19194246906805423,
+            "ci95": [
+              0.05648366686829868,
+              0.3208592652647895
+            ]
+          },
+          "spearman_2deg_blocks": {
+            "n": 18,
+            "rho": 0.49037447702186154,
+            "ci95": [
+              0.06534080546300537,
+              0.76065959602862
+            ]
+          }
+        }
+      }
+    }
+  },
+  "stored_hindcast_raster_identity": {
+    "global_total_eligible_area_km3_yr": 1.5366100157778817,
+    "global_total_whole_cell_km3_yr": 9.114830901779792,
+    "cell_field_rate_2010_2014_total_km3_yr": 16.99999984916866,
+    "cell_field_cumulative_2014_over_114_yr_km3_yr": 1.523131044632239,
+    "ratio_raster_total_to_2010_2014_total": 0.09038882525949114,
+    "ratio_raster_total_to_cumulative_over_114": 1.0088495150782624,
+    "spearman_raster_vs_rate_2010_2014": 0.9357599341334281,
+    "spearman_raster_vs_cumulative_2014": 0.9999999999964202,
+    "median_cell_ratio_raster_to_rate_m_per_yr_x1000": 0.0800524247470494,
+    "median_cell_ratio_raster_to_cumulative_over_114_x1000": 1.008849512991125,
+    "cells_raster_positive": 9428,
+    "cells_rate_field_positive": 1683
+  }
+}

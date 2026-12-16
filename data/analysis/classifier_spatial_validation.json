@@ -1,0 +1,3764 @@
+{
+ "settings": {
+  "rf_primary": {
+   "n_estimators": 300,
+   "max_depth": 14,
+   "min_samples_split": 7,
+   "min_samples_leaf": 1e-05,
+   "max_features": 7,
+   "class_weight": "balanced",
+   "oob_score": false
+  },
+  "rf_secondary": {
+   "n_estimators": 300,
+   "max_depth": 14,
+   "min_samples_split": 7,
+   "class_weight": "balanced"
+  },
+  "seed_split": 567,
+  "seed_folds": 2024,
+  "seed_model": 567,
+  "seed_model_secondary": 42,
+  "n_samples": 44114,
+  "class_counts": {
+   "1": 36314,
+   "5": 5221,
+   "10": 2579
+  },
+  "predictors": [
+   "Aridity_Index",
+   "Clay_200cm",
+   "Clay_Thickness",
+   "Confining_layers",
+   "EVI",
+   "Global_Sediment_Thickness",
+   "Irrigated_Area_Density_meier",
+   "NDWI",
+   "Normalized_clay_indicator",
+   "Population_Density",
+   "River_distance",
+   "TRCLM_ET",
+   "TRCLM_RET",
+   "TRCLM_Tmax",
+   "TRCLM_precp",
+   "TRCLM_soil",
+   "nag_mean_annual_2000_2009_2km",
+   "pet_trend_2013_2019",
+   "ppt_trend_2013_2019",
+   "tmax_trend_2013_2019",
+   "tmin_trend_2013_2019"
+  ],
+  "region_cell_degrees": 1.0,
+  "min_samples_leave_one_region_out": 500
+ },
+ "regions": [
+  {
+   "region": 1,
+   "n": 21863,
+   "lon_min": -124.35,
+   "lon_max": -111.83,
+   "lat_min": 31.25,
+   "lat_max": 49.269999999999996,
+   "n_class_1": 18030,
+   "n_class_5": 2350,
+   "n_class_10": 1483,
+   "name": "Western United States (California-dominated)"
+  },
+  {
+   "region": 2,
+   "n": 5123,
+   "lon_min": 0.030000000000001137,
+   "lon_max": 30.75,
+   "lat_min": 35.01,
+   "lat_max": 46.41,
+   "n_class_1": 5061,
+   "n_class_5": 62,
+   "n_class_10": 0,
+   "name": "Southern Europe (France to western Turkey)"
+  },
+  {
+   "region": 3,
+   "n": 4990,
+   "lon_min": 115.99000000000001,
+   "lon_max": 118.15000000000003,
+   "lat_min": 30.990000000000002,
+   "lat_max": 33.089999999999996,
+   "n_class_1": 4488,
+   "n_class_5": 502,
+   "n_class_10": 0,
+   "name": "Eastern China (Anhui and Jiangsu)"
+  },
+  {
+   "region": 4,
+   "n": 2273,
+   "lon_min": 114.67000000000002,
+   "lon_max": 120.87,
+   "lat_min": 35.87,
+   "lat_max": 40.23,
+   "n_class_1": 728,
+   "n_class_5": 859,
+   "n_class_10": 686,
+   "name": "North China Plain"
+  },
+  {
+   "region": 5,
+   "n": 2129,
+   "lon_min": 29.710000000000008,
+   "lon_max": 32.31,
+   "lat_min": 29.689999999999998,
+   "lat_max": 31.589999999999996,
+   "n_class_1": 2129,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": "Nile Delta, Egypt"
+  },
+  {
+   "region": 6,
+   "n": 2071,
+   "lon_min": 66.01000000000002,
+   "lon_max": 67.95000000000002,
+   "lat_min": 29.03,
+   "lat_max": 30.61,
+   "n_class_1": 1678,
+   "n_class_5": 368,
+   "n_class_10": 25,
+   "name": "Balochistan (Quetta region)"
+  },
+  {
+   "region": 7,
+   "n": 811,
+   "lon_min": 0.030000000000001137,
+   "lon_max": 6.349999999999994,
+   "lat_min": 49.55,
+   "lat_max": 52.51,
+   "n_class_1": 811,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": "Northwestern Europe (Benelux and southern England)"
+  },
+  {
+   "region": 8,
+   "n": 804,
+   "lon_min": 47.55000000000001,
+   "lon_max": 51.41,
+   "lat_min": 34.89,
+   "lat_max": 36.55,
+   "n_class_1": 229,
+   "n_class_5": 355,
+   "n_class_10": 220,
+   "name": "Northern Iran (Qazvin to Tehran)"
+  },
+  {
+   "region": 9,
+   "n": 705,
+   "lon_min": 43.93000000000001,
+   "lon_max": 44.83000000000001,
+   "lat_min": 33.55,
+   "lat_max": 34.43,
+   "n_class_1": 705,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": "Central Iraq (Mesopotamia)"
+  },
+  {
+   "region": 10,
+   "n": 428,
+   "lon_min": 18.890000000000015,
+   "lon_max": 21.730000000000018,
+   "lat_min": 45.71,
+   "lat_max": 47.73,
+   "n_class_1": 427,
+   "n_class_5": 1,
+   "n_class_10": 0,
+   "name": "Pannonian Basin (Hungary and Serbia)"
+  },
+  {
+   "region": 11,
+   "n": 415,
+   "lon_min": 126.38999999999999,
+   "lon_max": 141.97000000000003,
+   "lat_min": 30.39,
+   "lat_max": 42.53,
+   "n_class_1": 410,
+   "n_class_5": 5,
+   "n_class_10": 0,
+   "name": "Japan and Korea"
+  },
+  {
+   "region": 12,
+   "n": 237,
+   "lon_min": 106.67000000000002,
+   "lon_max": 107.85000000000002,
+   "lat_min": -7.070000000000007,
+   "lat_max": -6.030000000000001,
+   "n_class_1": 129,
+   "n_class_5": 70,
+   "n_class_10": 38,
+   "name": "West Java, Indonesia"
+  },
+  {
+   "region": 13,
+   "n": 205,
+   "lon_min": 120.15000000000003,
+   "lon_max": 121.57,
+   "lat_min": 23.61,
+   "lat_max": 25.17,
+   "n_class_1": 58,
+   "n_class_5": 113,
+   "n_class_10": 34,
+   "name": "Taiwan"
+  },
+  {
+   "region": 14,
+   "n": 185,
+   "lon_min": 120.91000000000003,
+   "lon_max": 121.61000000000001,
+   "lat_min": 30.629999999999995,
+   "lat_max": 31.33,
+   "n_class_1": 0,
+   "n_class_5": 185,
+   "n_class_10": 0,
+   "name": "Shanghai delta, China"
+  },
+  {
+   "region": 15,
+   "n": 180,
+   "lon_min": -81.59,
+   "lon_max": -68.75,
+   "lat_min": 30.33,
+   "lat_max": 44.83,
+   "n_class_1": 180,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": "Eastern United States (Atlantic coast)"
+  },
+  {
+   "region": 16,
+   "n": 156,
+   "lon_min": 120.59000000000003,
+   "lon_max": 121.87,
+   "lat_min": 13.469999999999999,
+   "lat_max": 16.010000000000005,
+   "n_class_1": 84,
+   "n_class_5": 56,
+   "n_class_10": 16,
+   "name": null
+  },
+  {
+   "region": 17,
+   "n": 151,
+   "lon_min": 7.3700000000000045,
+   "lon_max": 9.490000000000009,
+   "lat_min": 53.11,
+   "lat_max": 55.49,
+   "n_class_1": 151,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 18,
+   "n": 141,
+   "lon_min": 97.11000000000001,
+   "lon_max": 98.94999999999999,
+   "lat_min": 3.489999999999995,
+   "lat_max": 5.189999999999998,
+   "n_class_1": 107,
+   "n_class_5": 29,
+   "n_class_10": 5,
+   "name": null
+  },
+  {
+   "region": 19,
+   "n": 124,
+   "lon_min": 2.990000000000009,
+   "lon_max": 3.6500000000000057,
+   "lat_min": 6.429999999999993,
+   "lat_max": 6.769999999999996,
+   "n_class_1": 120,
+   "n_class_5": 4,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 20,
+   "n": 111,
+   "lon_min": 105.65000000000003,
+   "lon_max": 105.93,
+   "lat_min": 20.909999999999997,
+   "lat_max": 21.11,
+   "n_class_1": 92,
+   "n_class_5": 19,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 21,
+   "n": 111,
+   "lon_min": 145.32999999999998,
+   "lon_max": 153.57,
+   "lat_min": -37.49000000000001,
+   "lat_max": -16.35000000000001,
+   "n_class_1": 106,
+   "n_class_5": 5,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 22,
+   "n": 96,
+   "lon_min": 114.15000000000003,
+   "lon_max": 114.57,
+   "lat_min": 30.409999999999997,
+   "lat_max": 30.689999999999998,
+   "n_class_1": 14,
+   "n_class_5": 71,
+   "n_class_10": 11,
+   "name": null
+  },
+  {
+   "region": 23,
+   "n": 95,
+   "lon_min": 115.59000000000003,
+   "lon_max": 118.31,
+   "lat_min": -34.95,
+   "lat_max": -31.230000000000004,
+   "n_class_1": 95,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 24,
+   "n": 83,
+   "lon_min": 90.32999999999998,
+   "lon_max": 92.20999999999998,
+   "lat_min": 22.489999999999995,
+   "lat_max": 23.89,
+   "n_class_1": 61,
+   "n_class_5": 22,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 25,
+   "n": 79,
+   "lon_min": 59.390000000000015,
+   "lon_max": 59.71000000000001,
+   "lat_min": 36.19,
+   "lat_max": 36.47,
+   "n_class_1": 6,
+   "n_class_5": 52,
+   "n_class_10": 21,
+   "name": null
+  },
+  {
+   "region": 26,
+   "n": 68,
+   "lon_min": 45.390000000000015,
+   "lon_max": 45.870000000000005,
+   "lat_min": 38.43,
+   "lat_max": 38.55,
+   "n_class_1": 16,
+   "n_class_5": 22,
+   "n_class_10": 30,
+   "name": null
+  },
+  {
+   "region": 27,
+   "n": 61,
+   "lon_min": 106.55000000000001,
+   "lon_max": 106.81,
+   "lat_min": 10.689999999999998,
+   "lat_max": 10.870000000000005,
+   "n_class_1": 41,
+   "n_class_5": 20,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 28,
+   "n": 60,
+   "lon_min": 135.32999999999998,
+   "lon_max": 146.69,
+   "lat_min": -38.81,
+   "lat_max": -32.47,
+   "n_class_1": 59,
+   "n_class_5": 1,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 29,
+   "n": 44,
+   "lon_min": 32.610000000000014,
+   "lon_max": 36.25,
+   "lat_min": 35.15,
+   "lat_max": 38.05,
+   "n_class_1": 35,
+   "n_class_5": 9,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 30,
+   "n": 35,
+   "lon_min": 109.53000000000003,
+   "lon_max": 110.49000000000001,
+   "lat_min": -7.769999999999996,
+   "lat_max": -6.8500000000000085,
+   "n_class_1": 11,
+   "n_class_5": 14,
+   "n_class_10": 10,
+   "name": null
+  },
+  {
+   "region": 31,
+   "n": 16,
+   "lon_min": -17.930000000000007,
+   "lon_max": -15.449999999999989,
+   "lat_min": 27.769999999999996,
+   "lat_max": 28.61,
+   "n_class_1": 16,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 32,
+   "n": 14,
+   "lon_min": 28.03,
+   "lon_max": 29.650000000000006,
+   "lat_min": 43.81,
+   "lat_max": 45.43,
+   "n_class_1": 13,
+   "n_class_5": 1,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 33,
+   "n": 12,
+   "lon_min": 122.37,
+   "lon_max": 125.65000000000003,
+   "lat_min": 6.069999999999993,
+   "lat_max": 13.170000000000002,
+   "n_class_1": 9,
+   "n_class_5": 3,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 34,
+   "n": 10,
+   "lon_min": 144.61,
+   "lon_max": 145.81,
+   "lat_min": 43.07,
+   "lat_max": 43.55,
+   "n_class_1": 10,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 35,
+   "n": 10,
+   "lon_min": -71.71,
+   "lon_max": -70.99,
+   "lat_min": -33.650000000000006,
+   "lat_max": -29.11,
+   "n_class_1": 10,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 36,
+   "n": 9,
+   "lon_min": 145.59000000000003,
+   "lon_max": 147.26999999999998,
+   "lat_min": -42.83000000000001,
+   "lat_max": -40.97,
+   "n_class_1": 9,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 37,
+   "n": 9,
+   "lon_min": -70.28999999999999,
+   "lon_max": -69.35,
+   "lat_min": -21.430000000000007,
+   "lat_max": -18.49000000000001,
+   "n_class_1": 9,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 38,
+   "n": 9,
+   "lon_min": 77.03000000000003,
+   "lon_max": 77.32999999999998,
+   "lat_min": 28.35,
+   "lat_max": 28.509999999999998,
+   "n_class_1": 4,
+   "n_class_5": 5,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 39,
+   "n": 8,
+   "lon_min": 108.87,
+   "lon_max": 108.99000000000001,
+   "lat_min": 34.17,
+   "lat_max": 34.23,
+   "n_class_1": 0,
+   "n_class_5": 8,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 40,
+   "n": 7,
+   "lon_min": 98.73000000000002,
+   "lon_max": 99.85000000000002,
+   "lat_min": -2.3700000000000045,
+   "lat_max": -0.9699999999999989,
+   "n_class_1": 5,
+   "n_class_5": 2,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 41,
+   "n": 7,
+   "lon_min": -80.42999999999999,
+   "lon_max": -78.00999999999999,
+   "lat_min": 7.950000000000003,
+   "lat_max": 9.230000000000004,
+   "n_class_1": 6,
+   "n_class_5": 1,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 42,
+   "n": 6,
+   "lon_min": 127.69,
+   "lon_max": 129.69,
+   "lat_min": 26.189999999999998,
+   "lat_max": 28.490000000000002,
+   "n_class_1": 6,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 43,
+   "n": 6,
+   "lon_min": 33.77000000000001,
+   "lon_max": 36.33000000000001,
+   "lat_min": 41.129999999999995,
+   "lat_max": 42.03,
+   "n_class_1": 6,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 44,
+   "n": 6,
+   "lon_min": -73.64999999999999,
+   "lon_max": -72.41,
+   "lat_min": -38.78999999999999,
+   "lat_max": -35.33,
+   "n_class_1": 4,
+   "n_class_5": 2,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 45,
+   "n": 5,
+   "lon_min": -61.69,
+   "lon_max": -60.730000000000004,
+   "lat_min": 10.170000000000002,
+   "lat_max": 11.189999999999998,
+   "n_class_1": 5,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 46,
+   "n": 5,
+   "lon_min": -83.77,
+   "lon_max": -82.25,
+   "lat_min": 8.429999999999993,
+   "lat_max": 9.549999999999997,
+   "n_class_1": 5,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 47,
+   "n": 4,
+   "lon_min": -1.4699999999999989,
+   "lon_max": -1.4300000000000068,
+   "lat_min": 38.73,
+   "lat_max": 38.75,
+   "n_class_1": 4,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 48,
+   "n": 4,
+   "lon_min": 113.55000000000001,
+   "lon_max": 114.31,
+   "lat_min": 22.189999999999998,
+   "lat_max": 22.549999999999997,
+   "n_class_1": 4,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 49,
+   "n": 4,
+   "lon_min": -58.39,
+   "lon_max": -57.92999999999999,
+   "lat_min": -34.91,
+   "lat_max": -33.269999999999996,
+   "n_class_1": 4,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 50,
+   "n": 4,
+   "lon_min": -76.73,
+   "lon_max": -75.83,
+   "lat_min": 7.810000000000002,
+   "lat_max": 8.810000000000002,
+   "n_class_1": 3,
+   "n_class_5": 1,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 51,
+   "n": 4,
+   "lon_min": 49.110000000000014,
+   "lon_max": 49.56999999999999,
+   "lat_min": 26.909999999999997,
+   "lat_max": 27.490000000000002,
+   "n_class_1": 4,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 52,
+   "n": 4,
+   "lon_min": 130.89,
+   "lon_max": 130.99,
+   "lat_min": -12.469999999999999,
+   "lat_max": -12.350000000000009,
+   "n_class_1": 4,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 53,
+   "n": 3,
+   "lon_min": 18.47,
+   "lon_max": 18.830000000000013,
+   "lat_min": -33.95,
+   "lat_max": -33.85000000000001,
+   "n_class_1": 3,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 54,
+   "n": 3,
+   "lon_min": 121.65000000000003,
+   "lon_max": 122.09000000000003,
+   "lat_min": -33.85000000000001,
+   "lat_max": -33.17,
+   "n_class_1": 3,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 55,
+   "n": 3,
+   "lon_min": 115.07,
+   "lon_max": 115.47000000000003,
+   "lat_min": -8.810000000000002,
+   "lat_max": -8.150000000000006,
+   "n_class_1": 3,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 56,
+   "n": 3,
+   "lon_min": -74.59,
+   "lon_max": -72.99,
+   "lat_min": 45.13,
+   "lat_max": 46.11,
+   "n_class_1": 3,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 57,
+   "n": 3,
+   "lon_min": 47.78999999999999,
+   "lon_max": 48.09,
+   "lat_min": 29.089999999999996,
+   "lat_max": 30.490000000000002,
+   "n_class_1": 3,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 58,
+   "n": 3,
+   "lon_min": 100.41000000000003,
+   "lon_max": 101.13,
+   "lat_min": 5.1499999999999915,
+   "lat_max": 6.030000000000001,
+   "n_class_1": 3,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 59,
+   "n": 3,
+   "lon_min": 29.129999999999995,
+   "lon_max": 30.670000000000016,
+   "lat_min": 36.31,
+   "lat_max": 36.89,
+   "n_class_1": 3,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 60,
+   "n": 2,
+   "lon_min": 39.59,
+   "lon_max": 39.69,
+   "lat_min": 47.21,
+   "lat_max": 47.23,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 61,
+   "n": 2,
+   "lon_min": -34.94999999999999,
+   "lon_max": -34.870000000000005,
+   "lat_min": -8.049999999999997,
+   "lat_max": -7.1299999999999955,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 62,
+   "n": 2,
+   "lon_min": 112.73000000000002,
+   "lon_max": 112.79000000000002,
+   "lat_min": -7.329999999999998,
+   "lat_max": -7.290000000000006,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 63,
+   "n": 2,
+   "lon_min": 96.15000000000003,
+   "lon_max": 97.57,
+   "lat_min": 1.3100000000000023,
+   "lat_max": 2.530000000000001,
+   "n_class_1": 1,
+   "n_class_5": 1,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 64,
+   "n": 2,
+   "lon_min": -56.989999999999995,
+   "lon_max": -55.56999999999999,
+   "lat_min": 5.849999999999994,
+   "lat_max": 5.950000000000003,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 65,
+   "n": 2,
+   "lon_min": -70.59,
+   "lon_max": -70.35,
+   "lat_min": -27.35000000000001,
+   "lat_max": -26.150000000000006,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 66,
+   "n": 2,
+   "lon_min": -55.25,
+   "lon_max": -54.14999999999999,
+   "lat_min": -34.650000000000006,
+   "lat_max": -34.370000000000005,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 67,
+   "n": 2,
+   "lon_min": 39.170000000000016,
+   "lon_max": 39.47,
+   "lat_min": 21.409999999999997,
+   "lat_max": 21.510000000000005,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 68,
+   "n": 2,
+   "lon_min": -80.81,
+   "lon_max": -80.73,
+   "lat_min": 28.25,
+   "lat_max": 28.509999999999998,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 69,
+   "n": 2,
+   "lon_min": 48.59,
+   "lon_max": 49.25,
+   "lat_min": 39.41,
+   "lat_max": 40.769999999999996,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 70,
+   "n": 2,
+   "lon_min": 35.43000000000001,
+   "lon_max": 35.78999999999999,
+   "lat_min": 32.449999999999996,
+   "lat_max": 33.31,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 71,
+   "n": 2,
+   "lon_min": -43.28999999999999,
+   "lon_max": -43.22999999999999,
+   "lat_min": -22.89,
+   "lat_max": -22.590000000000003,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 72,
+   "n": 2,
+   "lon_min": -46.49000000000001,
+   "lon_max": -45.870000000000005,
+   "lat_min": -23.49000000000001,
+   "lat_max": -23.210000000000008,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 73,
+   "n": 2,
+   "lon_min": -71.57,
+   "lon_max": -71.05,
+   "lat_min": -53.150000000000006,
+   "lat_max": -52.849999999999994,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 74,
+   "n": 2,
+   "lon_min": 103.69,
+   "lon_max": 103.76999999999998,
+   "lat_min": 1.3499999999999943,
+   "lat_max": 1.3700000000000045,
+   "n_class_1": 2,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 75,
+   "n": 1,
+   "lon_min": 25.569999999999993,
+   "lon_max": 25.569999999999993,
+   "lat_min": 58.370000000000005,
+   "lat_max": 58.370000000000005,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 76,
+   "n": 1,
+   "lon_min": 30.330000000000013,
+   "lon_max": 30.330000000000013,
+   "lat_min": 59.769999999999996,
+   "lat_max": 59.769999999999996,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 77,
+   "n": 1,
+   "lon_min": 37.49000000000001,
+   "lon_max": 37.49000000000001,
+   "lat_min": 47.089999999999996,
+   "lat_max": 47.089999999999996,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 78,
+   "n": 1,
+   "lon_min": 14.830000000000013,
+   "lon_max": 14.830000000000013,
+   "lat_min": 55.25,
+   "lat_max": 55.25,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 79,
+   "n": 1,
+   "lon_min": 14.330000000000013,
+   "lon_max": 14.330000000000013,
+   "lat_min": 53.449999999999996,
+   "lat_max": 53.449999999999996,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 80,
+   "n": 1,
+   "lon_min": 21.00999999999999,
+   "lon_max": 21.00999999999999,
+   "lat_min": 55.31,
+   "lat_max": 55.31,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 81,
+   "n": 1,
+   "lon_min": 42.650000000000006,
+   "lon_max": 42.650000000000006,
+   "lat_min": 13.069999999999993,
+   "lat_max": 13.069999999999993,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 82,
+   "n": 1,
+   "lon_min": 108.49000000000001,
+   "lon_max": 108.49000000000001,
+   "lat_min": 11.950000000000003,
+   "lat_max": 11.950000000000003,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 83,
+   "n": 1,
+   "lon_min": 100.53000000000003,
+   "lon_max": 100.53000000000003,
+   "lat_min": 13.730000000000004,
+   "lat_max": 13.730000000000004,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 84,
+   "n": 1,
+   "lon_min": 108.41000000000003,
+   "lon_max": 108.41000000000003,
+   "lat_min": 15.789999999999992,
+   "lat_max": 15.789999999999992,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 85,
+   "n": 1,
+   "lon_min": 99.37,
+   "lon_max": 99.37,
+   "lat_min": 10.730000000000004,
+   "lat_max": 10.730000000000004,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 86,
+   "n": 1,
+   "lon_min": -85.35,
+   "lon_max": -85.35,
+   "lat_min": 9.849999999999994,
+   "lat_max": 9.849999999999994,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 87,
+   "n": 1,
+   "lon_min": 36.370000000000005,
+   "lon_max": 36.370000000000005,
+   "lat_min": 26.449999999999996,
+   "lat_max": 26.449999999999996,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 88,
+   "n": 1,
+   "lon_min": 125.37,
+   "lon_max": 125.37,
+   "lat_min": 24.75,
+   "lat_max": 24.75,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 89,
+   "n": 1,
+   "lon_min": 96.67000000000002,
+   "lon_max": 96.67000000000002,
+   "lat_min": 17.47,
+   "lat_max": 17.47,
+   "n_class_1": 0,
+   "n_class_5": 1,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 90,
+   "n": 1,
+   "lon_min": 120.55000000000001,
+   "lon_max": 120.55000000000001,
+   "lat_min": 18.049999999999997,
+   "lat_max": 18.049999999999997,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 91,
+   "n": 1,
+   "lon_min": 42.110000000000014,
+   "lon_max": 42.110000000000014,
+   "lat_min": 16.689999999999998,
+   "lat_max": 16.689999999999998,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 92,
+   "n": 1,
+   "lon_min": -13.77000000000001,
+   "lon_max": -13.77000000000001,
+   "lat_min": 28.949999999999996,
+   "lat_max": 28.949999999999996,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 93,
+   "n": 1,
+   "lon_min": -70.92999999999999,
+   "lon_max": -70.92999999999999,
+   "lat_min": 46.37,
+   "lat_max": 46.37,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 94,
+   "n": 1,
+   "lon_min": 41.81,
+   "lon_max": 41.81,
+   "lat_min": 41.17,
+   "lat_max": 41.17,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 95,
+   "n": 1,
+   "lon_min": 142.03000000000003,
+   "lon_max": 142.03000000000003,
+   "lat_min": 44.91,
+   "lat_max": 44.91,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 96,
+   "n": 1,
+   "lon_min": 33.97,
+   "lon_max": 33.97,
+   "lat_min": 44.39,
+   "lat_max": 44.39,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 97,
+   "n": 1,
+   "lon_min": -16.909999999999997,
+   "lon_max": -16.909999999999997,
+   "lat_min": 32.65,
+   "lat_max": 32.65,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 98,
+   "n": 1,
+   "lon_min": 0.3499999999999943,
+   "lon_max": 0.3499999999999943,
+   "lat_min": 40.39,
+   "lat_max": 40.39,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 99,
+   "n": 1,
+   "lon_min": 42.849999999999994,
+   "lon_max": 42.849999999999994,
+   "lat_min": 11.530000000000001,
+   "lat_max": 11.530000000000001,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 100,
+   "n": 1,
+   "lon_min": 119.43,
+   "lon_max": 119.43,
+   "lat_min": 11.189999999999998,
+   "lat_max": 11.189999999999998,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 101,
+   "n": 1,
+   "lon_min": 122.15000000000003,
+   "lon_max": 122.15000000000003,
+   "lat_min": 18.450000000000003,
+   "lat_max": 18.450000000000003,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 102,
+   "n": 1,
+   "lon_min": 118.38999999999999,
+   "lon_max": 118.38999999999999,
+   "lat_min": 24.47,
+   "lat_max": 24.47,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 103,
+   "n": 1,
+   "lon_min": 119.41000000000003,
+   "lon_max": 119.41000000000003,
+   "lat_min": -5.1299999999999955,
+   "lat_max": -5.1299999999999955,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 104,
+   "n": 1,
+   "lon_min": 111.47000000000003,
+   "lon_max": 111.47000000000003,
+   "lat_min": 1.230000000000004,
+   "lat_max": 1.230000000000004,
+   "n_class_1": 0,
+   "n_class_5": 1,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 105,
+   "n": 1,
+   "lon_min": 6.969999999999999,
+   "lon_max": 6.969999999999999,
+   "lat_min": 4.810000000000002,
+   "lat_max": 4.810000000000002,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 106,
+   "n": 1,
+   "lon_min": 8.349999999999994,
+   "lon_max": 8.349999999999994,
+   "lat_min": 4.950000000000003,
+   "lat_max": 4.950000000000003,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 107,
+   "n": 1,
+   "lon_min": 101.50999999999999,
+   "lon_max": 101.50999999999999,
+   "lat_min": 2.789999999999992,
+   "lat_max": 2.789999999999992,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 108,
+   "n": 1,
+   "lon_min": -52.629999999999995,
+   "lon_max": -52.629999999999995,
+   "lat_min": 5.090000000000003,
+   "lat_max": 5.090000000000003,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 109,
+   "n": 1,
+   "lon_min": -38.43000000000001,
+   "lon_max": -38.43000000000001,
+   "lat_min": -12.930000000000007,
+   "lat_max": -12.930000000000007,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 110,
+   "n": 1,
+   "lon_min": 141.93,
+   "lon_max": 141.93,
+   "lat_min": -12.670000000000002,
+   "lat_max": -12.670000000000002,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 111,
+   "n": 1,
+   "lon_min": 132.89,
+   "lon_max": 132.89,
+   "lat_min": -12.670000000000002,
+   "lat_max": -12.670000000000002,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 112,
+   "n": 1,
+   "lon_min": 136.79000000000002,
+   "lon_max": 136.79000000000002,
+   "lat_min": -12.189999999999998,
+   "lat_max": -12.189999999999998,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 113,
+   "n": 1,
+   "lon_min": 40.170000000000016,
+   "lon_max": 40.170000000000016,
+   "lat_min": -10.269999999999996,
+   "lat_max": -10.269999999999996,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 114,
+   "n": 1,
+   "lon_min": -37.109999999999985,
+   "lon_max": -37.109999999999985,
+   "lat_min": -10.930000000000007,
+   "lat_max": -10.930000000000007,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 115,
+   "n": 1,
+   "lon_min": 147.19,
+   "lon_max": 147.19,
+   "lat_min": -9.430000000000007,
+   "lat_max": -9.430000000000007,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 116,
+   "n": 1,
+   "lon_min": 13.230000000000018,
+   "lon_max": 13.230000000000018,
+   "lat_min": -8.810000000000002,
+   "lat_max": -8.810000000000002,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 117,
+   "n": 1,
+   "lon_min": -35.21000000000001,
+   "lon_max": -35.21000000000001,
+   "lat_min": -5.829999999999998,
+   "lat_max": -5.829999999999998,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 118,
+   "n": 1,
+   "lon_min": 122.23000000000002,
+   "lon_max": 122.23000000000002,
+   "lat_min": -8.629999999999995,
+   "lat_max": -8.629999999999995,
+   "n_class_1": 0,
+   "n_class_5": 1,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 119,
+   "n": 1,
+   "lon_min": -51.09,
+   "lon_max": -51.09,
+   "lat_min": 0.04999999999999716,
+   "lat_max": 0.04999999999999716,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 120,
+   "n": 1,
+   "lon_min": 6.72999999999999,
+   "lon_max": 6.72999999999999,
+   "lat_min": 0.3299999999999983,
+   "lat_max": 0.3299999999999983,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 121,
+   "n": 1,
+   "lon_min": 109.32999999999998,
+   "lon_max": 109.32999999999998,
+   "lat_min": -0.010000000000005116,
+   "lat_max": -0.010000000000005116,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 122,
+   "n": 1,
+   "lon_min": -48.44999999999999,
+   "lon_max": -48.44999999999999,
+   "lat_min": -1.4699999999999989,
+   "lat_max": -1.4699999999999989,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 123,
+   "n": 1,
+   "lon_min": -44.21000000000001,
+   "lon_max": -44.21000000000001,
+   "lat_min": -2.5900000000000034,
+   "lat_max": -2.5900000000000034,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 124,
+   "n": 1,
+   "lon_min": 143.19,
+   "lon_max": 143.19,
+   "lat_min": -13.950000000000003,
+   "lat_max": -13.950000000000003,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 125,
+   "n": 1,
+   "lon_min": -48.650000000000006,
+   "lon_max": -48.650000000000006,
+   "lat_min": -28.230000000000004,
+   "lat_max": -28.230000000000004,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 126,
+   "n": 1,
+   "lon_min": 114.61000000000001,
+   "lon_max": 114.61000000000001,
+   "lat_min": -26.75,
+   "lat_max": -26.75,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 127,
+   "n": 1,
+   "lon_min": 32.56999999999999,
+   "lon_max": 32.56999999999999,
+   "lat_min": -25.97,
+   "lat_max": -25.97,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 128,
+   "n": 1,
+   "lon_min": 35.390000000000015,
+   "lon_max": 35.390000000000015,
+   "lat_min": -23.870000000000005,
+   "lat_max": -23.870000000000005,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 129,
+   "n": 1,
+   "lon_min": 14.509999999999991,
+   "lon_max": 14.509999999999991,
+   "lat_min": -22.950000000000003,
+   "lat_max": -22.950000000000003,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 130,
+   "n": 1,
+   "lon_min": -70.45,
+   "lon_max": -70.45,
+   "lat_min": -23.11,
+   "lat_max": -23.11,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 131,
+   "n": 1,
+   "lon_min": 141.07,
+   "lon_max": 141.07,
+   "lat_min": -17.67,
+   "lat_max": -17.67,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 132,
+   "n": 1,
+   "lon_min": 114.11000000000001,
+   "lon_max": 114.11000000000001,
+   "lat_min": -21.97,
+   "lat_max": -21.97,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 133,
+   "n": 1,
+   "lon_min": 49.93000000000001,
+   "lon_max": 49.93000000000001,
+   "lat_min": -13.450000000000003,
+   "lat_max": -13.450000000000003,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 134,
+   "n": 1,
+   "lon_min": 12.150000000000006,
+   "lon_max": 12.150000000000006,
+   "lat_min": -15.189999999999998,
+   "lat_max": -15.189999999999998,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 135,
+   "n": 1,
+   "lon_min": 128.89,
+   "lon_max": 128.89,
+   "lat_min": -31.689999999999998,
+   "lat_max": -31.689999999999998,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 136,
+   "n": 1,
+   "lon_min": 133.70999999999998,
+   "lon_max": 133.70999999999998,
+   "lat_min": -32.129999999999995,
+   "lat_max": -32.129999999999995,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 137,
+   "n": 1,
+   "lon_min": -73.73,
+   "lon_max": -73.73,
+   "lat_min": -40.59,
+   "lat_max": -40.59,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 138,
+   "n": 1,
+   "lon_min": -72.07,
+   "lon_max": -72.07,
+   "lat_min": -45.56999999999999,
+   "lat_max": -45.56999999999999,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 139,
+   "n": 1,
+   "lon_min": -69.21,
+   "lon_max": -69.21,
+   "lat_min": -51.650000000000006,
+   "lat_max": -51.650000000000006,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  },
+  {
+   "region": 140,
+   "n": 1,
+   "lon_min": -57.870000000000005,
+   "lon_max": -57.870000000000005,
+   "lat_min": -51.69,
+   "lat_max": -51.69,
+   "n_class_1": 1,
+   "n_class_5": 0,
+   "n_class_10": 0,
+   "name": null
+  }
+ ],
+ "schemes": {
+  "a_random_split_70_30": {
+   "n": 13235,
+   "accuracy": 0.9217982621836041,
+   "balanced_accuracy": 0.8811654436974327,
+   "f1_weighted": 0.9253554116003754,
+   "f1_macro": 0.8539401335877973,
+   "per_class": {
+    "1": {
+     "precision": 0.9768571428571429,
+     "recall": 0.9414410279944929,
+     "f1": 0.9588221547090442,
+     "support": 10895
+    },
+    "5": {
+     "precision": 0.6399379203310915,
+     "recall": 0.7899106002554278,
+     "f1": 0.7070591597599314,
+     "support": 1566
+    },
+    "10": {
+     "precision": 0.8802992518703242,
+     "recall": 0.9121447028423773,
+     "f1": 0.8959390862944162,
+     "support": 774
+    }
+   },
+   "confusion_matrix": [
+    [
+     10257,
+     633,
+     5
+    ],
+    [
+     238,
+     1237,
+     91
+    ],
+    [
+     5,
+     63,
+     706
+    ]
+   ],
+   "brier_multiclass": 0.11018820874362434,
+   "brier_multiclass_reference": 0.3049279244189794,
+   "brier_skill_multiclass": 0.6386417906671522,
+   "log_loss": 0.19467217700647915,
+   "roc_auc_ovr": {
+    "1": 0.9792883115049247,
+    "5": 0.9597477877166766,
+    "10": 0.9960927188435154
+   },
+   "average_precision": {
+    "1": 0.9951878281598477,
+    "5": 0.7762376394998844,
+    "10": 0.9607621127721755
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.17680392897619948,
+    "roc_auc": 0.9792883115049247,
+    "average_precision": 0.9287671227564971,
+    "brier": 0.04768115913519852,
+    "brier_reference": 0.1455442999079067,
+    "brier_skill": 0.6723941840019236,
+    "ece_10bins": 0.055436922241401586,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.023985181267106144,
+      "observed_frequency": 0.0036310820624546117,
+      "count": 8262
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.14077144745553044,
+      "observed_frequency": 0.030797101449275364,
+      "count": 1104
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.2461081632448809,
+      "observed_frequency": 0.07478632478632478,
+      "count": 468
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.34738837078141216,
+      "observed_frequency": 0.14381270903010032,
+      "count": 299
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.44967192071851914,
+      "observed_frequency": 0.2730263157894737,
+      "count": 304
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5508193205321228,
+      "observed_frequency": 0.32326283987915405,
+      "count": 331
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": 0.6474841617640353,
+      "observed_frequency": 0.44025157232704404,
+      "count": 318
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": 0.7509358243696416,
+      "observed_frequency": 0.5264705882352941,
+      "count": 340
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": 0.8513141509278546,
+      "observed_frequency": 0.7696629213483146,
+      "count": 356
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": 0.9719372081683092,
+      "observed_frequency": 0.973847212663455,
+      "count": 1453
+     }
+    ]
+   }
+  },
+  "b_random_10fold": {
+   "n": 44114,
+   "accuracy": 0.9237203608831663,
+   "balanced_accuracy": 0.889082427536947,
+   "f1_weighted": 0.9275952996479838,
+   "f1_macro": 0.8591664294596512,
+   "per_class": {
+    "1": {
+     "precision": 0.9799357023939377,
+     "recall": 0.9401057443410255,
+     "f1": 0.959607600629638,
+     "support": 36314
+    },
+    "5": {
+     "precision": 0.6430188679245283,
+     "recall": 0.8159356445125455,
+     "f1": 0.7192301198716866,
+     "support": 5221
+    },
+    "10": {
+     "precision": 0.8864579403998492,
+     "recall": 0.9112058937572702,
+     "f1": 0.8986615678776291,
+     "support": 2579
+    }
+   },
+   "confusion_matrix": [
+    [
+     34139,
+     2157,
+     18
+    ],
+    [
+     678,
+     4260,
+     283
+    ],
+    [
+     21,
+     208,
+     2350
+    ]
+   ],
+   "brier_multiclass": 0.10743417387823882,
+   "brier_multiclass_reference": 0.304940699638711,
+   "brier_skill_multiclass": 0.6476883079053561,
+   "log_loss": 0.18853630180961586,
+   "roc_auc_ovr": {
+    "1": 0.9813788423762538,
+    "5": 0.9629825670597548,
+    "10": 0.9966573223655071
+   },
+   "average_precision": {
+    "1": 0.9956778787557574,
+    "5": 0.7931156994311935,
+    "10": 0.9638603547891106
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.17681461667497847,
+    "roc_auc": 0.9813788423762537,
+    "average_precision": 0.93562148379595,
+    "brier": 0.046488042558634535,
+    "brier_reference": 0.14555120809550015,
+    "brier_skill": 0.6806069618595508,
+    "ece_10bins": 0.056189280137652675,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.023828531828619822,
+      "observed_frequency": 0.0030023589963542783,
+      "count": 27978
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.140393941091423,
+      "observed_frequency": 0.026897788404064555,
+      "count": 3346
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.24547493881937107,
+      "observed_frequency": 0.08917197452229299,
+      "count": 1413
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.34870731693300666,
+      "observed_frequency": 0.14464099895941726,
+      "count": 961
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.4496309431964769,
+      "observed_frequency": 0.21699078812691913,
+      "count": 977
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5518286927885955,
+      "observed_frequency": 0.3184031158714703,
+      "count": 1027
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": 0.6499150390003997,
+      "observed_frequency": 0.41487279843444225,
+      "count": 1022
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": 0.749827017173141,
+      "observed_frequency": 0.5278662420382165,
+      "count": 1256
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": 0.8520151567569946,
+      "observed_frequency": 0.7698019801980198,
+      "count": 1212
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": 0.9728399997844788,
+      "observed_frequency": 0.975619666802113,
+      "count": 4922
+     }
+    ]
+   }
+  },
+  "c_region_grouped_10fold": {
+   "n": 44114,
+   "accuracy": 0.8141633041664778,
+   "balanced_accuracy": 0.36181756955791866,
+   "f1_weighted": 0.7596620118125585,
+   "f1_macro": 0.3599639509596552,
+   "per_class": {
+    "1": {
+     "precision": 0.8381869366705306,
+     "recall": 0.9756843090818967,
+     "f1": 0.9017242476299548,
+     "support": 36314
+    },
+    "5": {
+     "precision": 0.24240583232077764,
+     "recall": 0.07642214135223137,
+     "f1": 0.1162079510703364,
+     "support": 5221
+    },
+    "10": {
+     "precision": 0.4365482233502538,
+     "recall": 0.033346258239627766,
+     "f1": 0.06195965417867435,
+     "support": 2579
+    }
+   },
+   "confusion_matrix": [
+    [
+     35431,
+     813,
+     70
+    ],
+    [
+     4781,
+     399,
+     41
+    ],
+    [
+     2059,
+     434,
+     86
+    ]
+   ],
+   "brier_multiclass": 0.2839163627858268,
+   "brier_multiclass_reference": 0.3089444693282514,
+   "brier_skill_multiclass": 0.08101166723212128,
+   "log_loss": 0.5250740648142109,
+   "roc_auc_ovr": {
+    "1": 0.7580057684187634,
+    "5": 0.6543679257762346,
+    "10": 0.8275325289644629
+   },
+   "average_precision": {
+    "1": 0.9256506169862329,
+    "5": 0.19291964227657693,
+    "10": 0.2548901199691551
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.17681461667497847,
+    "roc_auc": 0.7580057666535334,
+    "average_precision": 0.43099788111925585,
+    "brier": 0.12654453636500584,
+    "brier_reference": 0.14796264719495084,
+    "brier_skill": 0.1447534985078036,
+    "ece_10bins": 0.0645382991387854,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.05689915606587974,
+      "observed_frequency": 0.06083555259653795,
+      "count": 12016
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.14509624274435512,
+      "observed_frequency": 0.11438961897677494,
+      "count": 12099
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.2449658969856533,
+      "observed_frequency": 0.12011857198092538,
+      "count": 7759
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.3483173519145527,
+      "observed_frequency": 0.16414009409304756,
+      "count": 3826
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.44623301886018796,
+      "observed_frequency": 0.37320916905444124,
+      "count": 4188
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5452183543440189,
+      "observed_frequency": 0.640520299566417,
+      "count": 2537
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": 0.6391570823195466,
+      "observed_frequency": 0.5913978494623656,
+      "count": 1116
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": 0.743056424017854,
+      "observed_frequency": 0.5038314176245211,
+      "count": 522
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": 0.8216546282378948,
+      "observed_frequency": 0.34146341463414637,
+      "count": 41
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": 0.9403248415895732,
+      "observed_frequency": 0.0,
+      "count": 10
+     }
+    ]
+   },
+   "fold_sizes": [
+    21863,
+    5219,
+    4990,
+    2342,
+    2071,
+    1238,
+    1509,
+    2701,
+    1147,
+    1034
+   ],
+   "fold_regions": [
+    [
+     1
+    ],
+    [
+     2,
+     22
+    ],
+    [
+     3
+    ],
+    [
+     5,
+     13,
+     39
+    ],
+    [
+     6
+    ],
+    [
+     7,
+     12,
+     20,
+     25
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     11,
+     16,
+     18,
+     19,
+     21,
+     24,
+     27,
+     30,
+     33,
+     38
+    ],
+    114
+   ]
+  },
+  "c_region_grouped_10fold_isotonic": {
+   "n": 44114,
+   "accuracy": 0.8160447930362243,
+   "balanced_accuracy": 0.34145993204439185,
+   "f1_weighted": 0.7487860026610773,
+   "f1_macro": 0.3225378009684239,
+   "per_class": {
+    "1": {
+     "precision": 0.8288703219385748,
+     "recall": 0.9862036680068293,
+     "f1": 0.9007180493203053,
+     "support": 36314
+    },
+    "5": {
+     "precision": 0.20521945432977462,
+     "recall": 0.03313541467151886,
+     "f1": 0.057058047493403694,
+     "support": 5221
+    },
+    "10": {
+     "precision": 0.203125,
+     "recall": 0.005040713454827452,
+     "f1": 0.009837306091562617,
+     "support": 2579
+    }
+   },
+   "confusion_matrix": [
+    [
+     35813,
+     462,
+     39
+    ],
+    [
+     5036,
+     173,
+     12
+    ],
+    [
+     2358,
+     208,
+     13
+    ]
+   ],
+   "brier_multiclass": 0.2807052322622113,
+   "brier_multiclass_reference": 0.3089444693282514,
+   "brier_skill_multiclass": 0.09140554329210582,
+   "log_loss": 0.5300751513059793,
+   "roc_auc_ovr": {
+    "1": 0.7462040387051402,
+    "5": 0.6444648404605108,
+    "10": 0.7757695862158231
+   },
+   "average_precision": {
+    "1": 0.9255792384484263,
+    "5": 0.17856010543417813,
+    "10": 0.24519086027330927
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.17681461667497847,
+    "roc_auc": 0.7462040510617506,
+    "average_precision": 0.39203770203774396,
+    "brier": 0.1276233344977503,
+    "brier_reference": 0.14796264719495084,
+    "brier_skill": 0.13746248180057308,
+    "ece_10bins": 0.010659086212381897,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.06804764632258557,
+      "observed_frequency": 0.05441822377726494,
+      "count": 13433
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.1469038890179648,
+      "observed_frequency": 0.1452922077922078,
+      "count": 17248
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.24054409353442774,
+      "observed_frequency": 0.2383296284534773,
+      "count": 6298
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.34808638324489005,
+      "observed_frequency": 0.3670261941448382,
+      "count": 3245
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.4457830964666566,
+      "observed_frequency": 0.404147698533131,
+      "count": 1977
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5390001399052241,
+      "observed_frequency": 0.47277936962750716,
+      "count": 698
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": 0.6492765802435995,
+      "observed_frequency": 0.6200913242009133,
+      "count": 1095
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": 0.7122248416788368,
+      "observed_frequency": 0.5169491525423728,
+      "count": 118
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": 0.8047175817810657,
+      "observed_frequency": 1.0,
+      "count": 2
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     }
+    ]
+   }
+  },
+  "c_region_grouped_10fold_secondary_spec": {
+   "n": 44114,
+   "accuracy": 0.8178809448247721,
+   "balanced_accuracy": 0.3432547739427268,
+   "f1_weighted": 0.7499981480901259,
+   "f1_macro": 0.3249570051728699,
+   "per_class": {
+    "1": {
+     "precision": 0.8277517483324486,
+     "recall": 0.9876080850360742,
+     "f1": 0.9006416293115355,
+     "support": 36314
+    },
+    "5": {
+     "precision": 0.28843537414965986,
+     "recall": 0.040605248036774566,
+     "f1": 0.07118871725990597,
+     "support": 5221
+    },
+    "10": {
+     "precision": 0.07692307692307693,
+     "recall": 0.0015509887553315238,
+     "f1": 0.003040668947168377,
+     "support": 2579
+    }
+   },
+   "confusion_matrix": [
+    [
+     35864,
+     407,
+     43
+    ],
+    [
+     5004,
+     212,
+     5
+    ],
+    [
+     2459,
+     116,
+     4
+    ]
+   ],
+   "brier_multiclass": 0.2865349168588257,
+   "brier_multiclass_reference": 0.3089444693282514,
+   "brier_skill_multiclass": 0.07253585901101123,
+   "log_loss": 0.5253362617531586,
+   "roc_auc_ovr": {
+    "1": 0.7424861111699521,
+    "5": 0.6367013801064357,
+    "10": 0.8457407065886169
+   },
+   "average_precision": {
+    "1": 0.9228449695230196,
+    "5": 0.1773150027729129,
+    "10": 0.23353065971977538
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.17681461667497847,
+    "roc_auc": 0.742486111169952,
+    "average_precision": 0.3986670465174874,
+    "brier": 0.12952317626147775,
+    "brier_reference": 0.14796264719495084,
+    "brier_skill": 0.12462247251617387,
+    "ece_10bins": 0.050056742830032634,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.05859556061660046,
+      "observed_frequency": 0.05283214966222068,
+      "count": 11546
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.14544178080694373,
+      "observed_frequency": 0.13769324037587147,
+      "count": 13196
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.2474839585914606,
+      "observed_frequency": 0.12960235640648013,
+      "count": 6790
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.3456780888811715,
+      "observed_frequency": 0.2053840063341251,
+      "count": 6315
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.44826048028341886,
+      "observed_frequency": 0.4906193780519147,
+      "count": 3891
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5387318912663122,
+      "observed_frequency": 0.5724098454493417,
+      "count": 1747
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": 0.6374373392132767,
+      "observed_frequency": 0.49075975359342916,
+      "count": 487
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": 0.7405936471559345,
+      "observed_frequency": 0.3582089552238806,
+      "count": 134
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": 0.8388088231268191,
+      "observed_frequency": 0.0,
+      "count": 8
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     }
+    ]
+   }
+  }
+ },
+ "leave_one_region_out": [
+  {
+   "n": 21863,
+   "accuracy": 0.8093125371632438,
+   "balanced_accuracy": 0.3553469907031701,
+   "f1_weighted": 0.7528067788538402,
+   "f1_macro": 0.3522514495082511,
+   "per_class": {
+    "1": {
+     "precision": 0.8327630453378957,
+     "recall": 0.9718801996672213,
+     "f1": 0.8969594594594594,
+     "support": 18030
+    },
+    "5": {
+     "precision": 0.1349206349206349,
+     "recall": 0.036170212765957444,
+     "f1": 0.05704697986577181,
+     "support": 2350
+    },
+    "10": {
+     "precision": 0.450261780104712,
+     "recall": 0.05799055967633176,
+     "f1": 0.1027479091995221,
+     "support": 1483
+    }
+   },
+   "confusion_matrix": [
+    [
+     17523,
+     442,
+     65
+    ],
+    [
+     2225,
+     85,
+     40
+    ],
+    [
+     1294,
+     103,
+     86
+    ]
+   ],
+   "brier_multiclass": 0.2811529081393669,
+   "brier_multiclass_reference": 0.30456443956250034,
+   "brier_skill_multiclass": 0.07686889335066027,
+   "log_loss": 0.5129292797604025,
+   "roc_auc_ovr": {
+    "1": 0.7726516043715875,
+    "5": 0.6683711568174409,
+    "10": 0.8686448708523223
+   },
+   "average_precision": {
+    "1": 0.9378971337954194,
+    "5": 0.16638460200265903,
+    "10": 0.32165099090903215
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.17531903215478206,
+    "roc_auc": 0.77265158990169,
+    "average_precision": 0.41532118326589196,
+    "brier": 0.12738237131823998,
+    "brier_reference": 0.14459106087725002,
+    "brier_skill": 0.11901627565772743,
+    "ece_10bins": 0.06592531891811683,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.05668265060447594,
+      "observed_frequency": 0.024942878903274943,
+      "count": 5252
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.14722245617945184,
+      "observed_frequency": 0.12174977057204038,
+      "count": 6538
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.24473789673057667,
+      "observed_frequency": 0.1669682088394934,
+      "count": 3869
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.3479775679052593,
+      "observed_frequency": 0.1806615776081425,
+      "count": 1965
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.44963656467579927,
+      "observed_frequency": 0.28635597978663674,
+      "count": 1781
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5484987173383351,
+      "observed_frequency": 0.5818965517241379,
+      "count": 1392
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": 0.6384324826639299,
+      "observed_frequency": 0.5804093567251462,
+      "count": 684
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": 0.7452278629273495,
+      "observed_frequency": 0.5297619047619048,
+      "count": 336
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": 0.8233491386705374,
+      "observed_frequency": 0.2777777777777778,
+      "count": 36
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": 0.9403248415895732,
+      "observed_frequency": 0.0,
+      "count": 10
+     }
+    ]
+   },
+   "region": 1,
+   "name": "Western United States (California-dominated)"
+  },
+  {
+   "n": 5123,
+   "accuracy": 0.9826273667772789,
+   "balanced_accuracy": 0.4973325429756965,
+   "f1_weighted": 0.9792413317435875,
+   "f1_macro": 0.495618785074333,
+   "per_class": {
+    "1": {
+     "precision": 0.9878335949764521,
+     "recall": 0.994665085951393,
+     "f1": 0.991237570148666,
+     "support": 5061
+    },
+    "5": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 62
+    },
+    "10": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 0
+    }
+   },
+   "confusion_matrix": [
+    [
+     5034,
+     27,
+     0
+    ],
+    [
+     62,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "brier_multiclass": 0.08920812127772092,
+   "brier_multiclass_reference": 0.07746483972712444,
+   "brier_skill_multiclass": -0.15159498931338455,
+   "log_loss": 0.22040234170786854,
+   "roc_auc_ovr": {
+    "1": 0.5541426850488556,
+    "5": 0.5292304848589148,
+    "10": null
+   },
+   "average_precision": {
+    "1": 0.9916635155306405,
+    "5": 0.012429433254117973,
+    "10": null
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.012102283818075347,
+    "roc_auc": 0.5541426850488556,
+    "average_precision": 0.013665733163324994,
+    "brier": 0.0500549935549997,
+    "brier_reference": 0.04668354619100765,
+    "brier_skill": -0.07221917868444772,
+    "ece_10bins": 0.15822650073365693,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.052531554546707736,
+      "observed_frequency": 0.006539833531510107,
+      "count": 1682
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.14725721569538294,
+      "observed_frequency": 0.016611295681063124,
+      "count": 1505
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.245136342576561,
+      "observed_frequency": 0.015037593984962405,
+      "count": 1330
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.3363672679653018,
+      "observed_frequency": 0.007894736842105263,
+      "count": 380
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.4459735224298807,
+      "observed_frequency": 0.012738853503184714,
+      "count": 157
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5377597469184452,
+      "observed_frequency": 0.018518518518518517,
+      "count": 54
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": 0.6375827840107853,
+      "observed_frequency": 0.0,
+      "count": 14
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": 0.7802531045316579,
+      "observed_frequency": 0.0,
+      "count": 1
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     }
+    ]
+   },
+   "region": 2,
+   "name": "Southern Europe (France to western Turkey)"
+  },
+  {
+   "n": 4990,
+   "accuracy": 0.8673346693386773,
+   "balanced_accuracy": 0.482174688057041,
+   "f1_weighted": 0.8355007503738966,
+   "f1_macro": 0.4644773556557201,
+   "per_class": {
+    "1": {
+     "precision": 0.8960662525879918,
+     "recall": 0.964349376114082,
+     "f1": 0.9289547113114403,
+     "support": 4488
+    },
+    "5": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 502
+    },
+    "10": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 0
+    }
+   },
+   "confusion_matrix": [
+    [
+     4328,
+     158,
+     2
+    ],
+    [
+     502,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "brier_multiclass": 0.242778606370366,
+   "brier_multiclass_reference": 0.19309171535534322,
+   "brier_skill_multiclass": -0.2573227490552088,
+   "log_loss": 0.44674177195087594,
+   "roc_auc_ovr": {
+    "1": 0.3918441652285688,
+    "5": 0.4274745936041928,
+    "10": null
+   },
+   "average_precision": {
+    "1": 0.8779715529382259,
+    "5": 0.08036289336407598,
+    "10": null
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.10060120240480962,
+    "roc_auc": 0.3918441652285688,
+    "average_precision": 0.07556242126172621,
+    "brier": 0.12633501267038175,
+    "brier_reference": 0.09786523851954874,
+    "brier_skill": -0.29090793198389964,
+    "ece_10bins": 0.119887569046626,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.06375894904534324,
+      "observed_frequency": 0.12829736211031176,
+      "count": 1668
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.13881245045465837,
+      "observed_frequency": 0.1179245283018868,
+      "count": 1696
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.24510132696471132,
+      "observed_frequency": 0.09242761692650334,
+      "count": 898
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.3428268884953376,
+      "observed_frequency": 0.01288659793814433,
+      "count": 388
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.4439272400857366,
+      "observed_frequency": 0.0,
+      "count": 133
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5461918922063129,
+      "observed_frequency": 0.0,
+      "count": 85
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": 0.647191956845782,
+      "observed_frequency": 0.0,
+      "count": 64
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": 0.743085914155193,
+      "observed_frequency": 0.0,
+      "count": 57
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": 0.8003401147782768,
+      "observed_frequency": 0.0,
+      "count": 1
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     }
+    ]
+   },
+   "region": 3,
+   "name": "Eastern China (Anhui and Jiangsu)"
+  },
+  {
+   "n": 2273,
+   "accuracy": 0.37571491421029474,
+   "balanced_accuracy": 0.38194808683749315,
+   "f1_weighted": 0.2568770854316079,
+   "f1_macro": 0.25350722862841824,
+   "per_class": {
+    "1": {
+     "precision": 0.3610972568578554,
+     "recall": 0.9945054945054945,
+     "f1": 0.5298207098426637,
+     "support": 728
+    },
+    "5": {
+     "precision": 0.48507462686567165,
+     "recall": 0.15133876600698487,
+     "f1": 0.23070097604259096,
+     "support": 859
+    },
+    "10": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 686
+    }
+   },
+   "confusion_matrix": [
+    [
+     724,
+     4,
+     0
+    ],
+    [
+     729,
+     130,
+     0
+    ],
+    [
+     552,
+     134,
+     0
+    ]
+   ],
+   "brier_multiclass": 0.7776907261455813,
+   "brier_multiclass_reference": 1.0853670529883976,
+   "brier_skill_multiclass": 0.2834767519390561,
+   "log_loss": 1.4561904314033938,
+   "roc_auc_ovr": {
+    "1": 0.6719766883601835,
+    "5": 0.4600037377760726,
+    "10": 0.14366959314106414
+   },
+   "average_precision": {
+    "1": 0.3881763787709215,
+    "5": 0.38639758991763573,
+    "10": 0.18569086829495207
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.6797184337879455,
+    "roc_auc": 0.6719766883601835,
+    "average_precision": 0.846225479566497,
+    "brier": 0.2602254537170959,
+    "brier_reference": 0.49883868866525766,
+    "brier_skill": 0.4783374673416352,
+    "ece_10bins": 0.22181352699131668,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.07916484795626015,
+      "observed_frequency": 0.6666666666666666,
+      "count": 6
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.15164073167413977,
+      "observed_frequency": 1.0,
+      "count": 40
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.25729525638809164,
+      "observed_frequency": 0.9090909090909091,
+      "count": 22
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.3751959343118598,
+      "observed_frequency": 0.76,
+      "count": 175
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.4451547525162231,
+      "observed_frequency": 0.5908521303258145,
+      "count": 1596
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5336115416942382,
+      "observed_frequency": 0.9065743944636678,
+      "count": 289
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": 0.644670211618108,
+      "observed_frequency": 0.9782608695652174,
+      "count": 92
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": 0.7352277474439185,
+      "observed_frequency": 1.0,
+      "count": 53
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     }
+    ]
+   },
+   "region": 4,
+   "name": "North China Plain"
+  },
+  {
+   "n": 2129,
+   "accuracy": 0.9995302959135745,
+   "balanced_accuracy": 0.9995302959135745,
+   "f1_weighted": 0.9997650927883486,
+   "f1_macro": 0.9997650927883486,
+   "per_class": {
+    "1": {
+     "precision": 1.0,
+     "recall": 0.9995302959135745,
+     "f1": 0.9997650927883486,
+     "support": 2129
+    },
+    "5": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 0
+    },
+    "10": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 0
+    }
+   },
+   "confusion_matrix": [
+    [
+     2128,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "brier_multiclass": 0.12815328549717855,
+   "brier_multiclass_reference": 0.053751585546304735,
+   "brier_skill_multiclass": -1.3841768423143512,
+   "log_loss": 0.2895436123792344,
+   "roc_auc_ovr": {
+    "1": null,
+    "5": null,
+    "10": null
+   },
+   "average_precision": {
+    "1": null,
+    "5": null,
+    "10": null
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.0,
+    "roc_auc": null,
+    "average_precision": null,
+    "brier": 0.06908319152258148,
+    "brier_reference": 0.034514444690793844,
+    "brier_skill": -1.0015733163746448,
+    "ece_10bins": 0.2454642093451739,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.055956863536842934,
+      "observed_frequency": 0.0,
+      "count": 168
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.15336182152724545,
+      "observed_frequency": 0.0,
+      "count": 376
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.2522584982386865,
+      "observed_frequency": 0.0,
+      "count": 1122
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.345824759491547,
+      "observed_frequency": 0.0,
+      "count": 320
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.4315836501554135,
+      "observed_frequency": 0.0,
+      "count": 142
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5456673442713439,
+      "observed_frequency": 0.0,
+      "count": 1
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     }
+    ]
+   },
+   "region": 5,
+   "name": "Nile Delta, Egypt"
+  },
+  {
+   "n": 2071,
+   "accuracy": 0.8102366006760019,
+   "balanced_accuracy": 0.3333333333333333,
+   "f1_weighted": 0.7253011554731029,
+   "f1_macro": 0.2983906819596337,
+   "per_class": {
+    "1": {
+     "precision": 0.8102366006760019,
+     "recall": 1.0,
+     "f1": 0.8951720458789011,
+     "support": 1678
+    },
+    "5": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 368
+    },
+    "10": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 25
+    }
+   },
+   "confusion_matrix": [
+    [
+     1678,
+     0,
+     0
+    ],
+    [
+     368,
+     0,
+     0
+    ],
+    [
+     25,
+     0,
+     0
+    ]
+   ],
+   "brier_multiclass": 0.31559881877135715,
+   "brier_multiclass_reference": 0.3182270612641558,
+   "brier_skill_multiclass": 0.008259016321107149,
+   "log_loss": 0.5420332942555652,
+   "roc_auc_ovr": {
+    "1": 0.6982154934233472,
+    "5": 0.6499495774719803,
+    "10": 0.685405669599218
+   },
+   "average_precision": {
+    "1": 0.909284987034455,
+    "5": 0.24667740436506314,
+    "10": 0.021651139231922786
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.18976339932399808,
+    "roc_auc": 0.6982154934233471,
+    "average_precision": 0.28249058468852395,
+    "brier": 0.154473238955867,
+    "brier_reference": 0.1539378480593248,
+    "brier_skill": -0.0034779679155698684,
+    "ece_10bins": 0.09069795752307606,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.06667383947306994,
+      "observed_frequency": 0.10526315789473684,
+      "count": 1178
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.1354913639963126,
+      "observed_frequency": 0.2875457875457875,
+      "count": 546
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.2435597467028053,
+      "observed_frequency": 0.4661016949152542,
+      "count": 118
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.35536016914914215,
+      "observed_frequency": 0.3153846153846154,
+      "count": 130
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.43185824244414345,
+      "observed_frequency": 0.17045454545454544,
+      "count": 88
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5359309507283251,
+      "observed_frequency": 0.09090909090909091,
+      "count": 11
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     }
+    ]
+   },
+   "region": 6,
+   "name": "Balochistan (Quetta region)"
+  },
+  {
+   "n": 811,
+   "accuracy": 1.0,
+   "balanced_accuracy": 1.0,
+   "f1_weighted": 1.0,
+   "f1_macro": 1.0,
+   "per_class": {
+    "1": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 811
+    },
+    "5": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 0
+    },
+    "10": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 0
+    }
+   },
+   "confusion_matrix": [
+    [
+     811,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "brier_multiclass": 0.015264930652554548,
+   "brier_multiclass_reference": 0.05052933986673273,
+   "brier_skill_multiclass": 0.6978996620020242,
+   "log_loss": 0.07344602160258541,
+   "roc_auc_ovr": {
+    "1": null,
+    "5": null,
+    "10": null
+   },
+   "average_precision": {
+    "1": null,
+    "5": null,
+    "10": null
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.0,
+    "roc_auc": null,
+    "average_precision": null,
+    "brier": 0.009402278434025307,
+    "brier_reference": 0.032445407672491725,
+    "brier_skill": 0.7102123502674659,
+    "ece_10bins": 0.0678030921903282,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.04445577035874007,
+      "observed_frequency": 0.0,
+      "count": 684
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.132854141371975,
+      "observed_frequency": 0.0,
+      "count": 83
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.26087315262892374,
+      "observed_frequency": 0.0,
+      "count": 20
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.335257763492996,
+      "observed_frequency": 0.0,
+      "count": 20
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.4077621961664138,
+      "observed_frequency": 0.0,
+      "count": 4
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     }
+    ]
+   },
+   "region": 7,
+   "name": "Northwestern Europe (Benelux and southern England)"
+  },
+  {
+   "n": 804,
+   "accuracy": 0.2960199004975124,
+   "balanced_accuracy": 0.33248457264694425,
+   "f1_weighted": 0.18130651968068492,
+   "f1_macro": 0.18802812208449957,
+   "per_class": {
+    "1": {
+     "precision": 0.2824631860776439,
+     "recall": 0.9213973799126638,
+     "f1": 0.4323770491803279,
+     "support": 229
+    },
+    "5": {
+     "precision": 0.4909090909090909,
+     "recall": 0.07605633802816901,
+     "f1": 0.13170731707317074,
+     "support": 355
+    },
+    "10": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 220
+    }
+   },
+   "confusion_matrix": [
+    [
+     211,
+     17,
+     1
+    ],
+    [
+     327,
+     27,
+     1
+    ],
+    [
+     209,
+     11,
+     0
+    ]
+   ],
+   "brier_multiclass": 0.7433949879193571,
+   "brier_multiclass_reference": 1.1061304412509385,
+   "brier_skill_multiclass": 0.3279318964600222,
+   "log_loss": 1.1897672892416944,
+   "roc_auc_ovr": {
+    "1": 0.6850275299031707,
+    "5": 0.5516829260641802,
+    "10": 0.6656678082191781
+   },
+   "average_precision": {
+    "1": 0.5268615116609833,
+    "5": 0.47859802331773027,
+    "10": 0.33098697654716436
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.7151741293532339,
+    "roc_auc": 0.6850275299031706,
+    "average_precision": 0.7666894071348476,
+    "brier": 0.2660157028024129,
+    "brier_reference": 0.5043916919211658,
+    "brier_skill": 0.472600942753058,
+    "ece_10bins": 0.3005519784222236,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.08399393893015633,
+      "observed_frequency": 0.5,
+      "count": 6
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.16523198283712756,
+      "observed_frequency": 0.3,
+      "count": 80
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.24000246026679106,
+      "observed_frequency": 0.39325842696629215,
+      "count": 89
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.36770205581052223,
+      "observed_frequency": 0.5081967213114754,
+      "count": 61
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.46104061016327375,
+      "observed_frequency": 0.9166666666666666,
+      "count": 384
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.540453748396151,
+      "observed_frequency": 0.7412587412587412,
+      "count": 143
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": 0.6360292663349173,
+      "observed_frequency": 0.5833333333333334,
+      "count": 36
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": 0.7167568030989765,
+      "observed_frequency": 0.6,
+      "count": 5
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     }
+    ]
+   },
+   "region": 8,
+   "name": "Northern Iran (Qazvin to Tehran)"
+  },
+  {
+   "n": 705,
+   "accuracy": 1.0,
+   "balanced_accuracy": 1.0,
+   "f1_weighted": 1.0,
+   "f1_macro": 1.0,
+   "per_class": {
+    "1": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 705
+    },
+    "5": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 0
+    },
+    "10": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 0
+    }
+   },
+   "confusion_matrix": [
+    [
+     705,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "brier_multiclass": 0.08627908720384474,
+   "brier_multiclass_reference": 0.05028286699196928,
+   "brier_skill_multiclass": -0.7158744591398187,
+   "log_loss": 0.2248415957472029,
+   "roc_auc_ovr": {
+    "1": null,
+    "5": null,
+    "10": null
+   },
+   "average_precision": {
+    "1": null,
+    "5": null,
+    "10": null
+   },
+   "binary_event_ge_1cm": {
+    "prevalence": 0.0,
+    "roc_auc": null,
+    "average_precision": null,
+    "brier": 0.04943168688482259,
+    "brier_reference": 0.032287144910243044,
+    "brier_skill": -0.5310021069450606,
+    "ece_10bins": 0.19348256144655238,
+    "reliability": [
+     {
+      "bin_low": 0.0,
+      "bin_high": 0.1,
+      "mean_forecast": 0.06306367532315503,
+      "observed_frequency": 0.0,
+      "count": 178
+     },
+     {
+      "bin_low": 0.1,
+      "bin_high": 0.2,
+      "mean_forecast": 0.1501341607984217,
+      "observed_frequency": 0.0,
+      "count": 213
+     },
+     {
+      "bin_low": 0.2,
+      "bin_high": 0.30000000000000004,
+      "mean_forecast": 0.24728690374399426,
+      "observed_frequency": 0.0,
+      "count": 171
+     },
+     {
+      "bin_low": 0.30000000000000004,
+      "bin_high": 0.4,
+      "mean_forecast": 0.3395063419201449,
+      "observed_frequency": 0.0,
+      "count": 122
+     },
+     {
+      "bin_low": 0.4,
+      "bin_high": 0.5,
+      "mean_forecast": 0.44146404031804304,
+      "observed_frequency": 0.0,
+      "count": 18
+     },
+     {
+      "bin_low": 0.5,
+      "bin_high": 0.6000000000000001,
+      "mean_forecast": 0.5163694606761762,
+      "observed_frequency": 0.0,
+      "count": 3
+     },
+     {
+      "bin_low": 0.6000000000000001,
+      "bin_high": 0.7000000000000001,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.7000000000000001,
+      "bin_high": 0.8,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.8,
+      "bin_high": 0.9,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     },
+     {
+      "bin_low": 0.9,
+      "bin_high": 1.0,
+      "mean_forecast": null,
+      "observed_frequency": null,
+      "count": 0
+     }
+    ]
+   },
+   "region": 9,
+   "name": "Central Iraq (Mesopotamia)"
+  }
+ ],
+ "runtime_seconds": 1079.7395339012146
+}

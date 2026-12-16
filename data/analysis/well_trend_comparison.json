@@ -1,0 +1,7230 @@
+{
+ "inventory": {
+  "depth_file": {
+   "rows": 4170802,
+   "stations": 901543,
+   "year_min": 1801,
+   "year_max": 2022,
+   "values_per_station_median": 1.0,
+   "values_per_station_max": 110,
+   "stations_ge10": 129747,
+   "stations_ge30": 23621,
+   "stations_ge50": 4877,
+   "duplicate_station_years": 0,
+   "countries_by_location": 28,
+   "share_of_values_2000_2014": 0.32607493714638097,
+   "depth_to_water_m_quantiles_1_50_99": [
+    -3.16992,
+    9.73836,
+    136.2608
+   ]
+  },
+  "elevation_file": {
+   "rows": 190879,
+   "stations": 16684,
+   "year_min": 1900,
+   "year_max": 2022,
+   "values_per_station_median": 5.0,
+   "values_per_station_max": 108,
+   "stations_ge10": 6355,
+   "stations_ge30": 1944,
+   "stations_ge50": 634,
+   "duplicate_station_years": 0,
+   "countries_by_location": 26,
+   "share_of_values_2000_2014": 0.4146082072936258
+  },
+  "stations_in_both_files": 10942,
+  "elevation_only_stations": 5742,
+  "ggmn_wells_csv": {
+   "rows": 100,
+   "columns": [
+    "FID",
+    "id",
+    "ggis_uid",
+    "original_id",
+    "name",
+    "feature_type",
+    "purpose",
+    "status",
+    "organisation",
+    "groundwater_level_data",
+    "groundwater_quality_data",
+    "abstraction_discharge",
+    "country",
+    "year_of_drilling",
+    "aquifer_name",
+    "aquifer_type",
+    "manager",
+    "detail",
+    "location",
+    "created_at",
+    "created_by",
+    "last_edited_at",
+    "last_edited_by",
+    "first_recorded_measurement",
+    "last_recorded_measurement",
+    "groundwater_level",
+    "groundwater_quality",
+    "ground_surface_elevation",
+    "ground_surface_elevation_unit",
+    "dem_elevation",
+    "dem_elevation_unit",
+    "has_level_time_gap",
+    "has_level_value_gap",
+    "has_level_strange_value",
+    "data_quality_status"
+   ],
+   "countries": {
+    "Netherlands": 89,
+    "France": 11
+   },
+   "aquifer_type_non_missing": 0,
+   "year_of_drilling_non_missing": 0,
+   "groundwater_level_non_missing": 99
+  },
+  "supplementary_table_01_data_rows": 67
+ },
+ "count_reproduction": {
+  "target_wells": 4864,
+  "target_countries": 64,
+  "readings": [
+   {
+    "dataset": "depth_file",
+    "rule": "n_total>=50",
+    "wells": 4877,
+    "countries": 9,
+    "diff_to_4864": 13
+   },
+   {
+    "dataset": "union",
+    "rule": "n_total>=51",
+    "wells": 4706,
+    "countries": 11,
+    "diff_to_4864": -158
+   },
+   {
+    "dataset": "union",
+    "rule": "n_total>=50",
+    "wells": 5193,
+    "countries": 11,
+    "diff_to_4864": 329
+   },
+   {
+    "dataset": "depth_file",
+    "rule": "n_total>=51",
+    "wells": 4430,
+    "countries": 9,
+    "diff_to_4864": -434
+   },
+   {
+    "dataset": "union",
+    "rule": "n_total>=50 & last>=2013",
+    "wells": 4262,
+    "countries": 11,
+    "diff_to_4864": -602
+   },
+   {
+    "dataset": "union",
+    "rule": "n_total>=50 & any value 2013-2019",
+    "wells": 4258,
+    "countries": 11,
+    "diff_to_4864": -606
+   },
+   {
+    "dataset": "depth_file",
+    "rule": "n_total>=49",
+    "wells": 5485,
+    "countries": 9,
+    "diff_to_4864": 621
+   },
+   {
+    "dataset": "depth_file",
+    "rule": "n_total>=50 & last>=2013",
+    "wells": 3946,
+    "countries": 9,
+    "diff_to_4864": -918
+   },
+   {
+    "dataset": "depth_file",
+    "rule": "n_total>=50 & any value 2013-2019",
+    "wells": 3942,
+    "countries": 9,
+    "diff_to_4864": -922
+   },
+   {
+    "dataset": "union",
+    "rule": "n_total>=49",
+    "wells": 5806,
+    "countries": 11,
+    "diff_to_4864": 942
+   },
+   {
+    "dataset": "union",
+    "rule": "n_pre2015>=50",
+    "wells": 3663,
+    "countries": 9,
+    "diff_to_4864": -1201
+   },
+   {
+    "dataset": "depth_file",
+    "rule": "n_pre2015>=50",
+    "wells": 3584,
+    "countries": 8,
+    "diff_to_4864": -1280
+   },
+   {
+    "dataset": "union",
+    "rule": "n_total>=50 & first<=2013 & last>=2019",
+    "wells": 3047,
+    "countries": 11,
+    "diff_to_4864": -1817
+   },
+   {
+    "dataset": "depth_file",
+    "rule": "n_total>=50 & first<=2013 & last>=2019",
+    "wells": 2757,
+    "countries": 9,
+    "diff_to_4864": -2107
+   },
+   {
+    "dataset": "union",
+    "rule": "n_total>=50 & value in all 7 years 2013-2019",
+    "wells": 2465,
+    "countries": 10,
+    "diff_to_4864": -2399
+   },
+   {
+    "dataset": "depth_file",
+    "rule": "n_total>=50 & value in all 7 years 2013-2019",
+    "wells": 2180,
+    "countries": 8,
+    "diff_to_4864": -2684
+   },
+   {
+    "dataset": "elevation_file",
+    "rule": "n_total>=49",
+    "wells": 687,
+    "countries": 6,
+    "diff_to_4864": -4177
+   },
+   {
+    "dataset": "elevation_file",
+    "rule": "n_total>=50",
+    "wells": 634,
+    "countries": 6,
+    "diff_to_4864": -4230
+   },
+   {
+    "dataset": "elevation_file",
+    "rule": "n_total>=50 & any value 2013-2019",
+    "wells": 603,
+    "countries": 6,
+    "diff_to_4864": -4261
+   },
+   {
+    "dataset": "elevation_file",
+    "rule": "n_total>=50 & last>=2013",
+    "wells": 603,
+    "countries": 6,
+    "diff_to_4864": -4261
+   },
+   {
+    "dataset": "elevation_file",
+    "rule": "n_total>=50 & first<=2013 & last>=2019",
+    "wells": 551,
+    "countries": 6,
+    "diff_to_4864": -4313
+   },
+   {
+    "dataset": "elevation_file",
+    "rule": "n_total>=50 & value in all 7 years 2013-2019",
+    "wells": 544,
+    "countries": 6,
+    "diff_to_4864": -4320
+   },
+   {
+    "dataset": "elevation_file",
+    "rule": "n_total>=51",
+    "wells": 536,
+    "countries": 6,
+    "diff_to_4864": -4328
+   },
+   {
+    "dataset": "elevation_file",
+    "rule": "n_pre2015>=50",
+    "wells": 201,
+    "countries": 5,
+    "diff_to_4864": -4663
+   },
+   {
+    "dataset": "depth_file",
+    "rule": "n_in_2013-2019>=50",
+    "wells": 0,
+    "countries": 0,
+    "diff_to_4864": -4864
+   },
+   {
+    "dataset": "elevation_file",
+    "rule": "n_in_2013-2019>=50",
+    "wells": 0,
+    "countries": 0,
+    "diff_to_4864": -4864
+   },
+   {
+    "dataset": "union",
+    "rule": "n_in_2013-2019>=50",
+    "wells": 0,
+    "countries": 0,
+    "diff_to_4864": -4864
+   }
+  ]
+ },
+ "eligible_cells": 10857,
+ "coverage": {
+  "wells": 61937,
+  "countries": 17,
+  "cells": 2509,
+  "cells_eligible": 665,
+  "eligible_cells_total": 10857,
+  "by_continent": {
+   "North America": 58346,
+   "Europe": 2980,
+   "Oceania": 566,
+   "Asia": 45
+  },
+  "by_country_top15": {
+   "United States of America": 57103,
+   "France": 1998,
+   "Canada": 1182,
+   "New Zealand": 554,
+   "Sweden": 325,
+   "Czechia": 290,
+   "Denmark": 234,
+   "Norway": 54,
+   "Puerto Rico": 48,
+   "Afghanistan": 45,
+   "Germany": 39,
+   "Belgium": 29,
+   "Mexico": 13,
+   "Guam": 12,
+   "Ireland": 6
+  },
+  "by_source": {
+   "depth": 60423,
+   "elevation": 1514
+  },
+  "wells_with_30_or_more_values_before_2015": 13511,
+  "wells_in_dataset_with_30_or_more_values_before_2015": 21179,
+  "record_start_hist": {
+   "1900-1909": 8,
+   "1910-1919": 19,
+   "1920-1929": 40,
+   "1930-1939": 450,
+   "1940-1949": 816,
+   "1950-1959": 2411,
+   "1960-1969": 4064,
+   "1970-1979": 6473,
+   "1980-1989": 5051,
+   "1990-1999": 6342,
+   "2000-2009": 36263
+  },
+  "record_end_hist": {
+   "2000-2009": 604,
+   "2010-2019": 35622
+  },
+  "boxes": {
+   "Central Valley": {
+    "wells": 13482,
+    "cells": 65,
+    "cells_eligible": 51
+   },
+   "High Plains": {
+    "wells": 10731,
+    "cells": 303,
+    "cells_eligible": 1
+   },
+   "Indo-Gangetic": {
+    "wells": 0,
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "North China Plain": {
+    "wells": 0,
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Iran Central": {
+    "wells": 0,
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Arabian": {
+    "wells": 0,
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Bengal Delta": {
+    "wells": 0,
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Mexico Valley": {
+    "wells": 0,
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Murray-Darling": {
+    "wells": 0,
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Mekong delta": {
+    "wells": 0,
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Nile Delta": {
+    "wells": 0,
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Java": {
+    "wells": 0,
+    "cells": 0,
+    "cells_eligible": 0
+   }
+  }
+ },
+ "wells_with_trend": {
+  "2000_2014": 61937,
+  "1990_2014": 73037
+ },
+ "cell_counts": {
+  "2000_2014|min_wells=1": 2509,
+  "2000_2014|min_wells=3": 1526,
+  "2000_2014|min_wells=10": 749,
+  "1990_2014|min_wells=1": 2816,
+  "1990_2014|min_wells=3": 1800,
+  "1990_2014|min_wells=10": 930
+ },
+ "cell_counts_eligible": {
+  "2000_2014|min_wells=1": 665,
+  "2000_2014|min_wells=3": 508,
+  "2000_2014|min_wells=10": 293,
+  "1990_2014|min_wells=1": 724,
+  "1990_2014|min_wells=3": 575,
+  "1990_2014|min_wells=10": 362
+ },
+ "trend_comparison": {
+  "2000_2014|watergap|min_wells=1|ts": {
+   "all": {
+    "n_cells": 2509,
+    "head": {
+     "sign": {
+      "n_sign": 2478,
+      "agree": 0.5625504439063761,
+      "agree_chance": 0.5084397255981776,
+      "kappa": 0.11007951847623483,
+      "obs_rising_share": 0.43623890234059726,
+      "model_rising_share": 0.43381759483454396
+     },
+     "spearman": {
+      "n": 2496,
+      "rho": 0.18433201845644964,
+      "ci95": [
+       0.14681285190869225,
+       0.22261413100516134
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 2478,
+      "agree": 0.5625504439063761,
+      "agree_chance": 0.5084397255981776,
+      "kappa": 0.11007951847623483,
+      "obs_rising_share": 0.43623890234059726,
+      "model_rising_share": 0.43381759483454396
+     },
+     "spearman": {
+      "n": 2496,
+      "rho": 0.2127596079279454,
+      "ci95": [
+       0.17438466949071293,
+       0.2512878601762332
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 858,
+     "median": 0.135072266517363,
+     "p10": 0.006455895300947686,
+     "p90": 11.545386855410786
+    }
+   },
+   "eligible": {
+    "n_cells": 665,
+    "head": {
+     "sign": {
+      "n_sign": 650,
+      "agree": 0.5061538461538462,
+      "agree_chance": 0.4929751479289941,
+      "kappa": 0.025992213539478476,
+      "obs_rising_share": 0.41846153846153844,
+      "model_rising_share": 0.5430769230769231
+     },
+     "spearman": {
+      "n": 655,
+      "rho": 0.10240904958714055,
+      "ci95": [
+       0.03023912625003767,
+       0.17800754832770593
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 650,
+      "agree": 0.5061538461538462,
+      "agree_chance": 0.4929751479289941,
+      "kappa": 0.025992213539478476,
+      "obs_rising_share": 0.41846153846153844,
+      "model_rising_share": 0.5430769230769231
+     },
+     "spearman": {
+      "n": 655,
+      "rho": 0.10173052015316397,
+      "ci95": [
+       0.027229507678233754,
+       0.17976655668831806
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 177,
+     "median": 5.011436018454421,
+     "p10": 0.1445305100416578,
+     "p90": 113.13679281326955
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 387,
+    "head": {
+     "sign": {
+      "n_sign": 385,
+      "agree": 0.7272727272727273,
+      "agree_chance": 0.7272727272727273,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.2727272727272727
+     },
+     "spearman": {
+      "n": 385,
+      "rho": 0.10672388158643924,
+      "ci95": [
+       0.012983418732040324,
+       0.2023131357399116
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 385,
+      "agree": 0.7272727272727273,
+      "agree_chance": 0.7272727272727273,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.2727272727272727
+     },
+     "spearman": {
+      "n": 385,
+      "rho": 0.09144847371564818,
+      "ci95": [
+       -0.0045556776009816734,
+       0.18974641357019
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 280,
+     "median": 0.06147309666204401,
+     "p10": 0.0030592381830942153,
+     "p90": 4.972902361518929
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 95,
+    "head": {
+     "sign": {
+      "n_sign": 94,
+      "agree": 0.5531914893617021,
+      "agree_chance": 0.5531914893617021,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.44680851063829785
+     },
+     "spearman": {
+      "n": 94,
+      "rho": 0.20900191453238448,
+      "ci95": [
+       0.009627175177252789,
+       0.39342070375404586
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 94,
+      "agree": 0.5531914893617021,
+      "agree_chance": 0.5531914893617021,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.44680851063829785
+     },
+     "spearman": {
+      "n": 94,
+      "rho": 0.14247733265903262,
+      "ci95": [
+       -0.06375295035885253,
+       0.33029760142628667
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 52,
+     "median": 0.6242784705281378,
+     "p10": 0.07644025835613383,
+     "p90": 28.982197178014935
+    }
+   },
+   "boxes": {
+    "Central Valley": {
+     "n_cells": 65,
+     "head": {
+      "sign": {
+       "n_sign": 65,
+       "agree": 0.5846153846153846,
+       "agree_chance": 0.4776331360946745,
+       "kappa": 0.20480289986406902,
+       "obs_rising_share": 0.2923076923076923,
+       "model_rising_share": 0.5538461538461539
+      },
+      "spearman": {
+       "n": 65,
+       "rho": 0.17587412587412588,
+       "ci95": [
+        -0.07394855041655593,
+        0.4033171816579179
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 65,
+       "agree": 0.5846153846153846,
+       "agree_chance": 0.4776331360946745,
+       "kappa": 0.20480289986406902,
+       "obs_rising_share": 0.2923076923076923,
+       "model_rising_share": 0.5538461538461539
+      },
+      "spearman": {
+       "n": 65,
+       "rho": 0.2663024475524476,
+       "ci95": [
+        0.027325080337374488,
+        0.49148602860744695
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 24,
+      "median": 22.725246638202776,
+      "p10": 0.14238604575347713,
+      "p90": 584.9997278578579
+     },
+     "n_cells_eligible": 51
+    },
+    "High Plains": {
+     "n_cells": 303,
+     "head": {
+      "sign": {
+       "n_sign": 301,
+       "agree": 0.7807308970099668,
+       "agree_chance": 0.7796713060562246,
+       "kappa": 0.004809137360985706,
+       "obs_rising_share": 0.1893687707641196,
+       "model_rising_share": 0.04983388704318937
+      },
+      "spearman": {
+       "n": 302,
+       "rho": 0.40137521647733804,
+       "ci95": [
+        0.3009812701379817,
+        0.49560382253818774
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 301,
+       "agree": 0.7807308970099668,
+       "agree_chance": 0.7796713060562246,
+       "kappa": 0.004809137360985706,
+       "obs_rising_share": 0.1893687707641196,
+       "model_rising_share": 0.04983388704318937
+      },
+      "spearman": {
+       "n": 302,
+       "rho": 0.3996900153576464,
+       "ci95": [
+        0.3006992255218391,
+        0.4934071742372286
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 232,
+      "median": 0.40705575887465245,
+      "p10": 0.017221478748258988,
+      "p90": 6.716524282846572
+     },
+     "n_cells_eligible": 1
+    },
+    "Indo-Gangetic": {
+     "n_cells": 0
+    },
+    "North China Plain": {
+     "n_cells": 0
+    },
+    "Iran Central": {
+     "n_cells": 0
+    },
+    "Arabian": {
+     "n_cells": 0
+    },
+    "Bengal Delta": {
+     "n_cells": 0
+    },
+    "Mexico Valley": {
+     "n_cells": 0
+    },
+    "Murray-Darling": {
+     "n_cells": 0
+    },
+    "Mekong delta": {
+     "n_cells": 0
+    },
+    "Nile Delta": {
+     "n_cells": 0
+    },
+    "Java": {
+     "n_cells": 0
+    }
+   }
+  },
+  "2000_2014|watergap|min_wells=1|ols": {
+   "all": {
+    "n_cells": 2509,
+    "head": {
+     "sign": {
+      "n_sign": 2496,
+      "agree": 0.5629006410256411,
+      "agree_chance": 0.5075055987015122,
+      "kappa": 0.11247852194477106,
+      "obs_rising_share": 0.4439102564102564,
+      "model_rising_share": 0.43309294871794873
+     },
+     "spearman": {
+      "n": 2496,
+      "rho": 0.17334757469973444
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 2496,
+      "agree": 0.5629006410256411,
+      "agree_chance": 0.5075055987015122,
+      "kappa": 0.11247852194477106,
+      "obs_rising_share": 0.4439102564102564,
+      "model_rising_share": 0.43309294871794873
+     },
+     "spearman": {
+      "n": 2496,
+      "rho": 0.2001901746795149
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 856,
+     "median": 0.1413524968655432,
+     "p10": 0.006466571636224711,
+     "p90": 11.031719680923171
+    }
+   },
+   "eligible": {
+    "n_cells": 665,
+    "head": {
+     "sign": {
+      "n_sign": 655,
+      "agree": 0.49923664122137407,
+      "agree_chance": 0.4948079948720937,
+      "kappa": 0.008766263726123501,
+      "obs_rising_share": 0.4381679389312977,
+      "model_rising_share": 0.5419847328244275
+     },
+     "spearman": {
+      "n": 655,
+      "rho": 0.07905110523897453
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 655,
+      "agree": 0.49923664122137407,
+      "agree_chance": 0.4948079948720937,
+      "kappa": 0.008766263726123501,
+      "obs_rising_share": 0.4381679389312977,
+      "model_rising_share": 0.5419847328244275
+     },
+     "spearman": {
+      "n": 655,
+      "rho": 0.07817872570840002
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 170,
+     "median": 4.526359552049119,
+     "p10": 0.13649333629528798,
+     "p90": 125.29303509502773
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 390,
+    "head": {
+     "sign": {
+      "n_sign": 389,
+      "agree": 0.7275064267352185,
+      "agree_chance": 0.7275064267352185,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.27249357326478146
+     },
+     "spearman": {
+      "n": 389,
+      "rho": 0.08873929981713621
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 389,
+      "agree": 0.7275064267352185,
+      "agree_chance": 0.7275064267352185,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.27249357326478146
+     },
+     "spearman": {
+      "n": 389,
+      "rho": 0.06725677788673044
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 283,
+     "median": 0.04757214872031344,
+     "p10": 0.0029046990915546716,
+     "p90": 5.080056598179642
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 92,
+    "head": {
+     "sign": {
+      "n_sign": 92,
+      "agree": 0.532608695652174,
+      "agree_chance": 0.5326086956521738,
+      "kappa": 2.3753608898956835e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4673913043478261
+     },
+     "spearman": {
+      "n": 92,
+      "rho": 0.18499452861304194
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 92,
+      "agree": 0.532608695652174,
+      "agree_chance": 0.5326086956521738,
+      "kappa": 2.3753608898956835e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4673913043478261
+     },
+     "spearman": {
+      "n": 92,
+      "rho": 0.1401137431992972
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 49,
+     "median": 0.5899288854965391,
+     "p10": 0.07143770895935447,
+     "p90": 23.086650614472184
+    }
+   }
+  },
+  "2000_2014|watergap|min_wells=3|ts": {
+   "all": {
+    "n_cells": 1526,
+    "head": {
+     "sign": {
+      "n_sign": 1503,
+      "agree": 0.6007984031936128,
+      "agree_chance": 0.5185163051585895,
+      "kappa": 0.17089280263607906,
+      "obs_rising_share": 0.3925482368596141,
+      "model_rising_share": 0.4138389886892881
+     },
+     "spearman": {
+      "n": 1514,
+      "rho": 0.2483169994321937,
+      "ci95": [
+       0.20125227891413547,
+       0.29354865972827004
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 1503,
+      "agree": 0.6007984031936128,
+      "agree_chance": 0.5185163051585895,
+      "kappa": 0.17089280263607906,
+      "obs_rising_share": 0.3925482368596141,
+      "model_rising_share": 0.4138389886892881
+     },
+     "spearman": {
+      "n": 1514,
+      "rho": 0.29054077194077205,
+      "ci95": [
+       0.24240050249668182,
+       0.33517014004723783
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 597,
+     "median": 0.27192897435428887,
+     "p10": 0.007319713130047741,
+     "p90": 14.879426333974099
+    }
+   },
+   "eligible": {
+    "n_cells": 508,
+    "head": {
+     "sign": {
+      "n_sign": 496,
+      "agree": 0.5161290322580645,
+      "agree_chance": 0.48900884495317376,
+      "kappa": 0.053073692248949984,
+      "obs_rising_share": 0.3951612903225806,
+      "model_rising_share": 0.5524193548387096
+     },
+     "spearman": {
+      "n": 499,
+      "rho": 0.134102244742769,
+      "ci95": [
+       0.04491645235394506,
+       0.21607611730938364
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 496,
+      "agree": 0.5161290322580645,
+      "agree_chance": 0.48900884495317376,
+      "kappa": 0.053073692248949984,
+      "obs_rising_share": 0.3951612903225806,
+      "model_rising_share": 0.5524193548387096
+     },
+     "spearman": {
+      "n": 499,
+      "rho": 0.12443713021671508,
+      "ci95": [
+       0.03576175712361755,
+       0.20905599621495052
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 141,
+     "median": 5.16530248737838,
+     "p10": 0.18909383666899357,
+     "p90": 144.1601797455976
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 271,
+    "head": {
+     "sign": {
+      "n_sign": 270,
+      "agree": 0.762962962962963,
+      "agree_chance": 0.762962962962963,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.23703703703703705
+     },
+     "spearman": {
+      "n": 270,
+      "rho": 0.20524781021164487,
+      "ci95": [
+       0.0900097445451235,
+       0.3127613272723601
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 270,
+      "agree": 0.762962962962963,
+      "agree_chance": 0.762962962962963,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.23703703703703705
+     },
+     "spearman": {
+      "n": 270,
+      "rho": 0.2007078898225765,
+      "ci95": [
+       0.09063426367940161,
+       0.30546180464749634
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 206,
+     "median": 0.2266768462499785,
+     "p10": 0.004723666112956196,
+     "p90": 5.467318006754583
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 71,
+    "head": {
+     "sign": {
+      "n_sign": 71,
+      "agree": 0.5352112676056338,
+      "agree_chance": 0.5352112676056338,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4647887323943662
+     },
+     "spearman": {
+      "n": 71,
+      "rho": 0.21693494299128097,
+      "ci95": [
+       -0.008467584778270913,
+       0.42660407304758535
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 71,
+      "agree": 0.5352112676056338,
+      "agree_chance": 0.5352112676056338,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4647887323943662
+     },
+     "spearman": {
+      "n": 71,
+      "rho": 0.149832327297116,
+      "ci95": [
+       -0.07973512092749269,
+       0.3691157586103662
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 38,
+     "median": 1.0827654159547289,
+     "p10": 0.11823463410561114,
+     "p90": 29.594072602372492
+    }
+   },
+   "boxes": {
+    "Central Valley": {
+     "n_cells": 62,
+     "head": {
+      "sign": {
+       "n_sign": 62,
+       "agree": 0.5806451612903226,
+       "agree_chance": 0.46618106139438087,
+       "kappa": 0.21442495126705657,
+       "obs_rising_share": 0.2903225806451613,
+       "model_rising_share": 0.5806451612903226
+      },
+      "spearman": {
+       "n": 62,
+       "rho": 0.19991941779355848,
+       "ci95": [
+        -0.05605805879896163,
+        0.4371554429985805
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 62,
+       "agree": 0.5806451612903226,
+       "agree_chance": 0.46618106139438087,
+       "kappa": 0.21442495126705657,
+       "obs_rising_share": 0.2903225806451613,
+       "model_rising_share": 0.5806451612903226
+      },
+      "spearman": {
+       "n": 62,
+       "rho": 0.30951121855405306,
+       "ci95": [
+        0.07446823759912322,
+        0.5260069700120643
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 22,
+      "median": 33.52522969520136,
+      "p10": 0.4718785984767541,
+      "p90": 633.6294963292652
+     },
+     "n_cells_eligible": 49
+    },
+    "High Plains": {
+     "n_cells": 266,
+     "head": {
+      "sign": {
+       "n_sign": 264,
+       "agree": 0.8106060606060606,
+       "agree_chance": 0.8060146923783287,
+       "kappa": 0.02366863905325448,
+       "obs_rising_share": 0.17424242424242425,
+       "model_rising_share": 0.030303030303030304
+      },
+      "spearman": {
+       "n": 265,
+       "rho": 0.41807039621044373,
+       "ci95": [
+        0.3090422371233955,
+        0.5165544881349142
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 264,
+       "agree": 0.8106060606060606,
+       "agree_chance": 0.8060146923783287,
+       "kappa": 0.02366863905325448,
+       "obs_rising_share": 0.17424242424242425,
+       "model_rising_share": 0.030303030303030304
+      },
+      "spearman": {
+       "n": 265,
+       "rho": 0.41584312921342687,
+       "ci95": [
+        0.30875377006417154,
+        0.5148661339697277
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 212,
+      "median": 0.5537840917527208,
+      "p10": 0.020084751738389497,
+      "p90": 7.206557838434977
+     },
+     "n_cells_eligible": 1
+    },
+    "Indo-Gangetic": {
+     "n_cells": 0
+    },
+    "North China Plain": {
+     "n_cells": 0
+    },
+    "Iran Central": {
+     "n_cells": 0
+    },
+    "Arabian": {
+     "n_cells": 0
+    },
+    "Bengal Delta": {
+     "n_cells": 0
+    },
+    "Mexico Valley": {
+     "n_cells": 0
+    },
+    "Murray-Darling": {
+     "n_cells": 0
+    },
+    "Mekong delta": {
+     "n_cells": 0
+    },
+    "Nile Delta": {
+     "n_cells": 0
+    },
+    "Java": {
+     "n_cells": 0
+    }
+   }
+  },
+  "2000_2014|watergap|min_wells=3|ols": {
+   "all": {
+    "n_cells": 1526,
+    "head": {
+     "sign": {
+      "n_sign": 1514,
+      "agree": 0.5964332892998679,
+      "agree_chance": 0.5171451306956298,
+      "kappa": 0.1642070188055997,
+      "obs_rising_share": 0.4009247027741083,
+      "model_rising_share": 0.4134742404227213
+     },
+     "spearman": {
+      "n": 1514,
+      "rho": 0.2359714877944474,
+      "ci95": [
+       0.18694838509667414,
+       0.27939882394755083
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 1514,
+      "agree": 0.5964332892998679,
+      "agree_chance": 0.5171451306956298,
+      "kappa": 0.1642070188055997,
+      "obs_rising_share": 0.4009247027741083,
+      "model_rising_share": 0.4134742404227213
+     },
+     "spearman": {
+      "n": 1514,
+      "rho": 0.2751566806067121,
+      "ci95": [
+       0.22551887148079075,
+       0.3195835643434636
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 592,
+     "median": 0.2880815310211653,
+     "p10": 0.007427770306986252,
+     "p90": 15.755224413358658
+    }
+   },
+   "eligible": {
+    "n_cells": 508,
+    "head": {
+     "sign": {
+      "n_sign": 499,
+      "agree": 0.5130260521042084,
+      "agree_chance": 0.49052815048935544,
+      "kappa": 0.044159263434206446,
+      "obs_rising_share": 0.41082164328657317,
+      "model_rising_share": 0.5531062124248497
+     },
+     "spearman": {
+      "n": 499,
+      "rho": 0.1132886495883333,
+      "ci95": [
+       0.02668107837975711,
+       0.19704116296406585
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 499,
+      "agree": 0.5130260521042084,
+      "agree_chance": 0.49052815048935544,
+      "kappa": 0.044159263434206446,
+      "obs_rising_share": 0.41082164328657317,
+      "model_rising_share": 0.5531062124248497
+     },
+     "spearman": {
+      "n": 499,
+      "rho": 0.1051919743100659,
+      "ci95": [
+       0.0154074510832219,
+       0.19033328890057125
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 137,
+     "median": 4.873701213411327,
+     "p10": 0.17719448393468876,
+     "p90": 130.60423650822227
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 279,
+    "head": {
+     "sign": {
+      "n_sign": 278,
+      "agree": 0.7661870503597122,
+      "agree_chance": 0.7661870503597122,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.23381294964028776
+     },
+     "spearman": {
+      "n": 278,
+      "rho": 0.17342064394367818
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 278,
+      "agree": 0.7661870503597122,
+      "agree_chance": 0.7661870503597122,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.23381294964028776
+     },
+     "spearman": {
+      "n": 278,
+      "rho": 0.16189075058807031
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 213,
+     "median": 0.17602812202561888,
+     "p10": 0.004051475153073895,
+     "p90": 5.758558534937184
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 72,
+    "head": {
+     "sign": {
+      "n_sign": 72,
+      "agree": 0.5138888888888888,
+      "agree_chance": 0.5138888888888888,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4861111111111111
+     },
+     "spearman": {
+      "n": 72,
+      "rho": 0.2279246253778378
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 72,
+      "agree": 0.5138888888888888,
+      "agree_chance": 0.5138888888888888,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4861111111111111
+     },
+     "spearman": {
+      "n": 72,
+      "rho": 0.17698887388256482
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 37,
+     "median": 1.149887422836228,
+     "p10": 0.14129000312932513,
+     "p90": 30.59582245643972
+    }
+   }
+  },
+  "2000_2014|watergap|min_wells=10|ts": {
+   "all": {
+    "n_cells": 749,
+    "head": {
+     "sign": {
+      "n_sign": 735,
+      "agree": 0.6666666666666666,
+      "agree_chance": 0.5485492156046092,
+      "kappa": 0.26163970723906743,
+      "obs_rising_share": 0.31700680272108844,
+      "model_rising_share": 0.3673469387755102
+     },
+     "spearman": {
+      "n": 740,
+      "rho": 0.373788749913877,
+      "ci95": [
+       0.30753724281180284,
+       0.43313951133571466
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 735,
+      "agree": 0.6666666666666666,
+      "agree_chance": 0.5485492156046092,
+      "kappa": 0.26163970723906743,
+      "obs_rising_share": 0.31700680272108844,
+      "model_rising_share": 0.3673469387755102
+     },
+     "spearman": {
+      "n": 740,
+      "rho": 0.42922618414502967,
+      "ci95": [
+       0.36916173995700136,
+       0.4869229130773983
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 361,
+     "median": 1.0738981354341297,
+     "p10": 0.016515864256440953,
+     "p90": 24.596816106909866
+    }
+   },
+   "eligible": {
+    "n_cells": 293,
+    "head": {
+     "sign": {
+      "n_sign": 284,
+      "agree": 0.5528169014084507,
+      "agree_chance": 0.4783277127554057,
+      "kappa": 0.142789238520772,
+      "obs_rising_share": 0.36619718309859156,
+      "model_rising_share": 0.5809859154929577
+     },
+     "spearman": {
+      "n": 286,
+      "rho": 0.2557889165762265,
+      "ci95": [
+       0.1490333321134775,
+       0.35807575746036074
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 284,
+      "agree": 0.5528169014084507,
+      "agree_chance": 0.4783277127554057,
+      "kappa": 0.142789238520772,
+      "obs_rising_share": 0.36619718309859156,
+      "model_rising_share": 0.5809859154929577
+     },
+     "spearman": {
+      "n": 286,
+      "rho": 0.23638777607345046,
+      "ci95": [
+       0.12295049887802359,
+       0.34248432831164966
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 86,
+     "median": 5.390410918766672,
+     "p10": 0.1759053407722116,
+     "p90": 334.7479389335662
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 181,
+    "head": {
+     "sign": {
+      "n_sign": 180,
+      "agree": 0.85,
+      "agree_chance": 0.85,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.15
+     },
+     "spearman": {
+      "n": 180,
+      "rho": 0.1825593203076373,
+      "ci95": [
+       0.03640454482485109,
+       0.3204317072903723
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 180,
+      "agree": 0.85,
+      "agree_chance": 0.85,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.15
+     },
+     "spearman": {
+      "n": 180,
+      "rho": 0.18578678949647115,
+      "ci95": [
+       0.03955745402746527,
+       0.32147481659535687
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 153,
+     "median": 0.5517746451163164,
+     "p10": 0.008204183243791914,
+     "p90": 5.5138702391093535
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 50,
+    "head": {
+     "sign": {
+      "n_sign": 50,
+      "agree": 0.56,
+      "agree_chance": 0.56,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.44
+     },
+     "spearman": {
+      "n": 50,
+      "rho": 0.09070828331332531,
+      "ci95": [
+       -0.1819562427598408,
+       0.3713063229102408
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 50,
+      "agree": 0.56,
+      "agree_chance": 0.56,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.44
+     },
+     "spearman": {
+      "n": 50,
+      "rho": 0.06804321728691476,
+      "ci95": [
+       -0.21333842997107444,
+       0.35436535394692714
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 28,
+     "median": 1.1638319091938505,
+     "p10": 0.11823463410561114,
+     "p90": 36.746093433501784
+    }
+   }
+  },
+  "2000_2014|watergap|min_wells=10|ols": {
+   "all": {
+    "n_cells": 749,
+    "head": {
+     "sign": {
+      "n_sign": 740,
+      "agree": 0.6608108108108108,
+      "agree_chance": 0.5460555149744338,
+      "kappa": 0.25279588060181846,
+      "obs_rising_share": 0.32432432432432434,
+      "model_rising_share": 0.3689189189189189
+     },
+     "spearman": {
+      "n": 740,
+      "rho": 0.3621602372973358
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 740,
+      "agree": 0.6608108108108108,
+      "agree_chance": 0.5460555149744338,
+      "kappa": 0.25279588060181846,
+      "obs_rising_share": 0.32432432432432434,
+      "model_rising_share": 0.3689189189189189
+     },
+     "spearman": {
+      "n": 740,
+      "rho": 0.4164513754713883
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 358,
+     "median": 0.9997630066958825,
+     "p10": 0.01733992629479359,
+     "p90": 20.87481118728101
+    }
+   },
+   "eligible": {
+    "n_cells": 293,
+    "head": {
+     "sign": {
+      "n_sign": 286,
+      "agree": 0.541958041958042,
+      "agree_chance": 0.482004009976038,
+      "kappa": 0.11574227047439224,
+      "obs_rising_share": 0.3881118881118881,
+      "model_rising_share": 0.5804195804195804
+     },
+     "spearman": {
+      "n": 286,
+      "rho": 0.22578371564250896
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 286,
+      "agree": 0.541958041958042,
+      "agree_chance": 0.482004009976038,
+      "kappa": 0.11574227047439224,
+      "obs_rising_share": 0.3881118881118881,
+      "model_rising_share": 0.5804195804195804
+     },
+     "spearman": {
+      "n": 286,
+      "rho": 0.21009465502405167
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 82,
+     "median": 5.480430593943101,
+     "p10": 0.1686168224948253,
+     "p90": 427.95602586788374
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 184,
+    "head": {
+     "sign": {
+      "n_sign": 183,
+      "agree": 0.8633879781420765,
+      "agree_chance": 0.8633879781420765,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.1366120218579235
+     },
+     "spearman": {
+      "n": 183,
+      "rho": 0.16085037556883602
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 183,
+      "agree": 0.8633879781420765,
+      "agree_chance": 0.8633879781420765,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.1366120218579235
+     },
+     "spearman": {
+      "n": 183,
+      "rho": 0.16111276464091862
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 158,
+     "median": 0.5516027305369722,
+     "p10": 0.007448149892846645,
+     "p90": 6.133243177344408
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 48,
+    "head": {
+     "sign": {
+      "n_sign": 48,
+      "agree": 0.5625,
+      "agree_chance": 0.5625,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4375
+     },
+     "spearman": {
+      "n": 48,
+      "rho": 0.10562310030395138
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 48,
+      "agree": 0.5625,
+      "agree_chance": 0.5625,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4375
+     },
+     "spearman": {
+      "n": 48,
+      "rho": 0.10801128962223187
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 27,
+     "median": 1.2144170061410478,
+     "p10": 0.14129000312932513,
+     "p90": 42.09228287049834
+    }
+   }
+  },
+  "2000_2014|cwatm|min_wells=1|ts": {
+   "all": {
+    "n_cells": 2509,
+    "head": {
+     "sign": {
+      "n_sign": 2378,
+      "agree": 0.5290159798149706,
+      "agree_chance": 0.5057295605002684,
+      "kappa": 0.047112708860904594,
+      "obs_rising_share": 0.43692178301093354,
+      "model_rising_share": 0.45458368376787217
+     },
+     "spearman": {
+      "n": 2508,
+      "rho": 0.04539146754309178,
+      "ci95": [
+       0.010262653566899732,
+       0.08323545263409222
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 2378,
+      "agree": 0.5290159798149706,
+      "agree_chance": 0.5057295605002684,
+      "kappa": 0.047112708860904594,
+      "obs_rising_share": 0.43692178301093354,
+      "model_rising_share": 0.45458368376787217
+     },
+     "spearman": {
+      "n": 2508,
+      "rho": 0.06809848784823012,
+      "ci95": [
+       0.03259707176123387,
+       0.10578974041001915
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 758,
+     "median": 0.23828154264905324,
+     "p10": 0.008074934885586896,
+     "p90": 15.811295986111123
+    }
+   },
+   "eligible": {
+    "n_cells": 665,
+    "head": {
+     "sign": {
+      "n_sign": 642,
+      "agree": 0.48130841121495327,
+      "agree_chance": 0.5046098155103309,
+      "kappa": -0.04703646746530071,
+      "obs_rising_share": 0.4221183800623053,
+      "model_rising_share": 0.470404984423676
+     },
+     "spearman": {
+      "n": 664,
+      "rho": -0.07494320632288261,
+      "ci95": [
+       -0.14456438558786988,
+       -0.006450083391847418
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 642,
+      "agree": 0.48130841121495327,
+      "agree_chance": 0.5046098155103309,
+      "kappa": -0.04703646746530071,
+      "obs_rising_share": 0.4221183800623053,
+      "model_rising_share": 0.470404984423676
+     },
+     "spearman": {
+      "n": 664,
+      "rho": -0.06882363264946777,
+      "ci95": [
+       -0.13903881861888798,
+       0.0002413920551762801
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 189,
+     "median": 4.166173889089102,
+     "p10": 0.13569551055269502,
+     "p90": 178.0514086638222
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 387,
+    "head": {
+     "sign": {
+      "n_sign": 365,
+      "agree": 0.6109589041095891,
+      "agree_chance": 0.6109589041095891,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.38904109589041097
+     },
+     "spearman": {
+      "n": 387,
+      "rho": -0.016700538766516435,
+      "ci95": [
+       -0.11223771915176832,
+       0.0808953220923805
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 365,
+      "agree": 0.6109589041095891,
+      "agree_chance": 0.6109589041095891,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.38904109589041097
+     },
+     "spearman": {
+      "n": 387,
+      "rho": -0.009006590110727988,
+      "ci95": [
+       -0.10178017829852576,
+       0.08917674140494153
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 223,
+     "median": 0.03762777027395796,
+     "p10": 0.003679729946503472,
+     "p90": 0.38632523568296606
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 95,
+    "head": {
+     "sign": {
+      "n_sign": 87,
+      "agree": 0.5057471264367817,
+      "agree_chance": 0.5057471264367817,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4942528735632184
+     },
+     "spearman": {
+      "n": 95,
+      "rho": -0.035949818829610694,
+      "ci95": [
+       -0.2336297994435731,
+       0.16127495063447925
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 87,
+      "agree": 0.5057471264367817,
+      "agree_chance": 0.5057471264367817,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4942528735632184
+     },
+     "spearman": {
+      "n": 95,
+      "rho": -0.06801411683148352,
+      "ci95": [
+       -0.2631522292993808,
+       0.14263234280363862
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 44,
+     "median": 0.2767080530649606,
+     "p10": 0.007918431687670499,
+     "p90": 2.806817106848673
+    }
+   },
+   "boxes": {
+    "Central Valley": {
+     "n_cells": 65,
+     "head": {
+      "sign": {
+       "n_sign": 65,
+       "agree": 0.5846153846153846,
+       "agree_chance": 0.4776331360946745,
+       "kappa": 0.20480289986406902,
+       "obs_rising_share": 0.2923076923076923,
+       "model_rising_share": 0.5538461538461539
+      },
+      "spearman": {
+       "n": 65,
+       "rho": 0.14667832167832168,
+       "ci95": [
+        -0.07404368885722837,
+        0.35614090309580076
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 65,
+       "agree": 0.5846153846153846,
+       "agree_chance": 0.4776331360946745,
+       "kappa": 0.20480289986406902,
+       "obs_rising_share": 0.2923076923076923,
+       "model_rising_share": 0.5538461538461539
+      },
+      "spearman": {
+       "n": 65,
+       "rho": 0.27246503496503494,
+       "ci95": [
+        0.031547804394686504,
+        0.4913041848573489
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 24,
+      "median": 0.5749352702719392,
+      "p10": 0.01080100598387657,
+      "p90": 48.60295317197857
+     },
+     "n_cells_eligible": 51
+    },
+    "High Plains": {
+     "n_cells": 303,
+     "head": {
+      "sign": {
+       "n_sign": 301,
+       "agree": 0.6046511627906976,
+       "agree_chance": 0.6207437004006577,
+       "kappa": -0.0424318267803613,
+       "obs_rising_share": 0.1893687707641196,
+       "model_rising_share": 0.30564784053156147
+      },
+      "spearman": {
+       "n": 303,
+       "rho": -0.10105638048246866,
+       "ci95": [
+        -0.2019563639110699,
+        0.013575504984805436
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 301,
+       "agree": 0.6046511627906976,
+       "agree_chance": 0.6207437004006577,
+       "kappa": -0.0424318267803613,
+       "obs_rising_share": 0.1893687707641196,
+       "model_rising_share": 0.30564784053156147
+      },
+      "spearman": {
+       "n": 303,
+       "rho": -0.10221980746297447,
+       "ci95": [
+        -0.2041648415030387,
+        0.01073584813440228
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 167,
+      "median": 0.12283090256065009,
+      "p10": 0.006860779942851794,
+      "p90": 1.4064850959218644
+     },
+     "n_cells_eligible": 1
+    },
+    "Indo-Gangetic": {
+     "n_cells": 0
+    },
+    "North China Plain": {
+     "n_cells": 0
+    },
+    "Iran Central": {
+     "n_cells": 0
+    },
+    "Arabian": {
+     "n_cells": 0
+    },
+    "Bengal Delta": {
+     "n_cells": 0
+    },
+    "Mexico Valley": {
+     "n_cells": 0
+    },
+    "Murray-Darling": {
+     "n_cells": 0
+    },
+    "Mekong delta": {
+     "n_cells": 0
+    },
+    "Nile Delta": {
+     "n_cells": 0
+    },
+    "Java": {
+     "n_cells": 0
+    }
+   }
+  },
+  "2000_2014|cwatm|min_wells=1|ols": {
+   "all": {
+    "n_cells": 2509,
+    "head": {
+     "sign": {
+      "n_sign": 2396,
+      "agree": 0.5350584307178631,
+      "agree_chance": 0.5049818701731601,
+      "kappa": 0.06075850303750274,
+      "obs_rising_share": 0.44574290484140233,
+      "model_rising_share": 0.4540901502504174
+     },
+     "spearman": {
+      "n": 2508,
+      "rho": 0.03873151747887971
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 2396,
+      "agree": 0.5350584307178631,
+      "agree_chance": 0.5049818701731601,
+      "kappa": 0.06075850303750274,
+      "obs_rising_share": 0.44574290484140233,
+      "model_rising_share": 0.4540901502504174
+     },
+     "spearman": {
+      "n": 2508,
+      "rho": 0.06025829092390569
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 761,
+     "median": 0.2446359168404604,
+     "p10": 0.008395568849606275,
+     "p90": 18.693833991770372
+    }
+   },
+   "eligible": {
+    "n_cells": 665,
+    "head": {
+     "sign": {
+      "n_sign": 647,
+      "agree": 0.4945904173106646,
+      "agree_chance": 0.5036728785095399,
+      "kappa": -0.018299344939282883,
+      "obs_rising_share": 0.4420401854714065,
+      "model_rising_share": 0.46831530139103555
+     },
+     "spearman": {
+      "n": 664,
+      "rho": -0.06976327991250295
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 647,
+      "agree": 0.4945904173106646,
+      "agree_chance": 0.5036728785095399,
+      "kappa": -0.018299344939282883,
+      "obs_rising_share": 0.4420401854714065,
+      "model_rising_share": 0.46831530139103555
+     },
+     "spearman": {
+      "n": 664,
+      "rho": -0.061777457982337414
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 189,
+     "median": 4.694962171190158,
+     "p10": 0.12612252770346938,
+     "p90": 203.76469435821704
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 390,
+    "head": {
+     "sign": {
+      "n_sign": 366,
+      "agree": 0.6147540983606558,
+      "agree_chance": 0.6147540983606558,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.38524590163934425
+     },
+     "spearman": {
+      "n": 390,
+      "rho": -0.021455628384534943
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 366,
+      "agree": 0.6147540983606558,
+      "agree_chance": 0.6147540983606558,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.38524590163934425
+     },
+     "spearman": {
+      "n": 390,
+      "rho": -0.034272659037405485
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 225,
+     "median": 0.03813360848954875,
+     "p10": 0.003665871300798643,
+     "p90": 0.3614668873139288
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 92,
+    "head": {
+     "sign": {
+      "n_sign": 83,
+      "agree": 0.46987951807228917,
+      "agree_chance": 0.4698795180722891,
+      "kappa": 1.0471421709532726e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.5301204819277109
+     },
+     "spearman": {
+      "n": 92,
+      "rho": -0.00573604983271596
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 83,
+      "agree": 0.46987951807228917,
+      "agree_chance": 0.4698795180722891,
+      "kappa": 1.0471421709532726e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.5301204819277109
+     },
+     "spearman": {
+      "n": 92,
+      "rho": -0.013785022985075453
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 39,
+     "median": 0.26487003522840147,
+     "p10": 0.0054823937300430775,
+     "p90": 2.1510767183693082
+    }
+   }
+  },
+  "2000_2014|cwatm|min_wells=3|ts": {
+   "all": {
+    "n_cells": 1526,
+    "head": {
+     "sign": {
+      "n_sign": 1456,
+      "agree": 0.540521978021978,
+      "agree_chance": 0.5116154449945659,
+      "kappa": 0.05918805730269347,
+      "obs_rising_share": 0.3956043956043956,
+      "model_rising_share": 0.44436813186813184
+     },
+     "spearman": {
+      "n": 1525,
+      "rho": 0.03419724971320171,
+      "ci95": [
+       -0.013754490619722635,
+       0.08293224743638931
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 1456,
+      "agree": 0.540521978021978,
+      "agree_chance": 0.5116154449945659,
+      "kappa": 0.05918805730269347,
+      "obs_rising_share": 0.3956043956043956,
+      "model_rising_share": 0.44436813186813184
+     },
+     "spearman": {
+      "n": 1525,
+      "rho": 0.0768759136538087,
+      "ci95": [
+       0.02951480849710661,
+       0.1262919106983122
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 510,
+     "median": 0.22968933358088944,
+     "p10": 0.007565504339892238,
+     "p90": 15.571726557832575
+    }
+   },
+   "eligible": {
+    "n_cells": 508,
+    "head": {
+     "sign": {
+      "n_sign": 493,
+      "agree": 0.4726166328600406,
+      "agree_chance": 0.5044949783788454,
+      "kappa": -0.06433506044904999,
+      "obs_rising_share": 0.40365111561866124,
+      "model_rising_share": 0.4766734279918864
+     },
+     "spearman": {
+      "n": 507,
+      "rho": -0.0902259201118063,
+      "ci95": [
+       -0.16701254933876972,
+       -0.010323063452441088
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 493,
+      "agree": 0.4726166328600406,
+      "agree_chance": 0.5044949783788454,
+      "kappa": -0.06433506044904999,
+      "obs_rising_share": 0.40365111561866124,
+      "model_rising_share": 0.4766734279918864
+     },
+     "spearman": {
+      "n": 507,
+      "rho": -0.08481433631972397,
+      "ci95": [
+       -0.1643500458843173,
+       -0.0017363090286661275
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 146,
+     "median": 3.6555504286612237,
+     "p10": 0.132693628123182,
+     "p90": 202.99592873225163
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 271,
+    "head": {
+     "sign": {
+      "n_sign": 255,
+      "agree": 0.596078431372549,
+      "agree_chance": 0.596078431372549,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.403921568627451
+     },
+     "spearman": {
+      "n": 271,
+      "rho": -0.05079176641592959,
+      "ci95": [
+       -0.1653389300443167,
+       0.0662162009671123
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 255,
+      "agree": 0.596078431372549,
+      "agree_chance": 0.596078431372549,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.403921568627451
+     },
+     "spearman": {
+      "n": 271,
+      "rho": -0.04784184540980085,
+      "ci95": [
+       -0.1599075250766749,
+       0.06590256634415156
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 152,
+     "median": 0.03851826214780342,
+     "p10": 0.002902066346131693,
+     "p90": 0.36041141313717534
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 71,
+    "head": {
+     "sign": {
+      "n_sign": 64,
+      "agree": 0.484375,
+      "agree_chance": 0.484375,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.515625
+     },
+     "spearman": {
+      "n": 71,
+      "rho": -0.07820573901680536,
+      "ci95": [
+       -0.3100442933400172,
+       0.1658938885399322
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 64,
+      "agree": 0.484375,
+      "agree_chance": 0.484375,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.515625
+     },
+     "spearman": {
+      "n": 71,
+      "rho": -0.11068242514647829,
+      "ci95": [
+       -0.3364099344689169,
+       0.1398206739447894
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 31,
+     "median": 0.2248894160961135,
+     "p10": 0.005015781924177261,
+     "p90": 2.835903713014479
+    }
+   },
+   "boxes": {
+    "Central Valley": {
+     "n_cells": 62,
+     "head": {
+      "sign": {
+       "n_sign": 62,
+       "agree": 0.5967741935483871,
+       "agree_chance": 0.47294484911550466,
+       "kappa": 0.23494570582428437,
+       "obs_rising_share": 0.2903225806451613,
+       "model_rising_share": 0.5645161290322581
+      },
+      "spearman": {
+       "n": 62,
+       "rho": 0.1312230868021455,
+       "ci95": [
+        -0.10044810959445682,
+        0.3588976298321327
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 62,
+       "agree": 0.5967741935483871,
+       "agree_chance": 0.47294484911550466,
+       "kappa": 0.23494570582428437,
+       "obs_rising_share": 0.2903225806451613,
+       "model_rising_share": 0.5645161290322581
+      },
+      "spearman": {
+       "n": 62,
+       "rho": 0.3008989952406135,
+       "ci95": [
+        0.05307410208090143,
+        0.5328665935602844
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 23,
+      "median": 0.6695194052772386,
+      "p10": 0.010226039146425524,
+      "p90": 51.62815916875564
+     },
+     "n_cells_eligible": 49
+    },
+    "High Plains": {
+     "n_cells": 266,
+     "head": {
+      "sign": {
+       "n_sign": 264,
+       "agree": 0.6174242424242424,
+       "agree_chance": 0.6406680440771348,
+       "kappa": -0.06468615237182515,
+       "obs_rising_share": 0.17424242424242425,
+       "model_rising_share": 0.2840909090909091
+      },
+      "spearman": {
+       "n": 266,
+       "rho": -0.14178252769379998,
+       "ci95": [
+        -0.2582657641442544,
+        -0.025068319567326133
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 264,
+       "agree": 0.6174242424242424,
+       "agree_chance": 0.6406680440771348,
+       "kappa": -0.06468615237182515,
+       "obs_rising_share": 0.17424242424242425,
+       "model_rising_share": 0.2840909090909091
+      },
+      "spearman": {
+       "n": 266,
+       "rho": -0.1433146603995732,
+       "ci95": [
+        -0.2594488149630192,
+        -0.026767140225735345
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 153,
+      "median": 0.13016842828751485,
+      "p10": 0.006506228302131852,
+      "p90": 1.2868398185894325
+     },
+     "n_cells_eligible": 1
+    },
+    "Indo-Gangetic": {
+     "n_cells": 0
+    },
+    "North China Plain": {
+     "n_cells": 0
+    },
+    "Iran Central": {
+     "n_cells": 0
+    },
+    "Arabian": {
+     "n_cells": 0
+    },
+    "Bengal Delta": {
+     "n_cells": 0
+    },
+    "Mexico Valley": {
+     "n_cells": 0
+    },
+    "Murray-Darling": {
+     "n_cells": 0
+    },
+    "Mekong delta": {
+     "n_cells": 0
+    },
+    "Nile Delta": {
+     "n_cells": 0
+    },
+    "Java": {
+     "n_cells": 0
+    }
+   }
+  },
+  "2000_2014|cwatm|min_wells=3|ols": {
+   "all": {
+    "n_cells": 1526,
+    "head": {
+     "sign": {
+      "n_sign": 1467,
+      "agree": 0.5494205862304021,
+      "agree_chance": 0.5104900401423919,
+      "kappa": 0.0795296302026922,
+      "obs_rising_share": 0.4055896387184731,
+      "model_rising_share": 0.4444444444444444
+     },
+     "spearman": {
+      "n": 1525,
+      "rho": 0.029209126546894146,
+      "ci95": [
+       -0.018091216394397376,
+       0.07796648230635961
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 1467,
+      "agree": 0.5494205862304021,
+      "agree_chance": 0.5104900401423919,
+      "kappa": 0.0795296302026922,
+      "obs_rising_share": 0.4055896387184731,
+      "model_rising_share": 0.4444444444444444
+     },
+     "spearman": {
+      "n": 1525,
+      "rho": 0.07112860358202994,
+      "ci95": [
+       0.023645207014417382,
+       0.11987353244108222
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 513,
+     "median": 0.24795258522530828,
+     "p10": 0.00747602358781159,
+     "p90": 20.798727965450453
+    }
+   },
+   "eligible": {
+    "n_cells": 508,
+    "head": {
+     "sign": {
+      "n_sign": 496,
+      "agree": 0.4879032258064516,
+      "agree_chance": 0.5039021852237253,
+      "kappa": -0.03224960671211331,
+      "obs_rising_share": 0.41935483870967744,
+      "model_rising_share": 0.47580645161290325
+     },
+     "spearman": {
+      "n": 507,
+      "rho": -0.0855933621263505,
+      "ci95": [
+       -0.1627436137033332,
+       -0.007283227279934839
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 496,
+      "agree": 0.4879032258064516,
+      "agree_chance": 0.5039021852237253,
+      "kappa": -0.03224960671211331,
+      "obs_rising_share": 0.41935483870967744,
+      "model_rising_share": 0.47580645161290325
+     },
+     "spearman": {
+      "n": 507,
+      "rho": -0.07788385192558632,
+      "ci95": [
+       -0.15553740025540022,
+       0.005210870928681367
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 147,
+     "median": 4.378223487319953,
+     "p10": 0.1227295549619759,
+     "p90": 210.33321512650437
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 279,
+    "head": {
+     "sign": {
+      "n_sign": 262,
+      "agree": 0.5954198473282443,
+      "agree_chance": 0.5954198473282443,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.40458015267175573
+     },
+     "spearman": {
+      "n": 279,
+      "rho": -0.05141756996735241
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 262,
+      "agree": 0.5954198473282443,
+      "agree_chance": 0.5954198473282443,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.40458015267175573
+     },
+     "spearman": {
+      "n": 279,
+      "rho": -0.07071988179175433
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 156,
+     "median": 0.038471953414523856,
+     "p10": 0.003223572071429475,
+     "p90": 0.3598185853710922
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 72,
+    "head": {
+     "sign": {
+      "n_sign": 64,
+      "agree": 0.4375,
+      "agree_chance": 0.4375,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.5625
+     },
+     "spearman": {
+      "n": 72,
+      "rho": -0.024391034303865387
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 64,
+      "agree": 0.4375,
+      "agree_chance": 0.4375,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.5625
+     },
+     "spearman": {
+      "n": 72,
+      "rho": -0.02255688000924754
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 28,
+     "median": 0.22633818180679244,
+     "p10": 0.0050393307951288255,
+     "p90": 2.554980982524047
+    }
+   }
+  },
+  "2000_2014|cwatm|min_wells=10|ts": {
+   "all": {
+    "n_cells": 749,
+    "head": {
+     "sign": {
+      "n_sign": 726,
+      "agree": 0.5840220385674931,
+      "agree_chance": 0.5274685244632653,
+      "kappa": 0.11968200433630445,
+      "obs_rising_share": 0.325068870523416,
+      "model_rising_share": 0.4214876033057851
+     },
+     "spearman": {
+      "n": 749,
+      "rho": 0.08478808900319973,
+      "ci95": [
+       0.01142416736904092,
+       0.15129085546848928
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 726,
+      "agree": 0.5840220385674931,
+      "agree_chance": 0.5274685244632653,
+      "kappa": 0.11968200433630445,
+      "obs_rising_share": 0.325068870523416,
+      "model_rising_share": 0.4214876033057851
+     },
+     "spearman": {
+      "n": 749,
+      "rho": 0.1534507773192159,
+      "ci95": [
+       0.08010545412057854,
+       0.21721141799532445
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 304,
+     "median": 0.23932303231549143,
+     "p10": 0.007125479061684243,
+     "p90": 19.493321733499435
+    }
+   },
+   "eligible": {
+    "n_cells": 293,
+    "head": {
+     "sign": {
+      "n_sign": 283,
+      "agree": 0.49823321554770317,
+      "agree_chance": 0.5004307707675212,
+      "kappa": -0.004398900274931393,
+      "obs_rising_share": 0.37809187279151946,
+      "model_rising_share": 0.49823321554770317
+     },
+     "spearman": {
+      "n": 293,
+      "rho": -0.016141399692575758,
+      "ci95": [
+       -0.12747353574325604,
+       0.10040161375592138
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 283,
+      "agree": 0.49823321554770317,
+      "agree_chance": 0.5004307707675212,
+      "kappa": -0.004398900274931393,
+      "obs_rising_share": 0.37809187279151946,
+      "model_rising_share": 0.49823321554770317
+     },
+     "spearman": {
+      "n": 293,
+      "rho": -0.013779633446252642,
+      "ci95": [
+       -0.12688877570657459,
+       0.10252828105271881
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 88,
+     "median": 2.7135319529367603,
+     "p10": 0.05926164429105269,
+     "p90": 345.1970256405751
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 181,
+    "head": {
+     "sign": {
+      "n_sign": 173,
+      "agree": 0.653179190751445,
+      "agree_chance": 0.653179190751445,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.3468208092485549
+     },
+     "spearman": {
+      "n": 181,
+      "rho": -0.08648808922894465,
+      "ci95": [
+       -0.22131818583321322,
+       0.05812967962095588
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 173,
+      "agree": 0.653179190751445,
+      "agree_chance": 0.653179190751445,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.3468208092485549
+     },
+     "spearman": {
+      "n": 181,
+      "rho": -0.07367309008310985,
+      "ci95": [
+       -0.21590315440233335,
+       0.07004223218920352
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 113,
+     "median": 0.04466075543836516,
+     "p10": 0.003559165860728613,
+     "p90": 0.3596254819585533
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 50,
+    "head": {
+     "sign": {
+      "n_sign": 45,
+      "agree": 0.5111111111111111,
+      "agree_chance": 0.5111111111111111,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4888888888888889
+     },
+     "spearman": {
+      "n": 50,
+      "rho": -0.11400433696139388,
+      "ci95": [
+       -0.39637819881208064,
+       0.20219916848545252
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 45,
+      "agree": 0.5111111111111111,
+      "agree_chance": 0.5111111111111111,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4888888888888889
+     },
+     "spearman": {
+      "n": 50,
+      "rho": -0.1322604044056963,
+      "ci95": [
+       -0.41460300035740866,
+       0.18734190899091904
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 23,
+     "median": 0.2642862840744352,
+     "p10": 0.010431275166208231,
+     "p90": 2.7130403094299056
+    }
+   }
+  },
+  "2000_2014|cwatm|min_wells=10|ols": {
+   "all": {
+    "n_cells": 749,
+    "head": {
+     "sign": {
+      "n_sign": 731,
+      "agree": 0.5909712722298222,
+      "agree_chance": 0.5254462806978802,
+      "kappa": 0.1380770792994799,
+      "obs_rising_share": 0.332421340629275,
+      "model_rising_share": 0.4240766073871409
+     },
+     "spearman": {
+      "n": 749,
+      "rho": 0.07848318292816325
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 731,
+      "agree": 0.5909712722298222,
+      "agree_chance": 0.5254462806978802,
+      "kappa": 0.1380770792994799,
+      "obs_rising_share": 0.332421340629275,
+      "model_rising_share": 0.4240766073871409
+     },
+     "spearman": {
+      "n": 749,
+      "rho": 0.1488446644080073
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 305,
+     "median": 0.23212546248065788,
+     "p10": 0.006854744711799816,
+     "p90": 20.942186516077843
+    }
+   },
+   "eligible": {
+    "n_cells": 293,
+    "head": {
+     "sign": {
+      "n_sign": 285,
+      "agree": 0.5087719298245614,
+      "agree_chance": 0.5003508771929824,
+      "kappa": 0.01685393258426976,
+      "obs_rising_share": 0.4,
+      "model_rising_share": 0.4982456140350877
+     },
+     "spearman": {
+      "n": 293,
+      "rho": -0.024238574382889847
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 285,
+      "agree": 0.5087719298245614,
+      "agree_chance": 0.5003508771929824,
+      "kappa": 0.01685393258426976,
+      "obs_rising_share": 0.4,
+      "model_rising_share": 0.4982456140350877
+     },
+     "spearman": {
+      "n": 293,
+      "rho": -0.017406365438416886
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 87,
+     "median": 2.805078724426577,
+     "p10": 0.05824844599613152,
+     "p90": 224.24543559674476
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 184,
+    "head": {
+     "sign": {
+      "n_sign": 175,
+      "agree": 0.6514285714285715,
+      "agree_chance": 0.6514285714285715,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.3485714285714286
+     },
+     "spearman": {
+      "n": 184,
+      "rho": -0.05620135633952761
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 175,
+      "agree": 0.6514285714285715,
+      "agree_chance": 0.6514285714285715,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.3485714285714286
+     },
+     "spearman": {
+      "n": 184,
+      "rho": -0.06645025826001184
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 114,
+     "median": 0.038471953414523856,
+     "p10": 0.003632558179873437,
+     "p90": 0.341659969341249
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 48,
+    "head": {
+     "sign": {
+      "n_sign": 42,
+      "agree": 0.47619047619047616,
+      "agree_chance": 0.47619047619047616,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.5238095238095238
+     },
+     "spearman": {
+      "n": 48,
+      "rho": 0.002444789630749231
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 42,
+      "agree": 0.47619047619047616,
+      "agree_chance": 0.47619047619047616,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.5238095238095238
+     },
+     "spearman": {
+      "n": 48,
+      "rho": -0.018852044485999624
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 20,
+     "median": 0.22633818180679244,
+     "p10": 0.005170319329764964,
+     "p90": 2.48352448483761
+    }
+   }
+  },
+  "1990_2014|watergap|min_wells=1|ts": {
+   "all": {
+    "n_cells": 2816,
+    "head": {
+     "sign": {
+      "n_sign": 2793,
+      "agree": 0.5631936985320444,
+      "agree_chance": 0.5011873707592597,
+      "kappa": 0.1243078545688922,
+      "obs_rising_share": 0.41496598639455784,
+      "model_rising_share": 0.49301825993555315
+     },
+     "spearman": {
+      "n": 2805,
+      "rho": 0.18792725630249643,
+      "ci95": [
+       0.15041751203208845,
+       0.224265629748337
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 2793,
+      "agree": 0.5631936985320444,
+      "agree_chance": 0.5011873707592597,
+      "kappa": 0.1243078545688922,
+      "obs_rising_share": 0.41496598639455784,
+      "model_rising_share": 0.49301825993555315
+     },
+     "spearman": {
+      "n": 2805,
+      "rho": 0.20635204176795702,
+      "ci95": [
+       0.16913534370558247,
+       0.24152450133194756
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 915,
+     "median": 0.07979496128532645,
+     "p10": 0.0021297515549532037,
+     "p90": 8.941982991602577
+    }
+   },
+   "eligible": {
+    "n_cells": 724,
+    "head": {
+     "sign": {
+      "n_sign": 712,
+      "agree": 0.523876404494382,
+      "agree_chance": 0.48779352354500694,
+      "kappa": 0.07044596780405142,
+      "obs_rising_share": 0.37219101123595505,
+      "model_rising_share": 0.547752808988764
+     },
+     "spearman": {
+      "n": 715,
+      "rho": 0.15028403162483434,
+      "ci95": [
+       0.08058344850994115,
+       0.21614166056476283
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 712,
+      "agree": 0.523876404494382,
+      "agree_chance": 0.48779352354500694,
+      "kappa": 0.07044596780405142,
+      "obs_rising_share": 0.37219101123595505,
+      "model_rising_share": 0.547752808988764
+     },
+     "spearman": {
+      "n": 715,
+      "rho": 0.12234209049291624,
+      "ci95": [
+       0.04786682336860692,
+       0.19259199018831197
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 215,
+     "median": 1.4055540436877958,
+     "p10": 0.07384583580100886,
+     "p90": 125.24858927811944
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 421,
+    "head": {
+     "sign": {
+      "n_sign": 420,
+      "agree": 0.6976190476190476,
+      "agree_chance": 0.6976190476190476,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.30238095238095236
+     },
+     "spearman": {
+      "n": 420,
+      "rho": 0.062277320976066426,
+      "ci95": [
+       -0.03403133679436112,
+       0.15175783979858548
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 420,
+      "agree": 0.6976190476190476,
+      "agree_chance": 0.6976190476190476,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.30238095238095236
+     },
+     "spearman": {
+      "n": 420,
+      "rho": 0.04733765092610664,
+      "ci95": [
+       -0.04728938109973667,
+       0.13874026877254605
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 293,
+     "median": 0.026752128400247648,
+     "p10": 0.0006328368330184918,
+     "p90": 5.755124753473275
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 105,
+    "head": {
+     "sign": {
+      "n_sign": 104,
+      "agree": 0.5288461538461539,
+      "agree_chance": 0.5288461538461539,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.47115384615384615
+     },
+     "spearman": {
+      "n": 104,
+      "rho": 0.22683239091006083,
+      "ci95": [
+       0.044686500261462446,
+       0.4126505987367584
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 104,
+      "agree": 0.5288461538461539,
+      "agree_chance": 0.5288461538461539,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.47115384615384615
+     },
+     "spearman": {
+      "n": 104,
+      "rho": 0.24362530673210286,
+      "ci95": [
+       0.06650056965970329,
+       0.4304833879811633
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 55,
+     "median": 0.22551598987138174,
+     "p10": 0.018501371614511517,
+     "p90": 45.93972188846029
+    }
+   },
+   "boxes": {
+    "Central Valley": {
+     "n_cells": 66,
+     "head": {
+      "sign": {
+       "n_sign": 66,
+       "agree": 0.5151515151515151,
+       "agree_chance": 0.45179063360881544,
+       "kappa": 0.11557788944723614,
+       "obs_rising_share": 0.2727272727272727,
+       "model_rising_share": 0.6060606060606061
+      },
+      "spearman": {
+       "n": 66,
+       "rho": 0.10355912743972447,
+       "ci95": [
+        -0.15852189381975793,
+        0.3517113021782492
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 66,
+       "agree": 0.5151515151515151,
+       "agree_chance": 0.45179063360881544,
+       "kappa": 0.11557788944723614,
+       "obs_rising_share": 0.2727272727272727,
+       "model_rising_share": 0.6060606060606061
+      },
+      "spearman": {
+       "n": 66,
+       "rho": 0.20701388164074735,
+       "ci95": [
+        -0.0397692260695987,
+        0.43341150561315617
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 21,
+      "median": 60.68813765544473,
+      "p10": 0.08016855569061283,
+      "p90": 669.5829116685742
+     },
+     "n_cells_eligible": 52
+    },
+    "High Plains": {
+     "n_cells": 311,
+     "head": {
+      "sign": {
+       "n_sign": 310,
+       "agree": 0.7483870967741936,
+       "agree_chance": 0.7269302809573361,
+       "kappa": 0.07857632802377866,
+       "obs_rising_share": 0.1967741935483871,
+       "model_rising_share": 0.12580645161290321
+      },
+      "spearman": {
+       "n": 311,
+       "rho": 0.42844342671124125,
+       "ci95": [
+        0.3269541516873916,
+        0.5215636308851357
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 310,
+       "agree": 0.7483870967741936,
+       "agree_chance": 0.7269302809573361,
+       "kappa": 0.07857632802377866,
+       "obs_rising_share": 0.1967741935483871,
+       "model_rising_share": 0.12580645161290321
+      },
+      "spearman": {
+       "n": 311,
+       "rho": 0.42733916845523523,
+       "ci95": [
+        0.32610353321529056,
+        0.5201326866466915
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 221,
+      "median": 0.4540175146201587,
+      "p10": 0.009053335594180601,
+      "p90": 8.012351506249097
+     },
+     "n_cells_eligible": 1
+    },
+    "Indo-Gangetic": {
+     "n_cells": 0
+    },
+    "North China Plain": {
+     "n_cells": 0
+    },
+    "Iran Central": {
+     "n_cells": 0
+    },
+    "Arabian": {
+     "n_cells": 0
+    },
+    "Bengal Delta": {
+     "n_cells": 0
+    },
+    "Mexico Valley": {
+     "n_cells": 0
+    },
+    "Murray-Darling": {
+     "n_cells": 0
+    },
+    "Mekong delta": {
+     "n_cells": 0
+    },
+    "Nile Delta": {
+     "n_cells": 0
+    },
+    "Java": {
+     "n_cells": 0
+    }
+   }
+  },
+  "1990_2014|watergap|min_wells=1|ols": {
+   "all": {
+    "n_cells": 2816,
+    "head": {
+     "sign": {
+      "n_sign": 2805,
+      "agree": 0.5611408199643494,
+      "agree_chance": 0.5010334868025966,
+      "kappa": 0.12046366153227768,
+      "obs_rising_share": 0.42566844919786095,
+      "model_rising_share": 0.493048128342246
+     },
+     "spearman": {
+      "n": 2805,
+      "rho": 0.18650733286057528
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 2805,
+      "agree": 0.5611408199643494,
+      "agree_chance": 0.5010334868025966,
+      "kappa": 0.12046366153227768,
+      "obs_rising_share": 0.42566844919786095,
+      "model_rising_share": 0.493048128342246
+     },
+     "spearman": {
+      "n": 2805,
+      "rho": 0.20195725623580119
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 901,
+     "median": 0.07485096505123033,
+     "p10": 0.0020960245933365263,
+     "p90": 10.002819117067435
+    }
+   },
+   "eligible": {
+    "n_cells": 724,
+    "head": {
+     "sign": {
+      "n_sign": 715,
+      "agree": 0.5230769230769231,
+      "agree_chance": 0.4895144016822338,
+      "kappa": 0.06574626493928504,
+      "obs_rising_share": 0.3944055944055944,
+      "model_rising_share": 0.5496503496503496
+     },
+     "spearman": {
+      "n": 715,
+      "rho": 0.14757207957996654
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 715,
+      "agree": 0.5230769230769231,
+      "agree_chance": 0.4895144016822338,
+      "kappa": 0.06574626493928504,
+      "obs_rising_share": 0.3944055944055944,
+      "model_rising_share": 0.5496503496503496
+     },
+     "spearman": {
+      "n": 715,
+      "rho": 0.11255448462152373
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 207,
+     "median": 1.3784705109423054,
+     "p10": 0.05834099582859418,
+     "p90": 225.07479857163486
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 431,
+    "head": {
+     "sign": {
+      "n_sign": 430,
+      "agree": 0.7023255813953488,
+      "agree_chance": 0.7023255813953488,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.29767441860465116
+     },
+     "spearman": {
+      "n": 430,
+      "rho": 0.05421053882716862
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 430,
+      "agree": 0.7023255813953488,
+      "agree_chance": 0.7023255813953488,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.29767441860465116
+     },
+     "spearman": {
+      "n": 430,
+      "rho": 0.039798748707182315
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 302,
+     "median": 0.02734302901282107,
+     "p10": 0.0007226456374388862,
+     "p90": 4.697838069710857
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 105,
+    "head": {
+     "sign": {
+      "n_sign": 104,
+      "agree": 0.5384615384615384,
+      "agree_chance": 0.5384615384615384,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.46153846153846156
+     },
+     "spearman": {
+      "n": 104,
+      "rho": 0.2659447348767737
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 104,
+      "agree": 0.5384615384615384,
+      "agree_chance": 0.5384615384615384,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.46153846153846156
+     },
+     "spearman": {
+      "n": 104,
+      "rho": 0.282630961271738
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 56,
+     "median": 0.22045429982271553,
+     "p10": 0.017671040955980953,
+     "p90": 30.43658405547916
+    }
+   }
+  },
+  "1990_2014|watergap|min_wells=3|ts": {
+   "all": {
+    "n_cells": 1800,
+    "head": {
+     "sign": {
+      "n_sign": 1781,
+      "agree": 0.5794497473329591,
+      "agree_chance": 0.5108675674133445,
+      "kappa": 0.14021188404321244,
+      "obs_rising_share": 0.36833239752947783,
+      "model_rising_share": 0.4587310499719259
+     },
+     "spearman": {
+      "n": 1790,
+      "rho": 0.23764758283193615,
+      "ci95": [
+       0.19197274655699573,
+       0.2812667989670058
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 1781,
+      "agree": 0.5794497473329591,
+      "agree_chance": 0.5108675674133445,
+      "kappa": 0.14021188404321244,
+      "obs_rising_share": 0.36833239752947783,
+      "model_rising_share": 0.4587310499719259
+     },
+     "spearman": {
+      "n": 1790,
+      "rho": 0.26401359667661217,
+      "ci95": [
+       0.21932252786964726,
+       0.3081423674926822
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 670,
+     "median": 0.16474069705388428,
+     "p10": 0.003301658332288692,
+     "p90": 13.54834284631732
+    }
+   },
+   "eligible": {
+    "n_cells": 575,
+    "head": {
+     "sign": {
+      "n_sign": 565,
+      "agree": 0.5256637168141592,
+      "agree_chance": 0.4885112381549064,
+      "kappa": 0.07263596276335127,
+      "obs_rising_share": 0.35575221238938054,
+      "model_rising_share": 0.5398230088495575
+     },
+     "spearman": {
+      "n": 567,
+      "rho": 0.15994238431315502,
+      "ci95": [
+       0.08120349007926632,
+       0.23563765278834167
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 565,
+      "agree": 0.5256637168141592,
+      "agree_chance": 0.4885112381549064,
+      "kappa": 0.07263596276335127,
+      "obs_rising_share": 0.35575221238938054,
+      "model_rising_share": 0.5398230088495575
+     },
+     "spearman": {
+      "n": 567,
+      "rho": 0.12166728685380471,
+      "ci95": [
+       0.039193758231909535,
+       0.2068223096797314
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 178,
+     "median": 1.6374891354081806,
+     "p10": 0.08399143175987084,
+     "p90": 204.66235959540805
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 309,
+    "head": {
+     "sign": {
+      "n_sign": 309,
+      "agree": 0.7508090614886731,
+      "agree_chance": 0.7508090614886731,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.24919093851132687
+     },
+     "spearman": {
+      "n": 309,
+      "rho": 0.06014658689259377,
+      "ci95": [
+       -0.03992169138836177,
+       0.16281322241055732
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 309,
+      "agree": 0.7508090614886731,
+      "agree_chance": 0.7508090614886731,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.24919093851132687
+     },
+     "spearman": {
+      "n": 309,
+      "rho": 0.056376163767331934,
+      "ci95": [
+       -0.04521502267906867,
+       0.1601329003081466
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 232,
+     "median": 0.10113080468491856,
+     "p10": 0.0013167538806120604,
+     "p90": 6.708606275800225
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 83,
+    "head": {
+     "sign": {
+      "n_sign": 83,
+      "agree": 0.5542168674698795,
+      "agree_chance": 0.5542168674698795,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4457831325301205
+     },
+     "spearman": {
+      "n": 83,
+      "rho": 0.12686285210528522,
+      "ci95": [
+       -0.09507560824312028,
+       0.35477816954831504
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 83,
+      "agree": 0.5542168674698795,
+      "agree_chance": 0.5542168674698795,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4457831325301205
+     },
+     "spearman": {
+      "n": 83,
+      "rho": 0.13651819822845387,
+      "ci95": [
+       -0.08258268289111145,
+       0.3577557455213813
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 46,
+     "median": 0.4124191888428367,
+     "p10": 0.019546101345442657,
+     "p90": 55.100650826284365
+    }
+   },
+   "boxes": {
+    "Central Valley": {
+     "n_cells": 63,
+     "head": {
+      "sign": {
+       "n_sign": 63,
+       "agree": 0.5238095238095238,
+       "agree_chance": 0.4452003023431595,
+       "kappa": 0.14168937329700274,
+       "obs_rising_share": 0.2698412698412698,
+       "model_rising_share": 0.6190476190476191
+      },
+      "spearman": {
+       "n": 63,
+       "rho": 0.12279185867895547,
+       "ci95": [
+        -0.1557457971883316,
+        0.3712876307805165
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 63,
+       "agree": 0.5238095238095238,
+       "agree_chance": 0.4452003023431595,
+       "kappa": 0.14168937329700274,
+       "obs_rising_share": 0.2698412698412698,
+       "model_rising_share": 0.6190476190476191
+      },
+      "spearman": {
+       "n": 63,
+       "rho": 0.25004800307219666,
+       "ci95": [
+        -0.006209611659346558,
+        0.47234872325158606
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 20,
+      "median": 62.40030856669182,
+      "p10": 0.26216666632998925,
+      "p90": 688.8481325339432
+     },
+     "n_cells_eligible": 50
+    },
+    "High Plains": {
+     "n_cells": 279,
+     "head": {
+      "sign": {
+       "n_sign": 278,
+       "agree": 0.7661870503597122,
+       "agree_chance": 0.7395321153149422,
+       "kappa": 0.10233482364629931,
+       "obs_rising_share": 0.17985611510791366,
+       "model_rising_share": 0.12589928057553956
+      },
+      "spearman": {
+       "n": 279,
+       "rho": 0.4466918630993822,
+       "ci95": [
+        0.3445082564158214,
+        0.5460118021816899
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 278,
+       "agree": 0.7661870503597122,
+       "agree_chance": 0.7395321153149422,
+       "kappa": 0.10233482364629931,
+       "obs_rising_share": 0.17985611510791366,
+       "model_rising_share": 0.12589928057553956
+      },
+      "spearman": {
+       "n": 279,
+       "rho": 0.44533368696747677,
+       "ci95": [
+        0.34240521513462624,
+        0.5450745080018062
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 203,
+      "median": 0.6879611743483696,
+      "p10": 0.010636002939949684,
+      "p90": 8.714913130352294
+     },
+     "n_cells_eligible": 1
+    },
+    "Indo-Gangetic": {
+     "n_cells": 0
+    },
+    "North China Plain": {
+     "n_cells": 0
+    },
+    "Iran Central": {
+     "n_cells": 0
+    },
+    "Arabian": {
+     "n_cells": 0
+    },
+    "Bengal Delta": {
+     "n_cells": 0
+    },
+    "Mexico Valley": {
+     "n_cells": 0
+    },
+    "Murray-Darling": {
+     "n_cells": 0
+    },
+    "Mekong delta": {
+     "n_cells": 0
+    },
+    "Nile Delta": {
+     "n_cells": 0
+    },
+    "Java": {
+     "n_cells": 0
+    }
+   }
+  },
+  "1990_2014|watergap|min_wells=3|ols": {
+   "all": {
+    "n_cells": 1800,
+    "head": {
+     "sign": {
+      "n_sign": 1790,
+      "agree": 0.575977653631285,
+      "agree_chance": 0.509660122967448,
+      "kappa": 0.13524808764316418,
+      "obs_rising_share": 0.3815642458100559,
+      "model_rising_share": 0.4592178770949721
+     },
+     "spearman": {
+      "n": 1790,
+      "rho": 0.2331636981463554,
+      "ci95": [
+       0.18771491800296589,
+       0.27690487522070445
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 1790,
+      "agree": 0.575977653631285,
+      "agree_chance": 0.509660122967448,
+      "kappa": 0.13524808764316418,
+      "obs_rising_share": 0.3815642458100559,
+      "model_rising_share": 0.4592178770949721
+     },
+     "spearman": {
+      "n": 1790,
+      "rho": 0.25733714617976233,
+      "ci95": [
+       0.2132860485623309,
+       0.30031140139187645
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 658,
+     "median": 0.15169254872488724,
+     "p10": 0.003179943551734801,
+     "p90": 15.374420137890697
+    }
+   },
+   "eligible": {
+    "n_cells": 575,
+    "head": {
+     "sign": {
+      "n_sign": 567,
+      "agree": 0.5220458553791887,
+      "agree_chance": 0.4898394657359971,
+      "kappa": 0.06312991201809641,
+      "obs_rising_share": 0.37742504409171074,
+      "model_rising_share": 0.5414462081128748
+     },
+     "spearman": {
+      "n": 567,
+      "rho": 0.15586155330096005,
+      "ci95": [
+       0.07864071086865969,
+       0.23407151435787574
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 567,
+      "agree": 0.5220458553791887,
+      "agree_chance": 0.4898394657359971,
+      "kappa": 0.06312991201809641,
+      "obs_rising_share": 0.37742504409171074,
+      "model_rising_share": 0.5414462081128748
+     },
+     "spearman": {
+      "n": 567,
+      "rho": 0.11149168272295729,
+      "ci95": [
+       0.028927674394354355,
+       0.19555955753705195
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 171,
+     "median": 1.8538411194477438,
+     "p10": 0.07327323340540173,
+     "p90": 409.10914666317456
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 319,
+    "head": {
+     "sign": {
+      "n_sign": 319,
+      "agree": 0.7492163009404389,
+      "agree_chance": 0.7492163009404389,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.2507836990595611
+     },
+     "spearman": {
+      "n": 319,
+      "rho": 0.08287580587922162
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 319,
+      "agree": 0.7492163009404389,
+      "agree_chance": 0.7492163009404389,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.2507836990595611
+     },
+     "spearman": {
+      "n": 319,
+      "rho": 0.07030889572366476
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 239,
+     "median": 0.09287185007189437,
+     "p10": 0.0012311450065502331,
+     "p90": 6.398825671982617
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 84,
+    "head": {
+     "sign": {
+      "n_sign": 84,
+      "agree": 0.5476190476190477,
+      "agree_chance": 0.5476190476190477,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4523809523809524
+     },
+     "spearman": {
+      "n": 84,
+      "rho": 0.2319530221727245
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 84,
+      "agree": 0.5476190476190477,
+      "agree_chance": 0.5476190476190477,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4523809523809524
+     },
+     "spearman": {
+      "n": 84,
+      "rho": 0.23946542472410653
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 46,
+     "median": 0.2573499987212711,
+     "p10": 0.017671040955980953,
+     "p90": 40.67356815317248
+    }
+   }
+  },
+  "1990_2014|watergap|min_wells=10|ts": {
+   "all": {
+    "n_cells": 930,
+    "head": {
+     "sign": {
+      "n_sign": 919,
+      "agree": 0.6158868335146899,
+      "agree_chance": 0.5460469995654548,
+      "kappa": 0.1538481602332865,
+      "obs_rising_share": 0.2807399347116431,
+      "model_rising_share": 0.39499455930359084
+     },
+     "spearman": {
+      "n": 923,
+      "rho": 0.3090153508281398,
+      "ci95": [
+       0.24747918250376238,
+       0.3640207278472217
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 919,
+      "agree": 0.6158868335146899,
+      "agree_chance": 0.5460469995654548,
+      "kappa": 0.1538481602332865,
+      "obs_rising_share": 0.2807399347116431,
+      "model_rising_share": 0.39499455930359084
+     },
+     "spearman": {
+      "n": 923,
+      "rho": 0.3470709700539932,
+      "ci95": [
+       0.2880649617362426,
+       0.4011976303974022
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 432,
+     "median": 0.5700489807572999,
+     "p10": 0.006491993522303296,
+     "p90": 23.836976019992488
+    }
+   },
+   "eligible": {
+    "n_cells": 362,
+    "head": {
+     "sign": {
+      "n_sign": 355,
+      "agree": 0.523943661971831,
+      "agree_chance": 0.4862527276334061,
+      "kappa": 0.07336473858985237,
+      "obs_rising_share": 0.352112676056338,
+      "model_rising_share": 0.5464788732394367
+     },
+     "spearman": {
+      "n": 356,
+      "rho": 0.15802309947079068,
+      "ci95": [
+       0.056768064132777775,
+       0.2577657399822555
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 355,
+      "agree": 0.523943661971831,
+      "agree_chance": 0.4862527276334061,
+      "kappa": 0.07336473858985237,
+      "obs_rising_share": 0.352112676056338,
+      "model_rising_share": 0.5464788732394367
+     },
+     "spearman": {
+      "n": 356,
+      "rho": 0.11847224247482559,
+      "ci95": [
+       0.01097289029951426,
+       0.22289497419953191
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 111,
+     "median": 3.808769909681561,
+     "p10": 0.12391596765100502,
+     "p90": 410.1507603771479
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 203,
+    "head": {
+     "sign": {
+      "n_sign": 203,
+      "agree": 0.8029556650246306,
+      "agree_chance": 0.8029556650246306,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.19704433497536947
+     },
+     "spearman": {
+      "n": 203,
+      "rho": 0.025392266841868197,
+      "ci95": [
+       -0.10900995446107174,
+       0.16173674149663758
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 203,
+      "agree": 0.8029556650246306,
+      "agree_chance": 0.8029556650246306,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.19704433497536947
+     },
+     "spearman": {
+      "n": 203,
+      "rho": 0.016373500578107655,
+      "ci95": [
+       -0.12009881943144217,
+       0.1552913824556922
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 163,
+     "median": 0.42789135795904837,
+     "p10": 0.003008857606880293,
+     "p90": 7.50783405219192
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 53,
+    "head": {
+     "sign": {
+      "n_sign": 53,
+      "agree": 0.5471698113207547,
+      "agree_chance": 0.5471698113207547,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4528301886792453
+     },
+     "spearman": {
+      "n": 53,
+      "rho": 0.03386550556361877,
+      "ci95": [
+       -0.23809688030305465,
+       0.29943969743438925
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 53,
+      "agree": 0.5471698113207547,
+      "agree_chance": 0.5471698113207547,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4528301886792453
+     },
+     "spearman": {
+      "n": 53,
+      "rho": 0.04862119013062409,
+      "ci95": [
+       -0.21890098739647657,
+       0.3079202908521082
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 29,
+     "median": 3.021151263450304,
+     "p10": 0.05043104361944402,
+     "p90": 64.64216048719832
+    }
+   }
+  },
+  "1990_2014|watergap|min_wells=10|ols": {
+   "all": {
+    "n_cells": 930,
+    "head": {
+     "sign": {
+      "n_sign": 923,
+      "agree": 0.6067172264355363,
+      "agree_chance": 0.5449515159127111,
+      "kappa": 0.1357343506960834,
+      "obs_rising_share": 0.28277356446370533,
+      "model_rising_share": 0.39653304442036835
+     },
+     "spearman": {
+      "n": 923,
+      "rho": 0.30946971515545646
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 923,
+      "agree": 0.6067172264355363,
+      "agree_chance": 0.5449515159127111,
+      "kappa": 0.1357343506960834,
+      "obs_rising_share": 0.28277356446370533,
+      "model_rising_share": 0.39653304442036835
+     },
+     "spearman": {
+      "n": 923,
+      "rho": 0.348083830867736
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 428,
+     "median": 0.5603524258579448,
+     "p10": 0.006563796334412704,
+     "p90": 23.122648684497605
+    }
+   },
+   "eligible": {
+    "n_cells": 362,
+    "head": {
+     "sign": {
+      "n_sign": 356,
+      "agree": 0.5112359550561798,
+      "agree_chance": 0.48631801540209574,
+      "kappa": 0.04850849436269236,
+      "obs_rising_share": 0.35674157303370785,
+      "model_rising_share": 0.547752808988764
+     },
+     "spearman": {
+      "n": 356,
+      "rho": 0.15993994369388836
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 356,
+      "agree": 0.5112359550561798,
+      "agree_chance": 0.48631801540209574,
+      "kappa": 0.04850849436269236,
+      "obs_rising_share": 0.35674157303370785,
+      "model_rising_share": 0.547752808988764
+     },
+     "spearman": {
+      "n": 356,
+      "rho": 0.11970221859910289
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 108,
+     "median": 4.0384050675447565,
+     "p10": 0.10157858868635428,
+     "p90": 749.7878299747947
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 213,
+    "head": {
+     "sign": {
+      "n_sign": 213,
+      "agree": 0.8028169014084507,
+      "agree_chance": 0.8028169014084507,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.19718309859154928
+     },
+     "spearman": {
+      "n": 213,
+      "rho": 0.07612364364284809
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 213,
+      "agree": 0.8028169014084507,
+      "agree_chance": 0.8028169014084507,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.19718309859154928
+     },
+     "spearman": {
+      "n": 213,
+      "rho": 0.05770897648277249
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 171,
+     "median": 0.39006464775631156,
+     "p10": 0.002135099410907284,
+     "p90": 6.871574547210737
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 54,
+    "head": {
+     "sign": {
+      "n_sign": 54,
+      "agree": 0.5370370370370371,
+      "agree_chance": 0.537037037037037,
+      "kappa": 2.398081733190338e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.46296296296296297
+     },
+     "spearman": {
+      "n": 54,
+      "rho": 0.13421002477606248
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 54,
+      "agree": 0.5370370370370371,
+      "agree_chance": 0.537037037037037,
+      "kappa": 2.398081733190338e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.46296296296296297
+     },
+     "spearman": {
+      "n": 54,
+      "rho": 0.12536687631027252
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 29,
+     "median": 0.6836607526836213,
+     "p10": 0.05076244386173055,
+     "p90": 60.759731474912186
+    }
+   }
+  },
+  "1990_2014|cwatm|min_wells=1|ts": {
+   "all": {
+    "n_cells": 2816,
+    "head": {
+     "sign": {
+      "n_sign": 2685,
+      "agree": 0.5739292364990689,
+      "agree_chance": 0.5004048285356609,
+      "kappa": 0.1471679715156257,
+      "obs_rising_share": 0.4163873370577281,
+      "model_rising_share": 0.49757914338919923
+     },
+     "spearman": {
+      "n": 2815,
+      "rho": 0.14934131226894012,
+      "ci95": [
+       0.11602080895820337,
+       0.18347172674985968
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 2685,
+      "agree": 0.5739292364990689,
+      "agree_chance": 0.5004048285356609,
+      "kappa": 0.1471679715156257,
+      "obs_rising_share": 0.4163873370577281,
+      "model_rising_share": 0.49757914338919923
+     },
+     "spearman": {
+      "n": 2815,
+      "rho": 0.18387328683935866,
+      "ci95": [
+       0.1495274381679486,
+       0.21569150831181355
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 886,
+     "median": 0.11112414938886911,
+     "p10": 0.004351313894966003,
+     "p90": 11.039921139803717
+    }
+   },
+   "eligible": {
+    "n_cells": 724,
+    "head": {
+     "sign": {
+      "n_sign": 702,
+      "agree": 0.5071225071225072,
+      "agree_chance": 0.49428576066752705,
+      "kappa": 0.0253833992729258,
+      "obs_rising_share": 0.37464387464387466,
+      "model_rising_share": 0.5227920227920227
+     },
+     "spearman": {
+      "n": 723,
+      "rho": 0.02819747144455923,
+      "ci95": [
+       -0.034672910833746934,
+       0.09609908331762303
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 702,
+      "agree": 0.5071225071225072,
+      "agree_chance": 0.49428576066752705,
+      "kappa": 0.0253833992729258,
+      "obs_rising_share": 0.37464387464387466,
+      "model_rising_share": 0.5227920227920227
+     },
+     "spearman": {
+      "n": 723,
+      "rho": 0.011475095036533024,
+      "ci95": [
+       -0.0534414653442927,
+       0.079397087634586
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 214,
+     "median": 4.793790520900415,
+     "p10": 0.07983979803687591,
+     "p90": 298.00425933226893
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 421,
+    "head": {
+     "sign": {
+      "n_sign": 401,
+      "agree": 0.7182044887780549,
+      "agree_chance": 0.7182044887780549,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.2817955112219451
+     },
+     "spearman": {
+      "n": 421,
+      "rho": 0.026103930865364437,
+      "ci95": [
+       -0.07425163402772372,
+       0.1257248427243843
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 401,
+      "agree": 0.7182044887780549,
+      "agree_chance": 0.7182044887780549,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.2817955112219451
+     },
+     "spearman": {
+      "n": 421,
+      "rho": 0.010366787503237794,
+      "ci95": [
+       -0.09464409107449472,
+       0.10836770450813239
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 288,
+     "median": 0.015573337903999188,
+     "p10": 0.0011780861566099534,
+     "p90": 0.2629253788195268
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 105,
+    "head": {
+     "sign": {
+      "n_sign": 96,
+      "agree": 0.5104166666666666,
+      "agree_chance": 0.5104166666666667,
+      "kappa": -2.267689582213086e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4895833333333333
+     },
+     "spearman": {
+      "n": 105,
+      "rho": 0.06777973987660244,
+      "ci95": [
+       -0.12524162322479598,
+       0.26289996972210455
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 96,
+      "agree": 0.5104166666666666,
+      "agree_chance": 0.5104166666666667,
+      "kappa": -2.267689582213086e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4895833333333333
+     },
+     "spearman": {
+      "n": 105,
+      "rho": 0.09090532432042489,
+      "ci95": [
+       -0.10494615029462172,
+       0.2869576351694251
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 49,
+     "median": 0.25739917158589337,
+     "p10": 0.008091763919147659,
+     "p90": 4.745862083412356
+    }
+   },
+   "boxes": {
+    "Central Valley": {
+     "n_cells": 66,
+     "head": {
+      "sign": {
+       "n_sign": 66,
+       "agree": 0.5,
+       "agree_chance": 0.47245179063360887,
+       "kappa": 0.052219321148824965,
+       "obs_rising_share": 0.2727272727272727,
+       "model_rising_share": 0.5606060606060606
+      },
+      "spearman": {
+       "n": 66,
+       "rho": -0.10410186828097279,
+       "ci95": [
+        -0.33372160759437763,
+        0.12031328826697872
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 66,
+       "agree": 0.5,
+       "agree_chance": 0.47245179063360887,
+       "kappa": 0.052219321148824965,
+       "obs_rising_share": 0.2727272727272727,
+       "model_rising_share": 0.5606060606060606
+      },
+      "spearman": {
+       "n": 66,
+       "rho": -0.09888320634589293,
+       "ci95": [
+        -0.33665294244645483,
+        0.15183046300604552
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 22,
+      "median": 2.222990332702264,
+      "p10": 0.06879759165942398,
+      "p90": 203.55312412875801
+     },
+     "n_cells_eligible": 52
+    },
+    "High Plains": {
+     "n_cells": 311,
+     "head": {
+      "sign": {
+       "n_sign": 309,
+       "agree": 0.686084142394822,
+       "agree_chance": 0.6615766487573443,
+       "kappa": 0.07241667440349085,
+       "obs_rising_share": 0.19741100323624594,
+       "model_rising_share": 0.23300970873786409
+      },
+      "spearman": {
+       "n": 311,
+       "rho": 0.1350350665826239,
+       "ci95": [
+        0.025743403161551135,
+        0.2362108519110571
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 309,
+       "agree": 0.686084142394822,
+       "agree_chance": 0.6615766487573443,
+       "kappa": 0.07241667440349085,
+       "obs_rising_share": 0.19741100323624594,
+       "model_rising_share": 0.23300970873786409
+      },
+      "spearman": {
+       "n": 311,
+       "rho": 0.13092002904263042,
+       "ci95": [
+        0.021196102173202263,
+        0.23165270525878087
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 194,
+      "median": 0.05223429165628651,
+      "p10": 0.0017082343276541266,
+      "p90": 0.5507078802734418
+     },
+     "n_cells_eligible": 1
+    },
+    "Indo-Gangetic": {
+     "n_cells": 0
+    },
+    "North China Plain": {
+     "n_cells": 0
+    },
+    "Iran Central": {
+     "n_cells": 0
+    },
+    "Arabian": {
+     "n_cells": 0
+    },
+    "Bengal Delta": {
+     "n_cells": 0
+    },
+    "Mexico Valley": {
+     "n_cells": 0
+    },
+    "Murray-Darling": {
+     "n_cells": 0
+    },
+    "Mekong delta": {
+     "n_cells": 0
+    },
+    "Nile Delta": {
+     "n_cells": 0
+    },
+    "Java": {
+     "n_cells": 0
+    }
+   }
+  },
+  "1990_2014|cwatm|min_wells=1|ols": {
+   "all": {
+    "n_cells": 2816,
+    "head": {
+     "sign": {
+      "n_sign": 2697,
+      "agree": 0.5669262143121987,
+      "agree_chance": 0.5000822815116537,
+      "kappa": 0.1337098693014283,
+      "obs_rising_share": 0.42602892102335926,
+      "model_rising_share": 0.4994438264738598
+     },
+     "spearman": {
+      "n": 2815,
+      "rho": 0.14366761937745326
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 2697,
+      "agree": 0.5669262143121987,
+      "agree_chance": 0.5000822815116537,
+      "kappa": 0.1337098693014283,
+      "obs_rising_share": 0.42602892102335926,
+      "model_rising_share": 0.4994438264738598
+     },
+     "spearman": {
+      "n": 2815,
+      "rho": 0.17610198062784252
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 865,
+     "median": 0.11027033239820264,
+     "p10": 0.004132368505415772,
+     "p90": 10.01203462959829
+    }
+   },
+   "eligible": {
+    "n_cells": 724,
+    "head": {
+     "sign": {
+      "n_sign": 705,
+      "agree": 0.5049645390070922,
+      "agree_chance": 0.49496504199989944,
+      "kappa": 0.019799613568910062,
+      "obs_rising_share": 0.39858156028368796,
+      "model_rising_share": 0.524822695035461
+     },
+     "spearman": {
+      "n": 723,
+      "rho": 0.03441825041108085
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 705,
+      "agree": 0.5049645390070922,
+      "agree_chance": 0.49496504199989944,
+      "kappa": 0.019799613568910062,
+      "obs_rising_share": 0.39858156028368796,
+      "model_rising_share": 0.524822695035461
+     },
+     "spearman": {
+      "n": 723,
+      "rho": 0.014273283507575986
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 205,
+     "median": 4.045398110944863,
+     "p10": 0.06738303804869555,
+     "p90": 296.86790872357284
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 431,
+    "head": {
+     "sign": {
+      "n_sign": 411,
+      "agree": 0.7299270072992701,
+      "agree_chance": 0.7299270072992701,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.27007299270072993
+     },
+     "spearman": {
+      "n": 431,
+      "rho": -0.03967168042027817
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 411,
+      "agree": 0.7299270072992701,
+      "agree_chance": 0.7299270072992701,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.27007299270072993
+     },
+     "spearman": {
+      "n": 431,
+      "rho": -0.05472635853277573
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 300,
+     "median": 0.015423583742510221,
+     "p10": 0.0011345297622731211,
+     "p90": 0.3418745366353984
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 105,
+    "head": {
+     "sign": {
+      "n_sign": 96,
+      "agree": 0.5416666666666666,
+      "agree_chance": 0.5416666666666667,
+      "kappa": -2.422304781000342e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4583333333333333
+     },
+     "spearman": {
+      "n": 105,
+      "rho": -0.06009540890222019
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 96,
+      "agree": 0.5416666666666666,
+      "agree_chance": 0.5416666666666667,
+      "kappa": -2.422304781000342e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.4583333333333333
+     },
+     "spearman": {
+      "n": 105,
+      "rho": -0.03541429187249041
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 52,
+     "median": 0.3587908423182209,
+     "p10": 0.009205644940482597,
+     "p90": 6.769092234585531
+    }
+   }
+  },
+  "1990_2014|cwatm|min_wells=3|ts": {
+   "all": {
+    "n_cells": 1800,
+    "head": {
+     "sign": {
+      "n_sign": 1726,
+      "agree": 0.5857473928157589,
+      "agree_chance": 0.510682506924966,
+      "kappa": 0.15340732132640555,
+      "obs_rising_share": 0.3719582850521437,
+      "model_rising_share": 0.4582850521436848
+     },
+     "spearman": {
+      "n": 1799,
+      "rho": 0.13708595617159125,
+      "ci95": [
+       0.09259221322750628,
+       0.17851249564595315
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 1726,
+      "agree": 0.5857473928157589,
+      "agree_chance": 0.510682506924966,
+      "kappa": 0.15340732132640555,
+      "obs_rising_share": 0.3719582850521437,
+      "model_rising_share": 0.4582850521436848
+     },
+     "spearman": {
+      "n": 1799,
+      "rho": 0.18006276178521022,
+      "ci95": [
+       0.1356442444165475,
+       0.22259088432879293
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 652,
+     "median": 0.10194151447385695,
+     "p10": 0.004182929144555624,
+     "p90": 14.213079303008564
+    }
+   },
+   "eligible": {
+    "n_cells": 575,
+    "head": {
+     "sign": {
+      "n_sign": 559,
+      "agree": 0.5062611806797853,
+      "agree_chance": 0.4982862958067851,
+      "kappa": 0.0158952900954227,
+      "obs_rising_share": 0.3631484794275492,
+      "model_rising_share": 0.5062611806797853
+     },
+     "spearman": {
+      "n": 574,
+      "rho": -0.012716598616080078,
+      "ci95": [
+       -0.08607981277521544,
+       0.05716244510138168
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 559,
+      "agree": 0.5062611806797853,
+      "agree_chance": 0.4982862958067851,
+      "kappa": 0.0158952900954227,
+      "obs_rising_share": 0.3631484794275492,
+      "model_rising_share": 0.5062611806797853
+     },
+     "spearman": {
+      "n": 574,
+      "rho": -0.04038002776244645,
+      "ci95": [
+       -0.1130132803874137,
+       0.03102652297326024
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 178,
+     "median": 4.793790520900415,
+     "p10": 0.0718046948796973,
+     "p90": 305.9730139741935
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 309,
+    "head": {
+     "sign": {
+      "n_sign": 295,
+      "agree": 0.7559322033898305,
+      "agree_chance": 0.7559322033898305,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.2440677966101695
+     },
+     "spearman": {
+      "n": 309,
+      "rho": 0.00418568871561819,
+      "ci95": [
+       -0.10789988576419801,
+       0.1096446215720235
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 295,
+      "agree": 0.7559322033898305,
+      "agree_chance": 0.7559322033898305,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.2440677966101695
+     },
+     "spearman": {
+      "n": 309,
+      "rho": -0.002154365704511126,
+      "ci95": [
+       -0.11944070131915499,
+       0.10996521189853774
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 223,
+     "median": 0.014890989308309264,
+     "p10": 0.0010806683716817593,
+     "p90": 0.24873449975388603
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 83,
+    "head": {
+     "sign": {
+      "n_sign": 74,
+      "agree": 0.5,
+      "agree_chance": 0.5,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.5
+     },
+     "spearman": {
+      "n": 83,
+      "rho": -0.055259189327830964,
+      "ci95": [
+       -0.268918678084779,
+       0.17954315366069445
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 74,
+      "agree": 0.5,
+      "agree_chance": 0.5,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.5
+     },
+     "spearman": {
+      "n": 83,
+      "rho": -0.023838532834317045,
+      "ci95": [
+       -0.24451361735211444,
+       0.1968982853294904
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 37,
+     "median": 0.2331447604273099,
+     "p10": 0.006572418308369909,
+     "p90": 3.6317999052593124
+    }
+   },
+   "boxes": {
+    "Central Valley": {
+     "n_cells": 63,
+     "head": {
+      "sign": {
+       "n_sign": 63,
+       "agree": 0.49206349206349204,
+       "agree_chance": 0.4744268077601411,
+       "kappa": 0.03355704697986567,
+       "obs_rising_share": 0.2698412698412698,
+       "model_rising_share": 0.5555555555555556
+      },
+      "spearman": {
+       "n": 63,
+       "rho": -0.11290322580645162,
+       "ci95": [
+        -0.3525230470239801,
+        0.11812388589784026
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 63,
+       "agree": 0.49206349206349204,
+       "agree_chance": 0.4744268077601411,
+       "kappa": 0.03355704697986567,
+       "obs_rising_share": 0.2698412698412698,
+       "model_rising_share": 0.5555555555555556
+      },
+      "spearman": {
+       "n": 63,
+       "rho": -0.09226190476190477,
+       "ci95": [
+        -0.35223075993822384,
+        0.1667812199614551
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 21,
+      "median": 2.8466648336495206,
+      "p10": 0.2274911173774661,
+      "p90": 205.34315533430782
+     },
+     "n_cells_eligible": 50
+    },
+    "High Plains": {
+     "n_cells": 279,
+     "head": {
+      "sign": {
+       "n_sign": 277,
+       "agree": 0.6967509025270758,
+       "agree_chance": 0.667244457766946,
+       "kappa": 0.08867303775654098,
+       "obs_rising_share": 0.18050541516245489,
+       "model_rising_share": 0.23826714801444043
+      },
+      "spearman": {
+       "n": 279,
+       "rho": 0.12282542629490877,
+       "ci95": [
+        0.01651041945919241,
+        0.2351733841966814
+       ]
+      }
+     },
+     "storage": {
+      "sign": {
+       "n_sign": 277,
+       "agree": 0.6967509025270758,
+       "agree_chance": 0.667244457766946,
+       "kappa": 0.08867303775654098,
+       "obs_rising_share": 0.18050541516245489,
+       "model_rising_share": 0.23826714801444043
+      },
+      "spearman": {
+       "n": 279,
+       "rho": 0.11862602084231233,
+       "ci95": [
+        0.012532925011505023,
+        0.23187774577808618
+       ]
+      }
+     },
+     "ratio_model_head_to_observed_both_declining": {
+      "n": 177,
+      "median": 0.046976818574531086,
+      "p10": 0.0016966952577952025,
+      "p90": 0.6289149869319953
+     },
+     "n_cells_eligible": 1
+    },
+    "Indo-Gangetic": {
+     "n_cells": 0
+    },
+    "North China Plain": {
+     "n_cells": 0
+    },
+    "Iran Central": {
+     "n_cells": 0
+    },
+    "Arabian": {
+     "n_cells": 0
+    },
+    "Bengal Delta": {
+     "n_cells": 0
+    },
+    "Mexico Valley": {
+     "n_cells": 0
+    },
+    "Murray-Darling": {
+     "n_cells": 0
+    },
+    "Mekong delta": {
+     "n_cells": 0
+    },
+    "Nile Delta": {
+     "n_cells": 0
+    },
+    "Java": {
+     "n_cells": 0
+    }
+   }
+  },
+  "1990_2014|cwatm|min_wells=3|ols": {
+   "all": {
+    "n_cells": 1800,
+    "head": {
+     "sign": {
+      "n_sign": 1735,
+      "agree": 0.575792507204611,
+      "agree_chance": 0.5091250654020879,
+      "kappa": 0.1358134977031003,
+      "obs_rising_share": 0.38443804034582135,
+      "model_rising_share": 0.4605187319884726
+     },
+     "spearman": {
+      "n": 1799,
+      "rho": 0.13292796061600018,
+      "ci95": [
+       0.08910153792391678,
+       0.1744008756137577
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 1735,
+      "agree": 0.575792507204611,
+      "agree_chance": 0.5091250654020879,
+      "kappa": 0.1358134977031003,
+      "obs_rising_share": 0.38443804034582135,
+      "model_rising_share": 0.4605187319884726
+     },
+     "spearman": {
+      "n": 1799,
+      "rho": 0.17475832860307436,
+      "ci95": [
+       0.1298203216945435,
+       0.21522542407537668
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 634,
+     "median": 0.10142986869004902,
+     "p10": 0.0040259974272991534,
+     "p90": 12.3062603033148
+    }
+   },
+   "eligible": {
+    "n_cells": 575,
+    "head": {
+     "sign": {
+      "n_sign": 561,
+      "agree": 0.5008912655971479,
+      "agree_chance": 0.4981841059223884,
+      "kappa": 0.005394726844464689,
+      "obs_rising_share": 0.3868092691622103,
+      "model_rising_share": 0.5080213903743316
+     },
+     "spearman": {
+      "n": 574,
+      "rho": -0.014261891008792335,
+      "ci95": [
+       -0.08775158614270914,
+       0.05596630841415881
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 561,
+      "agree": 0.5008912655971479,
+      "agree_chance": 0.4981841059223884,
+      "kappa": 0.005394726844464689,
+      "obs_rising_share": 0.3868092691622103,
+      "model_rising_share": 0.5080213903743316
+     },
+     "spearman": {
+      "n": 574,
+      "rho": -0.04363454185537636,
+      "ci95": [
+       -0.11782784274912003,
+       0.027547496885263836
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 170,
+     "median": 4.218812093767471,
+     "p10": 0.051936502512224224,
+     "p90": 321.62181415594563
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 319,
+    "head": {
+     "sign": {
+      "n_sign": 305,
+      "agree": 0.7639344262295082,
+      "agree_chance": 0.7639344262295082,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.2360655737704918
+     },
+     "spearman": {
+      "n": 319,
+      "rho": -0.051461064137311635
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 305,
+      "agree": 0.7639344262295082,
+      "agree_chance": 0.7639344262295082,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.2360655737704918
+     },
+     "spearman": {
+      "n": 319,
+      "rho": -0.06045069217292167
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 233,
+     "median": 0.0149363344873044,
+     "p10": 0.0011108768250214962,
+     "p90": 0.31921918602763255
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 84,
+    "head": {
+     "sign": {
+      "n_sign": 75,
+      "agree": 0.52,
+      "agree_chance": 0.52,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.48
+     },
+     "spearman": {
+      "n": 84,
+      "rho": -0.13457605565825312
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 75,
+      "agree": 0.52,
+      "agree_chance": 0.52,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.48
+     },
+     "spearman": {
+      "n": 84,
+      "rho": -0.10353562848745458
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 39,
+     "median": 0.3213614117053317,
+     "p10": 0.007494304478081688,
+     "p90": 5.304679985651323
+    }
+   }
+  },
+  "1990_2014|cwatm|min_wells=10|ts": {
+   "all": {
+    "n_cells": 930,
+    "head": {
+     "sign": {
+      "n_sign": 902,
+      "agree": 0.6019955654101996,
+      "agree_chance": 0.5469515882419457,
+      "kappa": 0.12149689909441638,
+      "obs_rising_share": 0.28824833702882485,
+      "model_rising_share": 0.38913525498891355
+     },
+     "spearman": {
+      "n": 930,
+      "rho": 0.10336422011153344,
+      "ci95": [
+       0.03910563245875802,
+       0.16504484954680776
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 902,
+      "agree": 0.6019955654101996,
+      "agree_chance": 0.5469515882419457,
+      "kappa": 0.12149689909441638,
+      "obs_rising_share": 0.28824833702882485,
+      "model_rising_share": 0.38913525498891355
+     },
+     "spearman": {
+      "n": 930,
+      "rho": 0.1513017397817392,
+      "ci95": [
+       0.09199823902654827,
+       0.20946025524262615
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 417,
+     "median": 0.08900592649385661,
+     "p10": 0.003520434523110229,
+     "p90": 28.467973634355104
+    }
+   },
+   "eligible": {
+    "n_cells": 362,
+    "head": {
+     "sign": {
+      "n_sign": 352,
+      "agree": 0.5142045454545454,
+      "agree_chance": 0.5047456095041323,
+      "kappa": 0.019099146079134176,
+      "obs_rising_share": 0.36079545454545453,
+      "model_rising_share": 0.48295454545454547
+     },
+     "spearman": {
+      "n": 362,
+      "rho": -0.015049327423883244,
+      "ci95": [
+       -0.10601852211282767,
+       0.07161808226419361
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 352,
+      "agree": 0.5142045454545454,
+      "agree_chance": 0.5047456095041323,
+      "kappa": 0.019099146079134176,
+      "obs_rising_share": 0.36079545454545453,
+      "model_rising_share": 0.48295454545454547
+     },
+     "spearman": {
+      "n": 362,
+      "rho": -0.04969656410953992,
+      "ci95": [
+       -0.14174689758394027,
+       0.040231950967959396
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 118,
+     "median": 7.35609161596258,
+     "p10": 0.04746601332638153,
+     "p90": 371.37730755885997
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 203,
+    "head": {
+     "sign": {
+      "n_sign": 192,
+      "agree": 0.8072916666666666,
+      "agree_chance": 0.8072916666666666,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.19270833333333334
+     },
+     "spearman": {
+      "n": 203,
+      "rho": 0.03478101200560394,
+      "ci95": [
+       -0.10491123333741074,
+       0.16813221577868137
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 192,
+      "agree": 0.8072916666666666,
+      "agree_chance": 0.8072916666666666,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.19270833333333334
+     },
+     "spearman": {
+      "n": 203,
+      "rho": 0.02020523729941123,
+      "ci95": [
+       -0.11803465828310777,
+       0.1564807453349014
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 155,
+     "median": 0.015053761297730981,
+     "p10": 0.00121623133334613,
+     "p90": 0.24483706492224172
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 53,
+    "head": {
+     "sign": {
+      "n_sign": 46,
+      "agree": 0.5652173913043478,
+      "agree_chance": 0.5652173913043479,
+      "kappa": -2.5535129566378603e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.43478260869565216
+     },
+     "spearman": {
+      "n": 53,
+      "rho": 0.026154359614474137,
+      "ci95": [
+       -0.25651437131215526,
+       0.2893681147067657
+      ]
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 46,
+      "agree": 0.5652173913043478,
+      "agree_chance": 0.5652173913043479,
+      "kappa": -2.5535129566378603e-16,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.43478260869565216
+     },
+     "spearman": {
+      "n": 53,
+      "rho": 0.0663545790219066,
+      "ci95": [
+       -0.22538373269357212,
+       0.3370297610391566
+      ]
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 26,
+     "median": 0.20262422257156346,
+     "p10": 0.0063131050420721785,
+     "p90": 2.3466584250905314
+    }
+   }
+  },
+  "1990_2014|cwatm|min_wells=10|ols": {
+   "all": {
+    "n_cells": 930,
+    "head": {
+     "sign": {
+      "n_sign": 906,
+      "agree": 0.5993377483443708,
+      "agree_chance": 0.5458313231875794,
+      "kappa": 0.11781179083578776,
+      "obs_rising_share": 0.2902869757174393,
+      "model_rising_share": 0.39072847682119205
+     },
+     "spearman": {
+      "n": 930,
+      "rho": 0.10435612683368399
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 906,
+      "agree": 0.5993377483443708,
+      "agree_chance": 0.5458313231875794,
+      "kappa": 0.11781179083578776,
+      "obs_rising_share": 0.2902869757174393,
+      "model_rising_share": 0.39072847682119205
+     },
+     "spearman": {
+      "n": 930,
+      "rho": 0.15475450792667567
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 416,
+     "median": 0.08928687285807653,
+     "p10": 0.00338541621814888,
+     "p90": 20.81622180508422
+    }
+   },
+   "eligible": {
+    "n_cells": 362,
+    "head": {
+     "sign": {
+      "n_sign": 353,
+      "agree": 0.5042492917847026,
+      "agree_chance": 0.5041048399393302,
+      "kappa": 0.00029129513051649926,
+      "obs_rising_share": 0.36827195467422097,
+      "model_rising_share": 0.48441926345609065
+     },
+     "spearman": {
+      "n": 362,
+      "rho": -0.015374893707293856
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 353,
+      "agree": 0.5042492917847026,
+      "agree_chance": 0.5041048399393302,
+      "kappa": 0.00029129513051649926,
+      "obs_rising_share": 0.36827195467422097,
+      "model_rising_share": 0.48441926345609065
+     },
+     "spearman": {
+      "n": 362,
+      "rho": -0.04988274393875855
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 115,
+     "median": 4.935028089578668,
+     "p10": 0.038602121580291124,
+     "p90": 427.0296348268868
+    }
+   },
+   "obs_decline_gt_0.1": {
+    "n_cells": 213,
+    "head": {
+     "sign": {
+      "n_sign": 202,
+      "agree": 0.806930693069307,
+      "agree_chance": 0.806930693069307,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.19306930693069307
+     },
+     "spearman": {
+      "n": 213,
+      "rho": -0.010683943807234742
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 202,
+      "agree": 0.806930693069307,
+      "agree_chance": 0.806930693069307,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.19306930693069307
+     },
+     "spearman": {
+      "n": 213,
+      "rho": -0.025892077698132877
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 163,
+     "median": 0.015411218905256412,
+     "p10": 0.0013292995292404324,
+     "p90": 0.2644993159672674
+    }
+   },
+   "eligible_obs_decline_gt_0.1": {
+    "n_cells": 54,
+    "head": {
+     "sign": {
+      "n_sign": 47,
+      "agree": 0.574468085106383,
+      "agree_chance": 0.574468085106383,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.425531914893617
+     },
+     "spearman": {
+      "n": 54,
+      "rho": -0.055214287247165726
+     }
+    },
+    "storage": {
+     "sign": {
+      "n_sign": 47,
+      "agree": 0.574468085106383,
+      "agree_chance": 0.574468085106383,
+      "kappa": 0.0,
+      "obs_rising_share": 0.0,
+      "model_rising_share": 0.425531914893617
+     },
+     "spearman": {
+      "n": 54,
+      "rho": -0.007288133285562303
+     }
+    },
+    "ratio_model_head_to_observed_both_declining": {
+     "n": 27,
+     "median": 0.234793581095141,
+     "p10": 0.006929879254085645,
+     "p90": 3.7642827461256996
+    }
+   }
+  }
+ },
+ "observed_trend_distribution": {
+  "2000_2014": {
+   "wells": 61937,
+   "ts_median": -0.014325599999999916,
+   "ts_quartiles": [
+    -0.08625839999999996,
+    0.023367999999999906
+   ],
+   "share_declining": 0.6037909488673975,
+   "share_decline_gt_0p1": 0.22610071524290812
+  },
+  "1990_2014": {
+   "wells": 73037,
+   "ts_median": -0.015239999999999995,
+   "ts_quartiles": [
+    -0.08915500000000032,
+    0.02142857142857021
+   ],
+   "share_declining": 0.6137574106274902,
+   "share_decline_gt_0p1": 0.23182770376658407
+  }
+ },
+ "model_trend_summary": {
+  "watergap|2000_2014": {
+   "head_median_m_yr_eligible": 0.004042690140860421,
+   "storage_median_mm_yr_eligible": 0.009334122619202221,
+   "share_eligible_declining": 0.44699272358846825
+  },
+  "watergap|1990_2014": {
+   "head_median_m_yr_eligible": -0.0013740212183732255,
+   "storage_median_mm_yr_eligible": -0.0033376651891986035,
+   "share_eligible_declining": 0.5110067237726812
+  },
+  "cwatm|2000_2014": {
+   "head_median_m_yr_eligible": 0.0,
+   "storage_median_mm_yr_eligible": 0.0,
+   "share_eligible_declining": 0.40038684719535783
+  },
+  "cwatm|1990_2014": {
+   "head_median_m_yr_eligible": 0.0,
+   "storage_median_mm_yr_eligible": 0.0,
+   "share_eligible_declining": 0.46071658837616286
+  }
+ },
+ "depth_proxy": {
+  "n_wells_with_depth": 60423,
+  "<10 m": {
+   "wells": 35455,
+   "median_depth_m": 3.986239714285714,
+   "watergap": {
+    "well_level": {
+     "sign": {
+      "n_sign": 27496,
+      "agree": 0.532513820192028,
+      "agree_chance": 0.49881672422910783,
+      "kappa": 0.06723507665152863,
+      "obs_rising_share": 0.4298807099214431,
+      "model_rising_share": 0.508437590922316
+     },
+     "spearman": {
+      "n": 27650,
+      "rho": 0.09617802133108305
+     }
+    },
+    "cell_level_min_wells=1": {
+     "all": {
+      "n_cells": 1768,
+      "head": {
+       "sign": {
+        "n_sign": 1741,
+        "agree": 0.539919586444572,
+        "agree_chance": 0.5049215115003525,
+        "kappa": 0.0706919726007132,
+        "obs_rising_share": 0.45605973578403214,
+        "model_rising_share": 0.44399770246984493
+       },
+       "spearman": {
+        "n": 1757,
+        "rho": 0.11099731950023654,
+        "ci95": [
+         0.06283044910498489,
+         0.1575870187559249
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 1741,
+        "agree": 0.539919586444572,
+        "agree_chance": 0.5049215115003525,
+        "kappa": 0.0706919726007132,
+        "obs_rising_share": 0.45605973578403214,
+        "model_rising_share": 0.44399770246984493
+       },
+       "spearman": {
+        "n": 1757,
+        "rho": 0.13931705490117294,
+        "ci95": [
+         0.09172626248978744,
+         0.18645887286938373
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 557,
+       "median": 0.19133891851180826,
+       "p10": 0.010600487806058042,
+       "p90": 21.973969613473372
+      }
+     },
+     "eligible": {
+      "n_cells": 512,
+      "head": {
+       "sign": {
+        "n_sign": 500,
+        "agree": 0.498,
+        "agree_chance": 0.49560000000000004,
+        "kappa": 0.004758128469468592,
+        "obs_rising_share": 0.48,
+        "model_rising_share": 0.61
+       },
+       "spearman": {
+        "n": 503,
+        "rho": 0.08651502997371852,
+        "ci95": [
+         0.010651752322178697,
+         0.16732796080805915
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 500,
+        "agree": 0.498,
+        "agree_chance": 0.49560000000000004,
+        "kappa": 0.004758128469468592,
+        "obs_rising_share": 0.48,
+        "model_rising_share": 0.61
+       },
+       "spearman": {
+        "n": 503,
+        "rho": 0.10058702295059334,
+        "ci95": [
+         0.018027761766751537,
+         0.18470424501347293
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 102,
+       "median": 5.023074442222361,
+       "p10": 0.23981762167105,
+       "p90": 258.1906077925259
+      }
+     }
+    },
+    "cell_level_min_wells=3": {
+     "all": {
+      "n_cells": 874,
+      "head": {
+       "sign": {
+        "n_sign": 856,
+        "agree": 0.5607476635514018,
+        "agree_chance": 0.5088654030919731,
+        "kappa": 0.10563756002134074,
+        "obs_rising_share": 0.4322429906542056,
+        "model_rising_share": 0.43457943925233644
+       },
+       "spearman": {
+        "n": 864,
+        "rho": 0.12016783218814103,
+        "ci95": [
+         0.05439977696461131,
+         0.18284338917831755
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 856,
+        "agree": 0.5607476635514018,
+        "agree_chance": 0.5088654030919731,
+        "kappa": 0.10563756002134074,
+        "obs_rising_share": 0.4322429906542056,
+        "model_rising_share": 0.43457943925233644
+       },
+       "spearman": {
+        "n": 864,
+        "rho": 0.15630672809749993,
+        "ci95": [
+         0.09134746064747205,
+         0.21863908573351903
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 297,
+       "median": 0.5959751784170824,
+       "p10": 0.014727330473500135,
+       "p90": 61.02075837239522
+      }
+     },
+     "eligible": {
+      "n_cells": 346,
+      "head": {
+       "sign": {
+        "n_sign": 336,
+        "agree": 0.5119047619047619,
+        "agree_chance": 0.4927898242630385,
+        "kappa": 0.037686423806363695,
+        "obs_rising_share": 0.46726190476190477,
+        "model_rising_share": 0.6101190476190477
+       },
+       "spearman": {
+        "n": 338,
+        "rho": 0.12293186415063977,
+        "ci95": [
+         0.026036973112159783,
+         0.21568436161820795
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 336,
+        "agree": 0.5119047619047619,
+        "agree_chance": 0.4927898242630385,
+        "kappa": 0.037686423806363695,
+        "obs_rising_share": 0.46726190476190477,
+        "model_rising_share": 0.6101190476190477
+       },
+       "spearman": {
+        "n": 338,
+        "rho": 0.12770602423642416,
+        "ci95": [
+         0.02470532551113666,
+         0.23049053918367043
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 73,
+       "median": 7.6162951333182125,
+       "p10": 0.3984604301260906,
+       "p90": 495.0706771268953
+      }
+     }
+    }
+   },
+   "cwatm": {
+    "well_level": {
+     "sign": {
+      "n_sign": 35121,
+      "agree": 0.553116369123886,
+      "agree_chance": 0.5312623491353226,
+      "kappa": 0.04662313758719707,
+      "obs_rising_share": 0.43287491814014406,
+      "model_rising_share": 0.26713362375786565
+     },
+     "spearman": {
+      "n": 35450,
+      "rho": 0.0394064566732677
+     }
+    },
+    "cell_level_min_wells=1": {
+     "all": {
+      "n_cells": 1768,
+      "head": {
+       "sign": {
+        "n_sign": 1682,
+        "agree": 0.5285374554102259,
+        "agree_chance": 0.5038174360685499,
+        "kappa": 0.04982041115231769,
+        "obs_rising_share": 0.4571938168846611,
+        "model_rising_share": 0.45541022592152197
+       },
+       "spearman": {
+        "n": 1767,
+        "rho": 0.04359280262379522,
+        "ci95": [
+         -0.0023816072160212877,
+         0.08942780986786492
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 1682,
+        "agree": 0.5285374554102259,
+        "agree_chance": 0.5038174360685499,
+        "kappa": 0.04982041115231769,
+        "obs_rising_share": 0.4571938168846611,
+        "model_rising_share": 0.45541022592152197
+       },
+       "spearman": {
+        "n": 1767,
+        "rho": 0.052901746434980634,
+        "ci95": [
+         0.007243403443148313,
+         0.09747176025324003
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 518,
+       "median": 0.505941131268494,
+       "p10": 0.011985779962722704,
+       "p90": 19.83158068991934
+      }
+     },
+     "eligible": {
+      "n_cells": 512,
+      "head": {
+       "sign": {
+        "n_sign": 497,
+        "agree": 0.5130784708249497,
+        "agree_chance": 0.5001720585079896,
+        "kappa": 0.025821710323824323,
+        "obs_rising_share": 0.482897384305835,
+        "model_rising_share": 0.4949698189134809
+       },
+       "spearman": {
+        "n": 511,
+        "rho": -0.0055519218595513715,
+        "ci95": [
+         -0.08350198446238355,
+         0.07642881976298115
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 497,
+        "agree": 0.5130784708249497,
+        "agree_chance": 0.5001720585079896,
+        "kappa": 0.025821710323824323,
+        "obs_rising_share": 0.482897384305835,
+        "model_rising_share": 0.4949698189134809
+       },
+       "spearman": {
+        "n": 511,
+        "rho": 0.006070209753103407,
+        "ci95": [
+         -0.07381670977176329,
+         0.08912727691105861
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 133,
+       "median": 6.769327106509317,
+       "p10": 0.23910847572723282,
+       "p90": 240.04022442667133
+      }
+     }
+    },
+    "cell_level_min_wells=3": {
+     "all": {
+      "n_cells": 874,
+      "head": {
+       "sign": {
+        "n_sign": 849,
+        "agree": 0.5371024734982333,
+        "agree_chance": 0.5071829811556865,
+        "kappa": 0.06071115890581422,
+        "obs_rising_share": 0.43580683156654887,
+        "model_rising_share": 0.44405182567726736
+       },
+       "spearman": {
+        "n": 873,
+        "rho": 0.020379620166177524,
+        "ci95": [
+         -0.04382453593943562,
+         0.08298206320812239
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 849,
+        "agree": 0.5371024734982333,
+        "agree_chance": 0.5071829811556865,
+        "kappa": 0.06071115890581422,
+        "obs_rising_share": 0.43580683156654887,
+        "model_rising_share": 0.44405182567726736
+       },
+       "spearman": {
+        "n": 873,
+        "rho": 0.04762230956149252,
+        "ci95": [
+         -0.016148771861408683,
+         0.10937200543675657
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 279,
+       "median": 0.7705435831633727,
+       "p10": 0.013564202916469715,
+       "p90": 51.23654044251716
+      }
+     },
+     "eligible": {
+      "n_cells": 346,
+      "head": {
+       "sign": {
+        "n_sign": 339,
+        "agree": 0.504424778761062,
+        "agree_chance": 0.499917334516755,
+        "kappa": 0.009013398294762439,
+        "obs_rising_share": 0.471976401179941,
+        "model_rising_share": 0.5014749262536873
+       },
+       "spearman": {
+        "n": 345,
+        "rho": -0.023361771908978347,
+        "ci95": [
+         -0.11808876018272751,
+         0.07328039364695783
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 339,
+        "agree": 0.504424778761062,
+        "agree_chance": 0.499917334516755,
+        "kappa": 0.009013398294762439,
+        "obs_rising_share": 0.471976401179941,
+        "model_rising_share": 0.5014749262536873
+       },
+       "spearman": {
+        "n": 345,
+        "rho": -0.022531248022868752,
+        "ci95": [
+         -0.11816018693594325,
+         0.07605501034531838
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 90,
+       "median": 8.314116037179087,
+       "p10": 0.2319023094730558,
+       "p90": 605.2925947352492
+      }
+     }
+    }
+   }
+  },
+  "10-50 m": {
+   "wells": 19557,
+   "median_depth_m": 18.988688461538462,
+   "watergap": {
+    "well_level": {
+     "sign": {
+      "n_sign": 15410,
+      "agree": 0.6559377027903959,
+      "agree_chance": 0.568305932459981,
+      "kappa": 0.2029950766518033,
+      "obs_rising_share": 0.30986372485399094,
+      "model_rising_share": 0.32037637897469173
+     },
+     "spearman": {
+      "n": 15458,
+      "rho": 0.2637671155495164
+     }
+    },
+    "cell_level_min_wells=1": {
+     "all": {
+      "n_cells": 1441,
+      "head": {
+       "sign": {
+        "n_sign": 1424,
+        "agree": 0.5948033707865169,
+        "agree_chance": 0.5255531182931449,
+        "kappa": 0.14595996973199507,
+        "obs_rising_share": 0.35674157303370785,
+        "model_rising_share": 0.41081460674157305
+       },
+       "spearman": {
+        "n": 1430,
+        "rho": 0.21615852126444376,
+        "ci95": [
+         0.16421761513651556,
+         0.2637631773903467
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 1424,
+        "agree": 0.5948033707865169,
+        "agree_chance": 0.5255531182931449,
+        "kappa": 0.14595996973199507,
+        "obs_rising_share": 0.35674157303370785,
+        "model_rising_share": 0.41081460674157305
+       },
+       "spearman": {
+        "n": 1430,
+        "rho": 0.2269298246613859,
+        "ci95": [
+         0.17740789095505982,
+         0.27471948177669003
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 589,
+       "median": 0.13992429662597555,
+       "p10": 0.006251653165795635,
+       "p90": 6.625668849569361
+      }
+     },
+     "eligible": {
+      "n_cells": 441,
+      "head": {
+       "sign": {
+        "n_sign": 429,
+        "agree": 0.5198135198135199,
+        "agree_chance": 0.4821914682054542,
+        "kappa": 0.07265629918781097,
+        "obs_rising_share": 0.36596736596736595,
+        "model_rising_share": 0.5664335664335665
+       },
+       "spearman": {
+        "n": 432,
+        "rho": 0.16730390042579824,
+        "ci95": [
+         0.07395013243445864,
+         0.2627947085107794
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 429,
+        "agree": 0.5198135198135199,
+        "agree_chance": 0.4821914682054542,
+        "kappa": 0.07265629918781097,
+        "obs_rising_share": 0.36596736596736595,
+        "model_rising_share": 0.5664335664335665
+       },
+       "spearman": {
+        "n": 432,
+        "rho": 0.13284732173347213,
+        "ci95": [
+         0.03507851546176504,
+         0.2274541702760956
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 126,
+       "median": 1.1111084454529871,
+       "p10": 0.08601104447877606,
+       "p90": 63.34984496557467
+      }
+     }
+    },
+    "cell_level_min_wells=3": {
+     "all": {
+      "n_cells": 781,
+      "head": {
+       "sign": {
+        "n_sign": 769,
+        "agree": 0.6436931079323797,
+        "agree_chance": 0.5713312173105768,
+        "kappa": 0.16880606553108887,
+        "obs_rising_share": 0.2665799739921977,
+        "model_rising_share": 0.3472041612483745
+       },
+       "spearman": {
+        "n": 772,
+        "rho": 0.28348604779727204,
+        "ci95": [
+         0.21216363458205628,
+         0.3498587342254755
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 769,
+        "agree": 0.6436931079323797,
+        "agree_chance": 0.5713312173105768,
+        "kappa": 0.16880606553108887,
+        "obs_rising_share": 0.2665799739921977,
+        "model_rising_share": 0.3472041612483745
+       },
+       "spearman": {
+        "n": 772,
+        "rho": 0.30246257839524543,
+        "ci95": [
+         0.2345222989124587,
+         0.36533890974160926
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 396,
+       "median": 0.41692782584654836,
+       "p10": 0.011122665700967248,
+       "p90": 9.753485301046908
+      }
+     },
+     "eligible": {
+      "n_cells": 286,
+      "head": {
+       "sign": {
+        "n_sign": 278,
+        "agree": 0.5035971223021583,
+        "agree_chance": 0.4899849904249262,
+        "kappa": 0.026689669169880272,
+        "obs_rising_share": 0.34532374100719426,
+        "model_rising_share": 0.5323741007194245
+       },
+       "spearman": {
+        "n": 279,
+        "rho": 0.21077288548510043,
+        "ci95": [
+         0.09386796329051791,
+         0.32830632016195904
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 278,
+        "agree": 0.5035971223021583,
+        "agree_chance": 0.4899849904249262,
+        "kappa": 0.026689669169880272,
+        "obs_rising_share": 0.34532374100719426,
+        "model_rising_share": 0.5323741007194245
+       },
+       "spearman": {
+        "n": 279,
+        "rho": 0.16903217090367098,
+        "ci95": [
+         0.04937411604230519,
+         0.28511532419015817
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 87,
+       "median": 1.4049968885792323,
+       "p10": 0.1541154908692099,
+       "p90": 74.48998976725119
+      }
+     }
+    }
+   },
+   "cwatm": {
+    "well_level": {
+     "sign": {
+      "n_sign": 19266,
+      "agree": 0.5827364268659815,
+      "agree_chance": 0.5765942434485664,
+      "kappa": 0.01450661291769423,
+      "obs_rising_share": 0.33629191321499013,
+      "model_rising_share": 0.2660645697082944
+     },
+     "spearman": {
+      "n": 19557,
+      "rho": 0.002462311475545567
+     }
+    },
+    "cell_level_min_wells=1": {
+     "all": {
+      "n_cells": 1441,
+      "head": {
+       "sign": {
+        "n_sign": 1378,
+        "agree": 0.52322206095791,
+        "agree_chance": 0.5196115191870594,
+        "kappa": 0.0075158791583442314,
+        "obs_rising_share": 0.35776487663280115,
+        "model_rising_share": 0.4310595065312046
+       },
+       "spearman": {
+        "n": 1441,
+        "rho": 0.022924112349439637,
+        "ci95": [
+         -0.027080312277038044,
+         0.07204237370826533
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 1378,
+        "agree": 0.52322206095791,
+        "agree_chance": 0.5196115191870594,
+        "kappa": 0.0075158791583442314,
+        "obs_rising_share": 0.35776487663280115,
+        "model_rising_share": 0.4310595065312046
+       },
+       "spearman": {
+        "n": 1441,
+        "rho": 0.032435633856894235,
+        "ci95": [
+         -0.019177557219569905,
+         0.0803157675111809
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 506,
+       "median": 0.1339920444924108,
+       "p10": 0.00573169098125037,
+       "p90": 3.9661094145789053
+      }
+     },
+     "eligible": {
+      "n_cells": 441,
+      "head": {
+       "sign": {
+        "n_sign": 429,
+        "agree": 0.49184149184149184,
+        "agree_chance": 0.5052189457783864,
+        "kappa": -0.027037118383483636,
+        "obs_rising_share": 0.3682983682983683,
+        "model_rising_share": 0.4801864801864802
+       },
+       "spearman": {
+        "n": 441,
+        "rho": -0.0764417499599989,
+        "ci95": [
+         -0.16992056132369385,
+         0.01542410230548175
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 429,
+        "agree": 0.49184149184149184,
+        "agree_chance": 0.5052189457783864,
+        "kappa": -0.027037118383483636,
+        "obs_rising_share": 0.3682983682983683,
+        "model_rising_share": 0.4801864801864802
+       },
+       "spearman": {
+        "n": 441,
+        "rho": -0.08433906927817168,
+        "ci95": [
+         -0.1782293993327006,
+         0.008508853622229952
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 138,
+       "median": 1.4041956483330196,
+       "p10": 0.07491471668327866,
+       "p90": 41.98174252831593
+      }
+     }
+    },
+    "cell_level_min_wells=3": {
+     "all": {
+      "n_cells": 781,
+      "head": {
+       "sign": {
+        "n_sign": 754,
+        "agree": 0.5450928381962865,
+        "agree_chance": 0.5438193472127433,
+        "kappa": 0.002791637426449861,
+        "obs_rising_share": 0.27055702917771884,
+        "model_rising_share": 0.40450928381962864
+       },
+       "spearman": {
+        "n": 781,
+        "rho": -0.008400635119023569,
+        "ci95": [
+         -0.08248799185238403,
+         0.06505081711645226
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 754,
+        "agree": 0.5450928381962865,
+        "agree_chance": 0.5438193472127433,
+        "kappa": 0.002791637426449861,
+        "obs_rising_share": 0.27055702917771884,
+        "model_rising_share": 0.40450928381962864
+       },
+       "spearman": {
+        "n": 781,
+        "rho": 0.04259430625603283,
+        "ci95": [
+         -0.026609751990336595,
+         0.11289841826411667
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 328,
+       "median": 0.13988237250702004,
+       "p10": 0.005444665500972339,
+       "p90": 3.8857162319893996
+      }
+     },
+     "eligible": {
+      "n_cells": 286,
+      "head": {
+       "sign": {
+        "n_sign": 279,
+        "agree": 0.46953405017921146,
+        "agree_chance": 0.5114656800400816,
+        "kappa": -0.08583149258441136,
+        "obs_rising_share": 0.34767025089605735,
+        "model_rising_share": 0.46236559139784944
+       },
+       "spearman": {
+        "n": 286,
+        "rho": -0.11558841174119724,
+        "ci95": [
+         -0.22926826543891127,
+         0.007862908241873258
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 279,
+        "agree": 0.46953405017921146,
+        "agree_chance": 0.5114656800400816,
+        "kappa": -0.08583149258441136,
+        "obs_rising_share": 0.34767025089605735,
+        "model_rising_share": 0.46236559139784944
+       },
+       "spearman": {
+        "n": 286,
+        "rho": -0.12512474746052193,
+        "ci95": [
+         -0.2347047244778337,
+         -0.004050140014111842
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 92,
+       "median": 1.2741154712287366,
+       "p10": 0.04896694358723126,
+       "p90": 49.65276555019824
+      }
+     }
+    }
+   }
+  },
+  ">50 m": {
+   "wells": 5411,
+   "median_depth_m": 76.006962,
+   "watergap": {
+    "well_level": {
+     "sign": {
+      "n_sign": 5205,
+      "agree": 0.6726224783861672,
+      "agree_chance": 0.6404527900738317,
+      "kappa": 0.08947277971908443,
+      "obs_rising_share": 0.269164265129683,
+      "model_rising_share": 0.1957732949087416
+     },
+     "spearman": {
+      "n": 5216,
+      "rho": 0.07303274536803482
+     }
+    },
+    "cell_level_min_wells=1": {
+     "all": {
+      "n_cells": 665,
+      "head": {
+       "sign": {
+        "n_sign": 656,
+        "agree": 0.6021341463414634,
+        "agree_chance": 0.5619608863771565,
+        "kappa": 0.0917115817170989,
+        "obs_rising_share": 0.29878048780487804,
+        "model_rising_share": 0.34603658536585363
+       },
+       "spearman": {
+        "n": 656,
+        "rho": 0.1460262712027685,
+        "ci95": [
+         0.06792433773904921,
+         0.22107959823067308
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 656,
+        "agree": 0.6021341463414634,
+        "agree_chance": 0.5619608863771565,
+        "kappa": 0.0917115817170989,
+        "obs_rising_share": 0.29878048780487804,
+        "model_rising_share": 0.34603658536585363
+       },
+       "spearman": {
+        "n": 656,
+        "rho": 0.18090013830724216,
+        "ci95": [
+         0.10416204632960496,
+         0.2567800472326595
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 314,
+       "median": 0.09724997648312284,
+       "p10": 0.002673547758654456,
+       "p90": 5.407043756680717
+      }
+     },
+     "eligible": {
+      "n_cells": 192,
+      "head": {
+       "sign": {
+        "n_sign": 185,
+        "agree": 0.4810810810810811,
+        "agree_chance": 0.49013878743608474,
+        "kappa": -0.017765042979942663,
+        "obs_rising_share": 0.3783783783783784,
+        "model_rising_share": 0.5405405405405406
+       },
+       "spearman": {
+        "n": 185,
+        "rho": -0.044729161138698306,
+        "ci95": [
+         -0.19262851790710114,
+         0.0971976864569551
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 185,
+        "agree": 0.4810810810810811,
+        "agree_chance": 0.49013878743608474,
+        "kappa": -0.017765042979942663,
+        "obs_rising_share": 0.3783783783783784,
+        "model_rising_share": 0.5405405405405406
+       },
+       "spearman": {
+        "n": 185,
+        "rho": -0.06090178537583867,
+        "ci95": [
+         -0.20592846614534804,
+         0.0844867496068598
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 52,
+       "median": 0.7754671087030016,
+       "p10": 0.07779435644863344,
+       "p90": 32.34660066690109
+      }
+     }
+    },
+    "cell_level_min_wells=3": {
+     "all": {
+      "n_cells": 310,
+      "head": {
+       "sign": {
+        "n_sign": 302,
+        "agree": 0.6788079470198676,
+        "agree_chance": 0.6456076487873339,
+        "kappa": 0.09368232163851252,
+        "obs_rising_share": 0.2251655629139073,
+        "model_rising_share": 0.23509933774834438
+       },
+       "spearman": {
+        "n": 302,
+        "rho": 0.21270980601453493,
+        "ci95": [
+         0.11143742994186291,
+         0.31683074239424847
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 302,
+        "agree": 0.6788079470198676,
+        "agree_chance": 0.6456076487873339,
+        "kappa": 0.09368232163851252,
+        "obs_rising_share": 0.2251655629139073,
+        "model_rising_share": 0.23509933774834438
+       },
+       "spearman": {
+        "n": 302,
+        "rho": 0.28036270163706545,
+        "ci95": [
+         0.1730418810297085,
+         0.3788265878579724
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 184,
+       "median": 0.3529909428471802,
+       "p10": 0.004502662478509623,
+       "p90": 7.796531096597972
+      }
+     },
+     "eligible": {
+      "n_cells": 87,
+      "head": {
+       "sign": {
+        "n_sign": 81,
+        "agree": 0.5185185185185185,
+        "agree_chance": 0.5297972869989331,
+        "kappa": -0.023987034035656565,
+        "obs_rising_share": 0.35802469135802467,
+        "model_rising_share": 0.3950617283950617
+       },
+       "spearman": {
+        "n": 81,
+        "rho": 0.01849593495934959,
+        "ci95": [
+         -0.21016617649877403,
+         0.2347085351925163
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 81,
+        "agree": 0.5185185185185185,
+        "agree_chance": 0.5297972869989331,
+        "kappa": -0.023987034035656565,
+        "obs_rising_share": 0.35802469135802467,
+        "model_rising_share": 0.3950617283950617
+       },
+       "spearman": {
+        "n": 81,
+        "rho": -0.020257452574525745,
+        "ci95": [
+         -0.2535250521917926,
+         0.20512727919808946
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 31,
+       "median": 3.5682527923718195,
+       "p10": 0.11355165332096023,
+       "p90": 32.795251634659735
+      }
+     }
+    }
+   },
+   "cwatm": {
+    "well_level": {
+     "sign": {
+      "n_sign": 5108,
+      "agree": 0.5260375880971025,
+      "agree_chance": 0.5680076211314081,
+      "kappa": -0.09715456819915907,
+      "obs_rising_share": 0.2776037588097103,
+      "model_rising_share": 0.3471025841816758
+     },
+     "spearman": {
+      "n": 5411,
+      "rho": -0.0789107114700819
+     }
+    },
+    "cell_level_min_wells=1": {
+     "all": {
+      "n_cells": 665,
+      "head": {
+       "sign": {
+        "n_sign": 620,
+        "agree": 0.5467741935483871,
+        "agree_chance": 0.542528616024974,
+        "kappa": 0.009280531355912763,
+        "obs_rising_share": 0.3032258064516129,
+        "model_rising_share": 0.3919354838709677
+       },
+       "spearman": {
+        "n": 665,
+        "rho": -0.01937808396351764,
+        "ci95": [
+         -0.09583444949157492,
+         0.05979884497369015
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 620,
+        "agree": 0.5467741935483871,
+        "agree_chance": 0.542528616024974,
+        "kappa": 0.009280531355912763,
+        "obs_rising_share": 0.3032258064516129,
+        "model_rising_share": 0.3919354838709677
+       },
+       "spearman": {
+        "n": 665,
+        "rho": 0.04554127454973553,
+        "ci95": [
+         -0.03303180858404858,
+         0.12429129646762316
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 264,
+       "median": 0.04796917825695107,
+       "p10": 0.002915580355605924,
+       "p90": 1.5156251742411924
+      }
+     },
+     "eligible": {
+      "n_cells": 192,
+      "head": {
+       "sign": {
+        "n_sign": 182,
+        "agree": 0.4340659340659341,
+        "agree_chance": 0.4990339330998672,
+        "kappa": -0.1296854284681211,
+        "obs_rising_share": 0.41208791208791207,
+        "model_rising_share": 0.5054945054945055
+       },
+       "spearman": {
+        "n": 192,
+        "rho": -0.18570816389343325,
+        "ci95": [
+         -0.32208086447942247,
+         -0.04756563496928112
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 182,
+        "agree": 0.4340659340659341,
+        "agree_chance": 0.4990339330998672,
+        "kappa": -0.1296854284681211,
+        "obs_rising_share": 0.41208791208791207,
+        "model_rising_share": 0.5054945054945055
+       },
+       "spearman": {
+        "n": 192,
+        "rho": -0.19106112759937643,
+        "ci95": [
+         -0.3305384345680624,
+         -0.04759647698203336
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 47,
+       "median": 0.8768310716181708,
+       "p10": 0.027152391095335363,
+       "p90": 31.638417361718517
+      }
+     }
+    },
+    "cell_level_min_wells=3": {
+     "all": {
+      "n_cells": 310,
+      "head": {
+       "sign": {
+        "n_sign": 291,
+        "agree": 0.563573883161512,
+        "agree_chance": 0.5800592813027716,
+        "kappa": -0.03925648885014494,
+        "obs_rising_share": 0.24398625429553264,
+        "model_rising_share": 0.3436426116838488
+       },
+       "spearman": {
+        "n": 310,
+        "rho": -0.09526796481337126,
+        "ci95": [
+         -0.20612839346396528,
+         0.017839811790548964
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 291,
+        "agree": 0.563573883161512,
+        "agree_chance": 0.5800592813027716,
+        "kappa": -0.03925648885014494,
+        "obs_rising_share": 0.24398625429553264,
+        "model_rising_share": 0.3436426116838488
+       },
+       "spearman": {
+        "n": 310,
+        "rho": 0.024934012230132606,
+        "ci95": [
+         -0.09266607054459153,
+         0.1333884090418134
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 142,
+       "median": 0.03907998763326792,
+       "p10": 0.0027658042851148885,
+       "p90": 0.9426301834841588
+      }
+     },
+     "eligible": {
+      "n_cells": 87,
+      "head": {
+       "sign": {
+        "n_sign": 81,
+        "agree": 0.38271604938271603,
+        "agree_chance": 0.5128791342783112,
+        "kappa": -0.2672090112640801,
+        "obs_rising_share": 0.41975308641975306,
+        "model_rising_share": 0.41975308641975306
+       },
+       "spearman": {
+        "n": 87,
+        "rho": -0.3345926208156613,
+        "ci95": [
+         -0.5305741885413041,
+         -0.12854937714440745
+        ]
+       }
+      },
+      "storage": {
+       "sign": {
+        "n_sign": 81,
+        "agree": 0.38271604938271603,
+        "agree_chance": 0.5128791342783112,
+        "kappa": -0.2672090112640801,
+        "obs_rising_share": 0.41975308641975306,
+        "model_rising_share": 0.41975308641975306
+       },
+       "spearman": {
+        "n": 87,
+        "rho": -0.34429016510886673,
+        "ci95": [
+         -0.5444931907003898,
+         -0.12719308067643187
+        ]
+       }
+      },
+      "ratio_model_head_to_observed_both_declining": {
+       "n": 22,
+       "median": 0.4414544067274536,
+       "p10": 0.007065930664715648,
+       "p90": 68.10411866969174
+      }
+     }
+    }
+   }
+  }
+ },
+ "timing": {
+  "cells": 1994,
+  "cells_eligible": 543,
+  "obs_lowest_in_last_5_years_share": 0.1760280842527583,
+  "watergap": {
+   "lowest": {
+    "n_cells": 1983,
+    "n_cells_eligible": 535,
+    "median_diff": 2.0,
+    "q25": -9.0,
+    "q75": 17.0,
+    "share_within_10yr": 0.4135148764498235,
+    "share_within_10yr_cells_shuffled_mean": 0.3295895108421584,
+    "model_lowest_median_year": 1996.0,
+    "obs_median_year": 1990.0,
+    "n_eligible_share_within_10yr": 0.4411214953271028
+   },
+   "first_low": {
+    "n_cells": 1195,
+    "n_cells_eligible": 340,
+    "median_diff": 0.0,
+    "q25": -5.0,
+    "q75": 6.0,
+    "share_within_10yr": 0.6502092050209205,
+    "share_within_10yr_cells_shuffled_mean": 0.4249405857740586,
+    "model_lowest_median_year": 1984.0,
+    "obs_median_year": 1981.0,
+    "n_eligible_share_within_10yr": 0.6470588235294118
+   }
+  },
+  "cwatm": {
+   "lowest": {
+    "n_cells": 1993,
+    "n_cells_eligible": 542,
+    "median_diff": -1.0,
+    "q25": -16.0,
+    "q75": 13.0,
+    "share_within_10yr": 0.38484696437531357,
+    "share_within_10yr_cells_shuffled_mean": 0.3209172102358254,
+    "model_lowest_median_year": 1991.0,
+    "obs_median_year": 1990.0,
+    "n_eligible_share_within_10yr": 0.3856088560885609
+   },
+   "first_low": {
+    "n_cells": 1045,
+    "n_cells_eligible": 315,
+    "median_diff": 0.0,
+    "q25": -5.0,
+    "q75": 7.0,
+    "share_within_10yr": 0.6669856459330143,
+    "share_within_10yr_cells_shuffled_mean": 0.43799234449760766,
+    "model_lowest_median_year": 1984.0,
+    "obs_median_year": 1981.0,
+    "n_eligible_share_within_10yr": 0.6666666666666666
+   }
+  },
+  "boxes": {
+   "Central Valley": {
+    "cells": 45,
+    "cells_eligible": 41,
+    "obs_lowest_median": 1992.0,
+    "watergap_lowest_median": 1987.0,
+    "watergap_lowest_diff_median": -1.0,
+    "cwatm_lowest_median": 1996.0,
+    "cwatm_lowest_diff_median": -5.0,
+    "obs_first_low_median": 1976.0,
+    "watergap_first_low_median": 1973.0,
+    "watergap_first_low_diff_median": 0.0,
+    "cwatm_first_low_median": 1989.0,
+    "cwatm_first_low_diff_median": 6.0
+   },
+   "High Plains": {
+    "cells": 296,
+    "cells_eligible": 1,
+    "obs_lowest_median": 1997.5,
+    "watergap_lowest_median": 2008.0,
+    "watergap_lowest_diff_median": 2.0,
+    "cwatm_lowest_median": 1991.0,
+    "cwatm_lowest_diff_median": -1.0,
+    "obs_first_low_median": 1980.0,
+    "watergap_first_low_median": 1983.0,
+    "watergap_first_low_diff_median": 0.0,
+    "cwatm_first_low_median": 1985.0,
+    "cwatm_first_low_diff_median": 1.0
+   },
+   "Indo-Gangetic": {
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "North China Plain": {
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Iran Central": {
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Arabian": {
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Bengal Delta": {
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Mexico Valley": {
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Murray-Darling": {
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Mekong delta": {
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Nile Delta": {
+    "cells": 0,
+    "cells_eligible": 0
+   },
+   "Java": {
+    "cells": 0,
+    "cells_eligible": 0
+   }
+  },
+  "nulls": {
+   "cells": 1994,
+   "obs_first_low_years_after_record_start": {
+    "n": 1432,
+    "median": 15.0,
+    "q25": 11.0,
+    "q75": 22.0
+   },
+   "definition": "model sampled only on the observed years of the cell; first new low = first valid year after the first 10 valid years with a value below the minimum of those 10",
+   "watergap": {
+    "actual": {
+     "all": {
+      "lowest": [
+       0.4135148764498235,
+       14.0
+      ],
+      "first_low": [
+       0.6502092050209205,
+       6.0
+      ]
+     },
+     "eligible": {
+      "lowest": [
+       0.4411214953271028,
+       13.0
+      ],
+      "first_low": [
+       0.6470588235294118,
+       5.0
+      ]
+     }
+    },
+    "other_cell_anywhere": {
+     "all": {
+      "lowest": {
+       "within10_mean": 0.3898996990972919,
+       "within10_range95": [
+        0.37108826479438317,
+        0.4117728184553661
+       ],
+       "median_abs_diff_mean": 14.6475,
+       "median_abs_diff_range95": [
+        14.0,
+        16.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.6627683903791473,
+       "within10_range95": [
+        0.6407045355126064,
+        0.6836298316982905
+       ],
+       "median_abs_diff_mean": 6.22,
+       "median_abs_diff_range95": [
+        6.0,
+        7.0
+       ]
+      }
+     },
+     "eligible": {
+      "lowest": {
+       "within10_mean": 0.40418968692449353,
+       "within10_range95": [
+        0.36823204419889505,
+        0.4438305709023941
+       ],
+       "median_abs_diff_mean": 14.08,
+       "median_abs_diff_range95": [
+        12.0,
+        16.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.6638130342729801,
+       "within10_range95": [
+        0.6219327420546933,
+        0.7038423775292174
+       ],
+       "median_abs_diff_mean": 6.145,
+       "median_abs_diff_range95": [
+        5.0,
+        7.0
+       ]
+      }
+     }
+    },
+    "other_cell_same_5deg_box": {
+     "all": {
+      "lowest": {
+       "within10_mean": 0.39768728004022125,
+       "within10_range95": [
+        0.38157365510306684,
+        0.4163021618903972
+       ],
+       "median_abs_diff_mean": 14.48,
+       "median_abs_diff_range95": [
+        14.0,
+        15.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.679807019772586,
+       "within10_range95": [
+        0.6571074838528503,
+        0.6995465897371006
+       ],
+       "median_abs_diff_mean": 5.4725,
+       "median_abs_diff_range95": [
+        5.0,
+        6.0
+       ]
+      }
+     },
+     "eligible": {
+      "lowest": {
+       "within10_mean": 0.4193081180811808,
+       "within10_range95": [
+        0.3856088560885609,
+        0.45202952029520294
+       ],
+       "median_abs_diff_mean": 13.585,
+       "median_abs_diff_range95": [
+        12.0,
+        15.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.6778120992258758,
+       "within10_range95": [
+        0.6401972945337513,
+        0.7210804651823949
+       ],
+       "median_abs_diff_mean": 5.7725,
+       "median_abs_diff_range95": [
+        5.0,
+        7.0
+       ]
+      }
+     }
+    },
+    "time_shuffled_own_series": {
+     "all": {
+      "lowest": {
+       "within10_mean": 0.37955874936964196,
+       "within10_range95": [
+        0.3615229450327786,
+        0.3969112455874937
+       ],
+       "median_abs_diff_mean": 14.675,
+       "median_abs_diff_range95": [
+        14.0,
+        15.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.6565222444812165,
+       "within10_range95": [
+        0.6272627949931457,
+        0.6849254614590417
+       ],
+       "median_abs_diff_mean": 6.505,
+       "median_abs_diff_range95": [
+        6.0,
+        7.0
+       ]
+      }
+     },
+     "eligible": {
+      "lowest": {
+       "within10_mean": 0.3792336448598131,
+       "within10_range95": [
+        0.3383177570093458,
+        0.41126168224299064
+       ],
+       "median_abs_diff_mean": 14.775,
+       "median_abs_diff_range95": [
+        13.0,
+        17.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.6620223859748058,
+       "within10_range95": [
+        0.6093191964285715,
+        0.7138502209595959
+       ],
+       "median_abs_diff_mean": 6.3375,
+       "median_abs_diff_range95": [
+        5.0,
+        8.0
+       ]
+      }
+     }
+    }
+   },
+   "cwatm": {
+    "actual": {
+     "all": {
+      "lowest": [
+       0.38484696437531357,
+       15.0
+      ],
+      "first_low": [
+       0.6669856459330143,
+       6.0
+      ]
+     },
+     "eligible": {
+      "lowest": [
+       0.3856088560885609,
+       15.0
+      ],
+      "first_low": [
+       0.6666666666666666,
+       7.0
+      ]
+     }
+    },
+    "other_cell_anywhere": {
+     "all": {
+      "lowest": {
+       "within10_mean": 0.3831770310932798,
+       "within10_range95": [
+        0.36455616850551653,
+        0.4032472417251755
+       ],
+       "median_abs_diff_mean": 14.965,
+       "median_abs_diff_range95": [
+        14.0,
+        16.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.6573723256625661,
+       "within10_range95": [
+        0.6282336974733598,
+        0.6860531262827929
+       ],
+       "median_abs_diff_mean": 6.5125,
+       "median_abs_diff_range95": [
+        6.0,
+        7.0
+       ]
+      }
+     },
+     "eligible": {
+      "lowest": {
+       "within10_mean": 0.38676795580110496,
+       "within10_range95": [
+        0.3535451197053407,
+        0.43655616942909764
+       ],
+       "median_abs_diff_mean": 14.855,
+       "median_abs_diff_range95": [
+        13.0,
+        16.025000000000006
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.6626449176409417,
+       "within10_range95": [
+        0.6106058530794869,
+        0.7143242548818088
+       ],
+       "median_abs_diff_mean": 6.4725,
+       "median_abs_diff_range95": [
+        5.487500000000001,
+        8.0
+       ]
+      }
+     }
+    },
+    "other_cell_same_5deg_box": {
+     "all": {
+      "lowest": {
+       "within10_mean": 0.39299145299145294,
+       "within10_range95": [
+        0.37252388134741077,
+        0.40876068376068375
+       ],
+       "median_abs_diff_mean": 14.705,
+       "median_abs_diff_range95": [
+        14.0,
+        15.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.653125037579925,
+       "within10_range95": [
+        0.6280140186915888,
+        0.6792434279293404
+       ],
+       "median_abs_diff_mean": 6.335,
+       "median_abs_diff_range95": [
+        6.0,
+        7.0
+       ]
+      }
+     },
+     "eligible": {
+      "lowest": {
+       "within10_mean": 0.4034778597785978,
+       "within10_range95": [
+        0.3726476014760148,
+        0.43726937269372695
+       ],
+       "median_abs_diff_mean": 14.46,
+       "median_abs_diff_range95": [
+        13.0,
+        16.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.648234154598595,
+       "within10_range95": [
+        0.6043292595255212,
+        0.6930494866167654
+       ],
+       "median_abs_diff_mean": 6.5625,
+       "median_abs_diff_range95": [
+        6.0,
+        7.0
+       ]
+      }
+     }
+    },
+    "time_shuffled_own_series": {
+     "all": {
+      "lowest": {
+       "within10_mean": 0.3749774209734069,
+       "within10_range95": [
+        0.3567486201705971,
+        0.39439287506271953
+       ],
+       "median_abs_diff_mean": 14.94,
+       "median_abs_diff_range95": [
+        14.0,
+        16.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.6576926060924548,
+       "within10_range95": [
+        0.6358357512192919,
+        0.6808085412667947
+       ],
+       "median_abs_diff_mean": 6.515,
+       "median_abs_diff_range95": [
+        6.0,
+        7.0
+       ]
+      }
+     },
+     "eligible": {
+      "lowest": {
+       "within10_mean": 0.3751014760147601,
+       "within10_range95": [
+        0.33574723247232474,
+        0.4225092250922509
+       ],
+       "median_abs_diff_mean": 15.1225,
+       "median_abs_diff_range95": [
+        13.5,
+        17.0
+       ]
+      },
+      "first_low": {
+       "within10_mean": 0.6602667453548985,
+       "within10_range95": [
+        0.6153061224489796,
+        0.7058965844402277
+       ],
+       "median_abs_diff_mean": 6.335,
+       "median_abs_diff_range95": [
+        5.0,
+        7.025000000000006
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "cells_csv_rows": 2816,
+ "runtime_s": 247
+}

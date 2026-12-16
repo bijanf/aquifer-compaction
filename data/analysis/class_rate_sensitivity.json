@@ -1,0 +1,666 @@
+{
+ "seed": 2024,
+ "published_total_km3_yr": 18.0876,
+ "reconstructed_published_total_km3_yr": 18.087587626830196,
+ "class_weights": {
+  "weights_lower_km2": [
+   1177870.3949774932,
+   6413.2422370066015,
+   2084.900419252415
+  ],
+  "weights_upper_km2": [
+   174865.1737789205,
+   933943.5491551176,
+   77559.81469971423
+  ],
+  "weights_central_km2": [
+   676367.7843782068,
+   470178.39569606207,
+   39822.357559483324
+  ],
+  "stored_central_total_km3_yr": 18.0875876268302,
+  "max_rate_residual_m_per_yr": 4.163336342344337e-17,
+  "loss_pixels_outside_recomputed_predictor_domain": 109960,
+  "domain_pixels": 1071372,
+  "pixel_counts_by_class_set": {
+   "low_lt1..low_lt1": 188065,
+   "low_lt1..mid_1to5": 809780,
+   "low_lt1..high_gt5": 65199,
+   "mid_1to5..mid_1to5": 2265,
+   "mid_1to5..high_gt5": 3970,
+   "high_gt5..high_gt5": 2093
+  }
+ },
+ "units_and_conversions": {
+  "california_2km": "cm/yr, positive = subsidence, negative = uplift; equals -30.48 x block mean of the native raster, which is in feet/yr with negative = subsidence",
+  "california_conversion_check": {
+   "n_compared": 30164,
+   "slope_cm_per_native_unit": -30.47999953585717,
+   "intercept": -2.1970801602936317e-11,
+   "correlation": -1.0
+  },
+  "iran_native_metadata_units": "cm/year",
+  "iran_conversion_check": {
+   "n_blocks": 295,
+   "ratio_native_over_2km_median": 9.998728669559272,
+   "ratio_min": 9.216902137236659,
+   "ratio_max": 10.775541341910285
+  },
+  "iran_note": "the stored 2 km raster is one tenth of the native block mean; the native raster is tagged cm/year and peaks at 37, so the 2 km raster is multiplied by 10 for the primary results",
+  "coachella_2km": "cm/yr, positive = subsidence, values below zero set to zero in preprocessing (cumulative vertical displacement in mm, 1995-2017, divided by 22 yr and 10)"
+ },
+ "value_ranges": {
+  "california_2km": [
+   -16.263166427612305,
+   24.89589500427246,
+   30164
+  ],
+  "iran_2km": [
+   0.0,
+   26.133122444152832,
+   20865
+  ],
+  "coachella_2km": [
+   0.0,
+   1.4261515140533447,
+   202
+  ],
+  "iran_2km_as_stored": [
+   0.0,
+   2.613312244415283,
+   20865
+  ],
+  "california_native": [
+   -17.541741771698,
+   36.45622315406799,
+   411348
+  ],
+  "iran_native": [
+   0.0,
+   37.0,
+   7842872
+  ]
+ },
+ "class_statistics_cm_per_yr": {
+  "regions": {
+   "california_2km": {
+    "low_lt1": {
+     "n": 27060,
+     "mean": -0.22859130583504972,
+     "median": -0.13239725679159164,
+     "p05": -1.1314030587673187,
+     "p25": -0.4271809756755829,
+     "p50": -0.13239725679159164,
+     "p75": 0.1679205186665058,
+     "p95": 0.6078860163688659,
+     "mean_clipped_at_zero": 0.11775217133305557,
+     "n_negative": 16687
+    },
+    "mid_1to5": {
+     "n": 2259,
+     "mean": 2.5115550362784127,
+     "median": 2.285409450531006,
+     "p05": 1.0643699765205383,
+     "p25": 1.448310911655426,
+     "p50": 2.285409450531006,
+     "p75": 3.4424307346343994,
+     "p95": 4.614431619644165
+    },
+    "high_gt5": {
+     "n": 845,
+     "mean": 7.910408531843558,
+     "median": 7.116026401519775,
+     "p05": 5.151474475860596,
+     "p25": 5.996226787567139,
+     "p50": 7.116026401519775,
+     "p75": 8.719137191772461,
+     "p95": 13.68441638946533
+    }
+   },
+   "iran_2km": {
+    "low_lt1": {
+     "n": 9828,
+     "mean": 0.6545277839193094,
+     "median": 0.7035338133573532,
+     "p05": 0.18912450782954693,
+     "p25": 0.5058644618839025,
+     "p50": 0.7035338133573532,
+     "p75": 0.8393713273108006,
+     "p95": 0.9604901373386383,
+     "mean_clipped_at_zero": 0.6545277839193094,
+     "n_negative": 0
+    },
+    "mid_1to5": {
+     "n": 8467,
+     "mean": 2.241933437318817,
+     "median": 1.849316656589508,
+     "p05": 1.0390182137489319,
+     "p25": 1.276499629020691,
+     "p50": 1.849316656589508,
+     "p75": 3.026406317949295,
+     "p95": 4.5302504897117615
+    },
+    "high_gt5": {
+     "n": 2570,
+     "mean": 8.498896699935083,
+     "median": 7.459233105182648,
+     "p05": 5.164197564125061,
+     "p25": 5.946582555770874,
+     "p50": 7.459233105182648,
+     "p75": 10.162399709224701,
+     "p95": 14.903631210327145
+    }
+   },
+   "coachella_2km": {
+    "low_lt1": {
+     "n": 198,
+     "mean": 0.1528043486089484,
+     "median": 0.10986660420894623,
+     "p05": 0.0,
+     "p25": 0.019770861603319645,
+     "p50": 0.10986660420894623,
+     "p75": 0.19956019893288612,
+     "p95": 0.5167289227247235,
+     "mean_clipped_at_zero": 0.1528043486089484,
+     "n_negative": 0
+    },
+    "mid_1to5": {
+     "n": 4,
+     "mean": 1.1756874322891235,
+     "median": 1.1307050585746765,
+     "p05": 1.0176862001419067,
+     "p25": 1.0276786088943481,
+     "p50": 1.1307050585746765,
+     "p75": 1.278713881969452,
+     "p95": 1.396663987636566
+    },
+    "high_gt5": {
+     "n": 0
+    }
+   }
+  },
+  "additional": {
+   "iran_2km_as_stored": {
+    "low_lt1": {
+     "n": 20186,
+     "mean": 0.19015031711650132,
+     "median": 0.10237797722220421,
+     "p05": 0.03022646065801382,
+     "p25": 0.07113932818174362,
+     "p50": 0.10237797722220421,
+     "p75": 0.23692690208554268,
+     "p95": 0.6384767293930054,
+     "mean_clipped_at_zero": 0.19015031711650132,
+     "n_negative": 0
+    },
+    "mid_1to5": {
+     "n": 679,
+     "mean": 1.3068587599165837,
+     "median": 1.2371799945831299,
+     "p05": 1.0155530214309691,
+     "p25": 1.1057317852973938,
+     "p50": 1.2371799945831299,
+     "p75": 1.422012984752655,
+     "p95": 1.911817514896393
+    },
+    "high_gt5": {
+     "n": 0
+    }
+   },
+   "california_native": {
+    "low_lt1": {
+     "n": 365581,
+     "mean": -0.2953742068130508,
+     "median": -0.15328936647623778,
+     "p05": -1.374929361641407,
+     "p25": -0.4684441651403904,
+     "p50": -0.15328936647623778,
+     "p75": 0.16356095630675554,
+     "p95": 0.6191371835768222,
+     "mean_clipped_at_zero": 0.11797296900939745,
+     "n_negative": 229415
+    },
+    "mid_1to5": {
+     "n": 32278,
+     "mean": 2.4558027950087493,
+     "median": 2.2001938730478288,
+     "p05": 1.0709761838167906,
+     "p25": 1.4556708790361883,
+     "p50": 2.2001938730478288,
+     "p75": 3.3206856402754785,
+     "p95": 4.599773059487343
+    },
+    "high_gt5": {
+     "n": 13489,
+     "mean": 8.694558515606326,
+     "median": 7.185901769399643,
+     "p05": 5.173027085781097,
+     "p25": 5.981641609668732,
+     "p50": 7.185901769399643,
+     "p75": 9.393196635246277,
+     "p95": 18.558459872245784
+    }
+   },
+   "iran_native": {
+    "low_lt1": {
+     "n": 1968617,
+     "mean": 0.582730262945257,
+     "median": 0.6000000238418579,
+     "p05": 0.10000000149011612,
+     "p25": 0.4000000059604645,
+     "p50": 0.6000000238418579,
+     "p75": 0.800000011920929,
+     "p95": 0.8999999761581421,
+     "mean_clipped_at_zero": 0.582730262945257,
+     "n_negative": 0
+    },
+    "mid_1to5": {
+     "n": 4370610,
+     "mean": 2.3276150699265252,
+     "median": 2.0,
+     "p05": 1.0,
+     "p25": 1.2999999523162842,
+     "p50": 2.0,
+     "p75": 3.200000047683716,
+     "p95": 4.599999904632568
+    },
+    "high_gt5": {
+     "n": 1503645,
+     "mean": 8.71818275033251,
+     "median": 7.599999904632568,
+     "p05": 5.199999809265137,
+     "p25": 6.099999904632568,
+     "p50": 7.599999904632568,
+     "p75": 10.399999618530273,
+     "p95": 15.5
+    }
+   }
+  },
+  "pooled_pixel_weighted": {
+   "low_lt1": {
+    "n": 37086,
+    "mean": 0.007476502871355762,
+    "median": 0.07253694906830788,
+    "p05": -0.9501387476921082,
+    "p25": -0.30694209039211273,
+    "p50": 0.07253694906830788,
+    "p75": 0.5204868726432323,
+    "p95": 0.8877850510179996,
+    "mean_clipped_at_zero": 0.26018788970652074,
+    "n_negative": 16687
+   },
+   "mid_1to5": {
+    "n": 10730,
+    "mean": 2.298299719521017,
+    "median": 1.9356853365898132,
+    "p05": 1.0414066649973392,
+    "p25": 1.3040895611047745,
+    "p50": 1.9356853365898132,
+    "p75": 3.133684918284416,
+    "p95": 4.549763023853302
+   },
+   "high_gt5": {
+    "n": 3415,
+    "mean": 8.353282497288717,
+    "median": 7.3459988832473755,
+    "p05": 5.162266135215759,
+    "p25": 5.9628841280937195,
+    "p50": 7.3459988832473755,
+    "p75": 9.867124497890472,
+    "p95": 14.743133544921873
+   }
+  },
+  "pooled_region_equal_weighted": {
+   "low_lt1": {
+    "mean": 0.19291360889773604,
+    "median": 0.22700105359156927,
+    "n_regions": 3
+   },
+   "mid_1to5": {
+    "mean": 1.9763919686287845,
+    "median": 1.7551437218983967,
+    "n_regions": 3
+   },
+   "high_gt5": {
+    "mean": 8.20465261588932,
+    "median": 7.2876297533512115,
+    "n_regions": 2
+   }
+  }
+ },
+ "sensitivity": {
+  "published": {
+   "rates_cm_per_yr": [
+    0.0,
+    3.0,
+    10.0
+   ],
+   "total_central_km3_yr": 18.087587626830196,
+   "ratio_to_published": 0.9999993159308144,
+   "total_lower_km3_yr": 0.40088730903543957,
+   "total_upper_km3_yr": 35.77428794462496
+  },
+  "class_lower_bounds": {
+   "rates_cm_per_yr": [
+    0.0,
+    1.0,
+    5.0
+   ],
+   "total_central_km3_yr": 6.692901834934787,
+   "ratio_to_published": 0.3700270812564844,
+   "total_lower_km3_yr": 0.16837744333268675,
+   "total_upper_km3_yr": 13.217426226536888
+  },
+  "published_low_at_interval_midpoint": {
+   "rates_cm_per_yr": [
+    0.5,
+    3.0,
+    10.0
+   ],
+   "total_central_km3_yr": 21.46942654872123,
+   "ratio_to_published": 1.1869693352750632,
+   "total_lower_km3_yr": 6.290239283922905,
+   "total_upper_km3_yr": 36.64861381351956
+  },
+  "interval_midpoints_open_class_7.5": {
+   "rates_cm_per_yr": [
+    0.0,
+    3.0,
+    7.5
+   ],
+   "total_central_km3_yr": 17.09202868784311,
+   "ratio_to_published": 0.9449583520114948,
+   "total_lower_km3_yr": 0.34876479855412923,
+   "total_upper_km3_yr": 33.8352925771321
+  },
+  "interval_midpoints_open_class_15": {
+   "rates_cm_per_yr": [
+    0.0,
+    3.0,
+    15.0
+   ],
+   "total_central_km3_yr": 20.07870550480436,
+   "ratio_to_published": 1.1100812437694534,
+   "total_lower_km3_yr": 0.5051323299980603,
+   "total_upper_km3_yr": 39.65227867961067
+  },
+  "observed_means_pooled_pixel_weighted": {
+   "rates_cm_per_yr": [
+    0.26018788970652074,
+    2.298299719521017,
+    8.353282497288717
+   ],
+   "total_central_km3_yr": 15.892409838383472,
+   "ratio_to_published": 0.8786356309506774,
+   "total_lower_km3_yr": 3.386229274322438,
+   "total_upper_km3_yr": 28.39859040244451
+  },
+  "observed_means_pooled_pixel_weighted_low_zero": {
+   "rates_cm_per_yr": [
+    0.0,
+    2.298299719521017,
+    8.353282497288717
+   ],
+   "total_central_km3_yr": 14.132582773555065,
+   "ratio_to_published": 0.7813409614075425,
+   "total_lower_km3_yr": 0.3215531501526372,
+   "total_upper_km3_yr": 27.943612396957494
+  },
+  "observed_means_pooled_region_equal": {
+   "rates_cm_per_yr": [
+    0.3083614346204378,
+    1.9763919686287845,
+    8.20465261588932
+   ],
+   "total_central_km3_yr": 14.645511555196691,
+   "ratio_to_published": 0.8096989957316998,
+   "total_lower_km3_yr": 3.9299076892098035,
+   "total_upper_km3_yr": 25.361115421183584
+  },
+  "observed_medians_pooled_pixel_weighted": {
+   "rates_cm_per_yr": [
+    0.0,
+    1.9356853365898132,
+    7.3459988832473755
+   ],
+   "total_central_km3_yr": 12.026524202904325,
+   "ratio_to_published": 0.6649043655821848,
+   "total_lower_km3_yr": 0.27729695109682356,
+   "total_upper_km3_yr": 23.77575145471183
+  },
+  "observed_medians_pooled_region_equal": {
+   "rates_cm_per_yr": [
+    0.0,
+    1.7551437218983967,
+    7.2876297533512115
+   ],
+   "total_central_km3_yr": 11.154412571772847,
+   "ratio_to_published": 0.6166883705838723,
+   "total_lower_km3_yr": 0.2645014417741408,
+   "total_upper_km3_yr": 22.044323701771557
+  },
+  "observed_means_california_2km": {
+   "rates_cm_per_yr": [
+    0.11775217133305557,
+    2.5115550362784127,
+    7.910408531843558
+   ],
+   "total_central_km3_yr": 15.755338098866728,
+   "ratio_to_published": 0.8710574149620033,
+   "total_lower_km3_yr": 1.712964214612495,
+   "total_upper_km3_yr": 29.797711983120962
+  },
+  "observed_means_iran_2km": {
+   "rates_cm_per_yr": [
+    0.6545277839193094,
+    2.241933437318817,
+    8.498896699935083
+   ],
+   "total_central_km3_yr": 18.352562770853282,
+   "ratio_to_published": 1.014648862803981,
+   "total_lower_km3_yr": 8.030463148744285,
+   "total_upper_km3_yr": 28.674662392962283
+  },
+  "observed_means_coachella_2km": {
+   "rates_cm_per_yr": [
+    0.1528043486089484,
+    1.1756874322891235,
+    null
+   ],
+   "note": "a class has no pixels in this region; total not defined"
+  }
+ },
+ "sensitivity_iran_as_stored": {
+  "published": {
+   "rates_cm_per_yr": [
+    0.0,
+    3.0,
+    10.0
+   ],
+   "total_central_km3_yr": 18.087587626830196,
+   "ratio_to_published": 0.9999993159308144,
+   "total_lower_km3_yr": 0.40088730903543957,
+   "total_upper_km3_yr": 35.77428794462496
+  },
+  "class_lower_bounds": {
+   "rates_cm_per_yr": [
+    0.0,
+    1.0,
+    5.0
+   ],
+   "total_central_km3_yr": 6.692901834934787,
+   "ratio_to_published": 0.3700270812564844,
+   "total_lower_km3_yr": 0.16837744333268675,
+   "total_upper_km3_yr": 13.217426226536888
+  },
+  "published_low_at_interval_midpoint": {
+   "rates_cm_per_yr": [
+    0.5,
+    3.0,
+    10.0
+   ],
+   "total_central_km3_yr": 21.46942654872123,
+   "ratio_to_published": 1.1869693352750632,
+   "total_lower_km3_yr": 6.290239283922905,
+   "total_upper_km3_yr": 36.64861381351956
+  },
+  "interval_midpoints_open_class_7.5": {
+   "rates_cm_per_yr": [
+    0.0,
+    3.0,
+    7.5
+   ],
+   "total_central_km3_yr": 17.09202868784311,
+   "ratio_to_published": 0.9449583520114948,
+   "total_lower_km3_yr": 0.34876479855412923,
+   "total_upper_km3_yr": 33.8352925771321
+  },
+  "interval_midpoints_open_class_15": {
+   "rates_cm_per_yr": [
+    0.0,
+    3.0,
+    15.0
+   ],
+   "total_central_km3_yr": 20.07870550480436,
+   "ratio_to_published": 1.1100812437694534,
+   "total_lower_km3_yr": 0.5051323299980603,
+   "total_upper_km3_yr": 39.65227867961067
+  },
+  "observed_means_pooled_pixel_weighted": {
+   "rates_cm_per_yr": [
+    0.14870169712947373,
+    2.231700433264939,
+    7.910408531843558
+   ],
+   "total_central_km3_yr": 14.648854838041188,
+   "ratio_to_published": 0.8098838341206788,
+   "total_lower_km3_yr": 2.0595617627517595,
+   "total_upper_km3_yr": 27.238147913330618
+  },
+  "observed_means_pooled_pixel_weighted_low_zero": {
+   "rates_cm_per_yr": [
+    0.0,
+    2.231700433264939,
+    7.910408531843558
+   ],
+   "total_central_km3_yr": 13.643084463833775,
+   "ratio_to_published": 0.7542783157430382,
+   "total_lower_km3_yr": 0.30804849543459156,
+   "total_upper_km3_yr": 26.97812043223296
+  },
+  "observed_means_pooled_region_equal": {
+   "rates_cm_per_yr": [
+    0.15356894568616844,
+    1.6647004094947067,
+    7.910408531843558
+   ],
+   "total_central_km3_yr": 12.015863723905113,
+   "ratio_to_published": 0.6643149850674005,
+   "total_lower_km3_yr": 2.080528557542766,
+   "total_upper_km3_yr": 21.951198890267463
+  },
+  "observed_medians_pooled_pixel_weighted": {
+   "rates_cm_per_yr": [
+    0.0,
+    1.8230604529380798,
+    7.116026401519775
+   ],
+   "total_central_km3_yr": 11.405405867834066,
+   "ratio_to_published": 0.6305649100949859,
+   "total_lower_km3_yr": 0.2652793472533871,
+   "total_upper_km3_yr": 22.54553238841475
+  },
+  "observed_medians_pooled_region_equal": {
+   "rates_cm_per_yr": [
+    0.0,
+    1.5510981678962708,
+    7.116026401519775
+   ],
+   "total_central_km3_yr": 10.126697959126137,
+   "ratio_to_published": 0.559869632185925,
+   "total_lower_km3_yr": 0.24783774712035753,
+   "total_upper_km3_yr": 20.005558171131916
+  },
+  "observed_means_california_2km": {
+   "rates_cm_per_yr": [
+    0.11775217133305557,
+    2.5115550362784127,
+    7.910408531843558
+   ],
+   "total_central_km3_yr": 15.755338098866728,
+   "ratio_to_published": 0.8710574149620033,
+   "total_lower_km3_yr": 1.712964214612495,
+   "total_upper_km3_yr": 29.797711983120962
+  },
+  "observed_means_iran_2km": {
+   "rates_cm_per_yr": [
+    0.19015031711650132,
+    1.3068587599165837,
+    null
+   ],
+   "note": "a class has no pixels in this region; total not defined"
+  },
+  "observed_means_coachella_2km": {
+   "rates_cm_per_yr": [
+    0.1528043486089484,
+    1.1756874322891235,
+    null
+   ],
+   "note": "a class has no pixels in this region; total not defined"
+  }
+ },
+ "class_statistics_iran_as_stored_pool": {
+  "pooled_pixel_weighted": {
+   "low_lt1": {
+    "n": 47444,
+    "mean": -0.04883760166845497,
+    "median": 0.07268209755420685,
+    "p05": -0.8317204684019088,
+    "p25": -0.1971101313829422,
+    "p50": 0.07268209755420685,
+    "p75": 0.20244169980287552,
+    "p95": 0.6212908565998077,
+    "mean_clipped_at_zero": 0.14870169712947373,
+    "n_negative": 16687
+   },
+   "mid_1to5": {
+    "n": 2942,
+    "mean": 2.231700433264939,
+    "median": 1.8230604529380798,
+    "p05": 1.0401065707206727,
+    "p25": 1.263535737991333,
+    "p50": 1.8230604529380798,
+    "p75": 3.068436563014984,
+    "p95": 4.497544574737549
+   },
+   "high_gt5": {
+    "n": 845,
+    "mean": 7.910408531843558,
+    "median": 7.116026401519775,
+    "p05": 5.151474475860596,
+    "p25": 5.996226787567139,
+    "p50": 7.116026401519775,
+    "p75": 8.719137191772461,
+    "p95": 13.68441638946533
+   }
+  },
+  "pooled_region_equal_weighted": {
+   "low_lt1": {
+    "mean": 0.03812111996346667,
+    "median": 0.026615774879852932,
+    "n_regions": 3
+   },
+   "mid_1to5": {
+    "mean": 1.6647004094947067,
+    "median": 1.5510981678962708,
+    "n_regions": 3
+   },
+   "high_gt5": {
+    "mean": 7.910408531843558,
+    "median": 7.116026401519775,
+    "n_regions": 1
+   }
+  }
+ },
+ "runtime_seconds": 47.601272106170654
+}
