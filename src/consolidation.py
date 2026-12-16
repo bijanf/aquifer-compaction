@@ -1,6 +1,7 @@
 """Lumped 1D Terzaghi aquitard consolidation with Riley drainage delay. Physical model
 (per 2 km grid cell, vectorised over cells):
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -12,12 +13,12 @@ import numpy as np
 # Sskv and Sske span ~3 orders of magnitude between sand- and clay-dominated
 # aquitards.  Log-interpolate on clay fraction and scale up under confining
 # pressure where the inelastic regime is active.
-SSKV_SAND = 2.0e-5   # inelastic specific storage, sand-dominated   [1/m]
-SSKV_CLAY = 3.0e-3   # inelastic specific storage, clay-dominated   [1/m]
-SSKE_SAND = 5.0e-6   # elastic specific storage,   sand-dominated   [1/m]
-SSKE_CLAY = 1.0e-4   # elastic specific storage,   clay-dominated   [1/m]
+SSKV_SAND = 2.0e-5  # inelastic specific storage, sand-dominated   [1/m]
+SSKV_CLAY = 3.0e-3  # inelastic specific storage, clay-dominated   [1/m]
+SSKE_SAND = 5.0e-6  # elastic specific storage,   sand-dominated   [1/m]
+SSKE_CLAY = 1.0e-4  # elastic specific storage,   clay-dominated   [1/m]
 
-CONFINING_FACTOR = 1.5   # multiplier on Sskv where confining-layer flag = 1
+CONFINING_FACTOR = 1.5  # multiplier on Sskv where confining-layer flag = 1
 
 # Default vertical hydraulic conductivity for aquitard clay (Freeze & Cherry
 # 1979, Table 2.2: clay ~ 1e-11 to 1e-8 m/s; midpoint ~ 1e-9).
@@ -111,16 +112,17 @@ class ConsolidationState:
     All arrays share the same shape; typically 1-D (cell index) or 2-D
     (lat, lon).  Units: metres for head and compaction.
     """
-    h_eff: np.ndarray          # effective mid-aquitard head (m)
-    h_pc: np.ndarray           # preconsolidation head = monotone min of h_eff (m)
-    delta_inel: np.ndarray     # cumulative inelastic compaction (m)  [>= 0, monotone]
-    delta_elas: np.ndarray     # cumulative elastic compaction  (m)  [signed]
+
+    h_eff: np.ndarray  # effective mid-aquitard head (m)
+    h_pc: np.ndarray  # preconsolidation head = monotone min of h_eff (m)
+    delta_inel: np.ndarray  # cumulative inelastic compaction (m)  [>= 0, monotone]
+    delta_elas: np.ndarray  # cumulative elastic compaction  (m)  [signed]
 
 
 class StepResult(NamedTuple):
     state: ConsolidationState
-    d_delta_inel: np.ndarray   # inelastic compaction increment this step (m) [>= 0]
-    d_delta_elas: np.ndarray   # elastic compaction increment this step  (m) [signed]
+    d_delta_inel: np.ndarray  # inelastic compaction increment this step (m) [>= 0]
+    d_delta_elas: np.ndarray  # elastic compaction increment this step  (m) [signed]
 
 
 def step_compaction(
@@ -158,9 +160,7 @@ def step_compaction(
 
     # Amount of head drop that occurs below both (prior h_eff) AND h_pc.
     # This is the only regime in which inelastic (permanent) compaction accrues.
-    inelastic_drop = np.maximum(
-        0.0, np.minimum(state.h_eff, state.h_pc) - h_eff_new
-    )
+    inelastic_drop = np.maximum(0.0, np.minimum(state.h_eff, state.h_pc) - h_eff_new)
     elastic_drop = (state.h_eff - h_eff_new) - inelastic_drop  # signed
 
     d_delta_inel = (Sskv * b * inelastic_drop).astype(np.float64)
@@ -231,8 +231,16 @@ def simulate(
     Sske = np.broadcast_to(np.asarray(Sske, dtype=np.float64), cell_shape).copy()
     tau = np.broadcast_to(np.asarray(tau_b_yr, dtype=np.float64), cell_shape).copy()
 
-    h_pc0 = h[0].copy() if h_pc0 is None else np.broadcast_to(h_pc0, cell_shape).astype(np.float64).copy()
-    h_eff0 = h[0].copy() if h_eff0 is None else np.broadcast_to(h_eff0, cell_shape).astype(np.float64).copy()
+    h_pc0 = (
+        h[0].copy()
+        if h_pc0 is None
+        else np.broadcast_to(h_pc0, cell_shape).astype(np.float64).copy()
+    )
+    h_eff0 = (
+        h[0].copy()
+        if h_eff0 is None
+        else np.broadcast_to(h_eff0, cell_shape).astype(np.float64).copy()
+    )
 
     state = ConsolidationState(
         h_eff=h_eff0,

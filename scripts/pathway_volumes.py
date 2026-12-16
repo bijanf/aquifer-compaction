@@ -1,6 +1,7 @@
 """Pumping-pathway volumes per hydrological model (business-as-usual total, cumulative, avoided
 volume and share for each pathway and response time), per-climate-model range, and a main-effect
 variance partition. Input: stored pathway summary (--pathways). Output: pathway_volumes.json."""
+
 from __future__ import annotations
 
 import argparse
@@ -36,8 +37,10 @@ def main() -> None:
     args = ap.parse_args()
     data = json.loads(args.pathways.read_text())
     models = ["watergap", "cwatm"]
-    res = {"calibration": "absolute volumes use alpha_pathway = 17 km3/yr divided by the ensemble-mean raw "
-                          "BAU loss of 2015 (not the hindcast calibration factor)"}
+    res = {
+        "calibration": "absolute volumes use alpha_pathway = 17 km3/yr divided by the ensemble-mean raw "
+        "BAU loss of 2015 (not the hindcast calibration factor)"
+    }
     for m in models:
         p = data[m]["pathways"]
         bau = p["bau_cum_2025_2100_km3"]
@@ -48,13 +51,20 @@ def main() -> None:
                 d = p[f"tau{tau}"][key]
                 per = [100.0 - x for x in d["per_gcm_remaining_pct"]]
                 rows[str(tau)] = dict(
-                    cum_km3=d["cum_km3"], avoided_km3=bau - d["cum_km3"],
-                    avoided_share_pct=d["avoided_pct"], remaining_share_pct=d["remaining_pct"],
-                    per_gcm_avoided_pct=per, per_gcm_avoided_min=min(per), per_gcm_avoided_max=max(per))
+                    cum_km3=d["cum_km3"],
+                    avoided_km3=bau - d["cum_km3"],
+                    avoided_share_pct=d["avoided_pct"],
+                    remaining_share_pct=d["remaining_pct"],
+                    per_gcm_avoided_pct=per,
+                    per_gcm_avoided_min=min(per),
+                    per_gcm_avoided_max=max(per),
+                )
             res[m]["tables"][label] = rows
     cube = {}
-    for label, key, field in (("fast_2pct_avoided_share", "fast", "avoided"),
-                              ("halt_remaining_share", "halt", "remaining")):
+    for label, key, field in (
+        ("fast_2pct_avoided_share", "fast", "avoided"),
+        ("halt_remaining_share", "halt", "remaining"),
+    ):
         arr = np.zeros((2, 5, len(TAUS)))
         for i, m in enumerate(models):
             for k, tau in enumerate(TAUS):
@@ -63,10 +73,13 @@ def main() -> None:
                 arr[i, :, k] = (100.0 - rem) if field == "avoided" else rem
         cube[label] = main_effects(arr)
     res["variance_partition"] = dict(
-        method=("Full factorial of 2 hydrological models x 5 climate models x 5 response times (per-climate-model "
-                "percentages); each main effect is n_cells/n_levels times the sum of squared deviations of level "
-                "means from the grand mean, divided by the total sum of squares."),
-        results=cube)
+        method=(
+            "Full factorial of 2 hydrological models x 5 climate models x 5 response times (per-climate-model "
+            "percentages); each main effect is n_cells/n_levels times the sum of squared deviations of level "
+            "means from the grand mean, divided by the total sum of squares."
+        ),
+        results=cube,
+    )
     c.write_json(args.out / "pathway_volumes.json", res)
 
 

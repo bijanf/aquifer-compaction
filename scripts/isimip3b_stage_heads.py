@@ -5,10 +5,10 @@ groundwstor is in kg m-2 (mm of water column).
 Output: $MR_GWASSER_DATA/isimip3b/heads/<gcm>/{historical,ssp126,ssp370,ssp585}_groundwstor_yearly.nc
 Usage: python scripts/isimip3b_stage_heads.py [<GCM> <SSP> | --probe | --status]
 """
+
 from __future__ import annotations
 
 import os
-
 import shlex
 import subprocess
 import sys
@@ -20,22 +20,18 @@ import xarray as xr
 ISIMIP_ROOT = os.environ.get("ISIMIP_ROOT", "ISIMIP3b")
 REMOTE_HOST = os.environ.get("REMOTE_HOST", "remote")
 
-CLUSTER_BASE = (
-    ISIMIP_ROOT + "/OutputData/water_global/WaterGAP2-2e"
-)
+CLUSTER_BASE = ISIMIP_ROOT + "/OutputData/water_global/WaterGAP2-2e"
 CLUSTER_TMP = "/tmp/isimip3b_heads"
-CACHE_ROOT = (
-    Path(os.environ.get("MR_GWASSER_DATA", "./data")) / "isimip3b" / "heads"
-)
+CACHE_ROOT = Path(os.environ.get("MR_GWASSER_DATA", "./data")) / "isimip3b" / "heads"
 
 VAR = "groundwstor"
-SOC_HIST = "histsoc"                     # real 20C pumping for realistic h_pc
-SOC_FUTURE = "2015soc-from-histsoc"      # CONTINUOUS from histsoc at 2014->2015;
-                                         # holds socio-economic forcing at 2015 levels
-                                         # for the future branch.  Avoids the
-                                         # histsoc->2015soc-restart discontinuity
-                                         # (20-ish kg/m2 jump in aquitard cells)
-                                         # that showed up in the first projection run.
+SOC_HIST = "histsoc"  # real 20C pumping for realistic h_pc
+SOC_FUTURE = "2015soc-from-histsoc"  # CONTINUOUS from histsoc at 2014->2015;
+# holds socio-economic forcing at 2015 levels
+# for the future branch.  Avoids the
+# histsoc->2015soc-restart discontinuity
+# (20-ish kg/m2 jump in aquitard cells)
+# that showed up in the first projection run.
 
 # Historical window we actually want to retain.  WaterGAP runs begin 1850
 # but the reanalysis-forced portion starts in 1901; anything earlier is
@@ -53,7 +49,9 @@ def ssh_interactive(cmd: str) -> None:
 def ssh_capture(cmd: str) -> str:
     result = subprocess.run(
         ["ssh", REMOTE_HOST, f"bash -lc {shlex.quote(cmd)}"],
-        check=True, capture_output=True, text=True,
+        check=True,
+        capture_output=True,
+        text=True,
     )
     return result.stdout
 
@@ -211,8 +209,9 @@ def main() -> None:
         if not pending:
             print("All combinations already cached — nothing to stage.")
             return
-        print(f"Pre-flight: {len(rows) - len(pending)}/{len(rows)} cached, "
-              f"{len(pending)} to stage:")
+        print(
+            f"Pre-flight: {len(rows) - len(pending)}/{len(rows)} cached, {len(pending)} to stage:"
+        )
         for gcm, scenario, _, _ in pending:
             print(f"    - {gcm:15s} {scenario}")
         for gcm in GCMS:

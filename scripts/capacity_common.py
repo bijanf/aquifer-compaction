@@ -4,6 +4,7 @@ Locates data through the project's config.py (OUTPUT_DIR, _CACHE). All fields ar
 on the regular latitude-longitude grids used by the project: 0.5 degree
 (360 x 720, north to south, longitudes -180..180) and 1 degree (180 x 360).
 """
+
 from __future__ import annotations
 
 import sys
@@ -15,7 +16,7 @@ import rasterio
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-from config import OUTPUT_DIR, _CACHE  # noqa: E402
+from config import _CACHE, OUTPUT_DIR  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_OUT = HERE.parent / "data" / "analysis"
@@ -61,7 +62,7 @@ def cell_area_m2(res_deg: float) -> np.ndarray:
     """Spherical cell area (m2), shape (n_lat, n_lon), north to south."""
     n_lat, n_lon = int(round(180 / res_deg)), int(round(360 / res_deg))
     edges = np.deg2rad(np.linspace(90.0, -90.0, n_lat + 1))
-    strip = 2 * np.pi * EARTH_RADIUS_M ** 2 * (np.sin(edges[:-1]) - np.sin(edges[1:]))
+    strip = 2 * np.pi * EARTH_RADIUS_M**2 * (np.sin(edges[:-1]) - np.sin(edges[1:]))
     return np.repeat((strip / n_lon)[:, None], n_lon, axis=1)
 
 
@@ -98,6 +99,7 @@ def eligible_area_halfdeg(out_dir: Path) -> np.ndarray:
     if cache.exists():
         return np.load(cache)
     from scripts.physics_hindcast import aggregate_aquitard_to_halfdeg
+
     area = aggregate_aquitard_to_halfdeg()["area_eligible_m2"].astype(np.float64)
     out_dir.mkdir(parents=True, exist_ok=True)
     np.save(cache, area)
@@ -106,6 +108,7 @@ def eligible_area_halfdeg(out_dir: Path) -> np.ndarray:
 
 def calibrated_alpha() -> float:
     import json
+
     summary = json.loads((HINDCAST_DIR / "hindcast_ensemble_summary.json").read_text())
     return float(summary["calibration_alpha"])
 
@@ -126,8 +129,12 @@ def consolidation_fields(out_dir: Path) -> dict:
     vol_mean = np.nan_to_num(rate) * 1e-3 * elig * 1e-9
     vol_cum = np.nan_to_num(cum) * elig * 1e-9
     pattern = vol_cum * CALIBRATED_RATE_KM3_YR / vol_cum.sum()
-    return {"mean_1901_2014": vol_mean, "pattern_2010_2014": pattern,
-            "cumulative_km3": vol_cum, "eligible_area_m2": elig}
+    return {
+        "mean_1901_2014": vol_mean,
+        "pattern_2010_2014": pattern,
+        "cumulative_km3": vol_cum,
+        "eligible_area_m2": elig,
+    }
 
 
 def cell_fields_2010_2014(out_dir: Path) -> dict:
@@ -137,5 +144,8 @@ def cell_fields_2010_2014(out_dir: Path) -> dict:
     project, R1 each trajectory's own 1901-1920 minimum.
     """
     data = np.load(out_dir / "consolidation_cell_fields.npz")
-    return {f"{m}_{r}": np.nan_to_num(data[f"{m}_s1_{r}_rate_2010_2014_km3_per_yr"])
-            for m in ("watergap", "cwatm") for r in ("R0", "R1")}
+    return {
+        f"{m}_{r}": np.nan_to_num(data[f"{m}_s1_{r}_rate_2010_2014_km3_per_yr"])
+        for m in ("watergap", "cwatm")
+        for r in ("R0", "R1")
+    }

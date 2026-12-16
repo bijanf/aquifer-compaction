@@ -4,6 +4,7 @@ only if Normalized_clay_indicator > 0.15 and Confining_layers > 0.5. All non-nod
 land cells of the reference raster count towards the denominator.
 Output: model_output/UQ/LITHOLOGY_EXTENT_MASK.tif (uint8, 1 = eligible)
 """
+
 from __future__ import annotations
 
 import sys
@@ -14,7 +15,7 @@ import rasterio
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-from config import PREDICTORS_DIR, OUTPUT_DIR, REFERENCE_RASTER
+from config import OUTPUT_DIR, PREDICTORS_DIR, REFERENCE_RASTER
 
 CLAY_THRESHOLD = 0.15
 CONFINING_THRESHOLD = 0.5
@@ -68,17 +69,27 @@ def build_mask():
     clay_only = int((land_mask & both_valid & (clay > CLAY_THRESHOLD)).sum())
     conf_only = int((land_mask & both_valid & (conf > CONFINING_THRESHOLD)).sum())
 
-    print(f"  clay > {CLAY_THRESHOLD}:        {clay_only:,} "
-          f"({100.0 * clay_only / land_count:.2f}% of land)")
-    print(f"  confining > {CONFINING_THRESHOLD}:   {conf_only:,} "
-          f"({100.0 * conf_only / land_count:.2f}% of land)")
-    print(f"  BOTH (eligible):       {eligible_count:,} "
-          f"({pct_land:.2f}% of land)")
+    print(
+        f"  clay > {CLAY_THRESHOLD}:        {clay_only:,} "
+        f"({100.0 * clay_only / land_count:.2f}% of land)"
+    )
+    print(
+        f"  confining > {CONFINING_THRESHOLD}:   {conf_only:,} "
+        f"({100.0 * conf_only / land_count:.2f}% of land)"
+    )
+    print(f"  BOTH (eligible):       {eligible_count:,} ({pct_land:.2f}% of land)")
 
     profile = dict(
-        driver="GTiff", height=ref_shape[0], width=ref_shape[1],
-        count=1, dtype="uint8", crs=ref_crs, transform=ref_transform,
-        nodata=255, compress="deflate", tiled=True,
+        driver="GTiff",
+        height=ref_shape[0],
+        width=ref_shape[1],
+        count=1,
+        dtype="uint8",
+        crs=ref_crs,
+        transform=ref_transform,
+        nodata=255,
+        compress="deflate",
+        tiled=True,
     )
     with rasterio.open(OUT_PATH, "w", **profile) as dst:
         dst.write(mask, 1)

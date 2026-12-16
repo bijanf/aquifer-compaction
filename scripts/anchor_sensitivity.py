@@ -2,12 +2,12 @@
 hydrological model: calibration factor, cumulative loss 1901-2014, period-mean rates, sea-level
 equivalent and per-climate-model spread. Input: hindcast_annual_loss_km3.csv files.
 Output: anchor_sensitivity.json."""
+
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 import common as c
@@ -39,8 +39,11 @@ def one_model(ghm: str) -> dict:
             mean_rate_km3_yr=rates,
             sea_level_mm_yr_2010_2014=rates["2010-2014"] / KM3_PER_MM_SLE,
             per_gcm_rate_2010_2014_km3_yr=pg.to_dict(),
-            per_gcm_min=float(pg.min()), per_gcm_max=float(pg.max()),
-            per_gcm_std=float(pg.std(ddof=1)), per_gcm_max_over_min=float(pg.max() / pg.min()))
+            per_gcm_min=float(pg.min()),
+            per_gcm_max=float(pg.max()),
+            per_gcm_std=float(pg.std(ddof=1)),
+            per_gcm_max_over_min=float(pg.max() / pg.min()),
+        )
     return out
 
 
@@ -52,9 +55,11 @@ def main() -> None:
     ratios = {}
     for a in ANCHORS:
         cum = {g: res[g]["anchors"][str(a)]["cumulative_1901_2014_km3"] for g in res}
-        ratios[str(a)] = dict(cwatm_over_watergap=cum["cwatm"] / cum["watergap"],
-                              h08_over_watergap=cum["h08"] / cum["watergap"],
-                              h08_over_cwatm=cum["h08"] / cum["cwatm"])
+        ratios[str(a)] = dict(
+            cwatm_over_watergap=cum["cwatm"] / cum["watergap"],
+            h08_over_watergap=cum["h08"] / cum["watergap"],
+            h08_over_cwatm=cum["h08"] / cum["cwatm"],
+        )
     res["cumulative_ratio_between_models"] = ratios
     c.write_json(args.out / "anchor_sensitivity.json", res)
 

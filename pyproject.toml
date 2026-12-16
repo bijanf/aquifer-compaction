@@ -1,0 +1,31 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = [".", "scripts"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",  # pycodestyle and pyflakes
+    "I",            # import order
+    "UP",           # pyupgrade
+    "B",            # flake8-bugbear
+    "NPY",          # numpy
+]
+ignore = [
+    "E501",  # line length is handled by the formatter
+    "B905",  # zip() over arrays of equal length by construction
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Scripts extend sys.path before importing the local modules.
+"scripts/**" = ["E402", "E741"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+testpaths = ["tests"]
+pythonpath = ["."]

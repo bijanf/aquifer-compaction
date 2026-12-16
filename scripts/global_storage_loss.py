@@ -2,6 +2,7 @@
 Outputs: model_output/UQ/GLOBAL_storage_loss_q50.tif,
   model_output/UQ/GLOBAL_storage_loss_q50_1deg.tif
 """
+
 from __future__ import annotations
 
 import gc
@@ -12,19 +13,18 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
-from rasterio.transform import from_bounds
 from rasterio.windows import Window
 from sklearn.ensemble import RandomForestClassifier
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-from config import PREDICTORS_DIR, OUTPUT_DIR
+from config import OUTPUT_DIR, PREDICTORS_DIR
 from src.storage_loss_constants import (
+    CLAY_RASTER_NAME,
+    CONFINING_RASTER_NAME,
     PREFACTOR,
     RATE_MIDPOINTS_M_PER_YR,
     compute_spatial_prefactor,
-    CLAY_RASTER_NAME,
-    CONFINING_RASTER_NAME,
 )
 
 PRED_DIR = Path(PREDICTORS_DIR)
@@ -42,12 +42,12 @@ TILE_ROWS = 500
 CHUNK = 50_000
 
 CONTINENT_BOUNDS = {
-    "Africa":        (-20, -35, 55, 37),
-    "Asia":          (25, -12, 180, 82),
-    "Europe":        (-25, 35, 45, 72),
+    "Africa": (-20, -35, 55, 37),
+    "Asia": (25, -12, 180, 82),
+    "Europe": (-25, 35, 45, 72),
     "North America": (-170, 10, -50, 84),
     "South America": (-82, -56, -34, 13),
-    "Oceania":       (110, -50, 180, -10),
+    "Oceania": (110, -50, 180, -10),
 }
 
 
@@ -89,8 +89,12 @@ def load_training_data():
     del X_cols, keep
     gc.collect()
 
-    meta = dict(ref_shape=ref_shape, ref_transform=ref_transform,
-                ref_crs=ref_crs, feature_names=feature_names)
+    meta = dict(
+        ref_shape=ref_shape,
+        ref_transform=ref_transform,
+        ref_crs=ref_crs,
+        feature_names=feature_names,
+    )
     return X, y, meta
 
 
@@ -150,8 +154,9 @@ def predict_and_convert(clf, meta, prefactor_2d=None):
 
         lats = t.f + (r0 + np.arange(nr) + 0.5) * t.e
         areas = pixel_area_m2(lats)
-        rate_m = np.array([RATE_MIDPOINTS_M_PER_YR.get(
-            RASTER_VAL_TO_CLASS.get(int(c), 0), 0.0) for c in pred])
+        rate_m = np.array(
+            [RATE_MIDPOINTS_M_PER_YR.get(RASTER_VAL_TO_CLASS.get(int(c), 0), 0.0) for c in pred]
+        )
         row_idx = idx // w
         if prefactor_2d is not None:
             tile_pre = prefactor_2d[r0:r1, :].ravel()[idx]
@@ -177,13 +182,18 @@ def predict_and_convert(clf, meta, prefactor_2d=None):
 
 def write_raster(path, data, meta, dtype="float64", nodata=-9999.0):
     profile = dict(
-        driver="GTiff", height=meta["ref_shape"][0],
-        width=meta["ref_shape"][1], count=1, dtype=dtype,
-        crs=meta["ref_crs"], transform=meta["ref_transform"],
-        nodata=nodata, compress="deflate",
+        driver="GTiff",
+        height=meta["ref_shape"][0],
+        width=meta["ref_shape"][1],
+        count=1,
+        dtype=dtype,
+        crs=meta["ref_crs"],
+        transform=meta["ref_transform"],
+        nodata=nodata,
+        compress="deflate",
     )
     out = data.copy()
-    mask = (out == 0)
+    mask = out == 0
     if dtype.startswith("float"):
         out[mask] = nodata
     with rasterio.open(path, "w", **profile) as dst:
@@ -199,15 +209,14 @@ def aggregate_1deg(loss_2d, meta):
 
     nh = h // block
     nw = w // block
-    cropped = loss_2d[:nh * block, :nw * block]
+    cropped = loss_2d[: nh * block, : nw * block]
     agg = cropped.reshape(nh, block, nw, block).sum(axis=(1, 3))
 
     km3 = agg / 1e9
     lon_min = t.c
     lat_max = t.f
     agg_transform = rasterio.transform.from_origin(lon_min, lat_max, 1.0, 1.0)
-    agg_meta = dict(ref_shape=(nh, nw), ref_transform=agg_transform,
-                    ref_crs=meta["ref_crs"])
+    agg_meta = dict(ref_shape=(nh, nw), ref_transform=agg_transform, ref_crs=meta["ref_crs"])
     return km3, agg_meta
 
 
@@ -234,13 +243,19 @@ def run():
 
     print("[GLOBAL] loading training data")
     X, y, meta = load_training_data()
-    print(f"  training set: {len(y):,} pixels, "
-          f"classes: {dict(zip(*np.unique(y, return_counts=True)))}")
+    print(
+        f"  training set: {len(y):,} pixels, "
+        f"classes: {dict(zip(*np.unique(y, return_counts=True)))}"
+    )
 
     print("[GLOBAL] training 3-class RandomForestClassifier")
     clf = RandomForestClassifier(
-        n_estimators=300, max_depth=14, min_samples_split=7,
-        class_weight="balanced", n_jobs=-1, random_state=42,
+        n_estimators=300,
+        max_depth=14,
+        min_samples_split=7,
+        class_weight="balanced",
+        n_jobs=-1,
+        random_state=42,
     )
     clf.fit(X, y)
     del X, y
@@ -253,8 +268,10 @@ def run():
         ref_shape=meta["ref_shape"],
     )
     valid = prefactor_2d[np.isfinite(prefactor_2d)]
-    print(f"  prefactor: n={valid.size:,} min={valid.min():.4f} "
-          f"median={np.median(valid):.4f} max={valid.max():.4f}")
+    print(
+        f"  prefactor: n={valid.size:,} min={valid.min():.4f} "
+        f"median={np.median(valid):.4f} max={valid.max():.4f}"
+    )
 
     print("[GLOBAL] predicting classes + storage loss globally (tiled)")
     class_2d, loss_2d = predict_and_convert(clf, meta, prefactor_2d=prefactor_2d)

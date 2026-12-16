@@ -5,6 +5,7 @@ all land pixels and combined with weights proportional to the Gini importances
 (0.154, 0.092, 0.064, 0.063). A second raster bins the index into four hazard classes.
 Outputs: model_output/UQ/{ICWHI_P.tif, ICWHI_P_category.tif, icwhi_p_summary.json}
 """
+
 from __future__ import annotations
 
 import json
@@ -23,10 +24,10 @@ UQ_DIR.mkdir(parents=True, exist_ok=True)
 
 # (filename, gini, invert)
 PREDICTORS = [
-    ("nag_mean_annual_2000_2009_2km.tif",   0.154, False),
-    ("Aridity_Index.tif",                   0.092, True),
-    ("Irrigated_Area_Density_meier.tif",    0.064, False),
-    ("River_distance.tif",                  0.063, False),
+    ("nag_mean_annual_2000_2009_2km.tif", 0.154, False),
+    ("Aridity_Index.tif", 0.092, True),
+    ("Irrigated_Area_Density_meier.tif", 0.064, False),
+    ("River_distance.tif", 0.063, False),
 ]
 
 # Quartile bin edges.
@@ -34,16 +35,16 @@ CATEGORY_EDGES = [0.00, 0.25, 0.50, 0.75, 1.0001]
 CATEGORY_NAMES = ["MODERATE", "ELEVATED", "HIGH", "CRITICAL"]
 
 BASINS = [
-    ("Central Valley",      -122.5, 35.0, -119.0, 40.5),
-    ("High Plains",         -104.0, 32.0,  -97.0, 43.0),
-    ("Mexico City Basin",    -99.5, 19.0,  -98.5, 20.0),
+    ("Central Valley", -122.5, 35.0, -119.0, 40.5),
+    ("High Plains", -104.0, 32.0, -97.0, 43.0),
+    ("Mexico City Basin", -99.5, 19.0, -98.5, 20.0),
     ("Mississippi Embayment", -93.0, 32.0, -88.0, 37.0),
-    ("Nile Delta",            30.0, 30.0,   32.5, 32.0),
-    ("Arabian",               40.0, 20.0,   55.0, 30.0),
-    ("Iran Central",          48.0, 29.0,   60.0, 38.0),
-    ("North-west Sahara",     -3.0, 28.0,   10.0, 34.0),
-    ("Indo-Gangetic",         73.0, 22.0,   90.0, 32.0),
-    ("North China Plain",    113.0, 34.0,  120.0, 41.0),
+    ("Nile Delta", 30.0, 30.0, 32.5, 32.0),
+    ("Arabian", 40.0, 20.0, 55.0, 30.0),
+    ("Iran Central", 48.0, 29.0, 60.0, 38.0),
+    ("North-west Sahara", -3.0, 28.0, 10.0, 34.0),
+    ("Indo-Gangetic", 73.0, 22.0, 90.0, 32.0),
+    ("North China Plain", 113.0, 34.0, 120.0, 41.0),
 ]
 
 
@@ -121,8 +122,10 @@ def main():
     for a in arrs:
         land_mask &= np.isfinite(a)
     n_land = int(land_mask.sum())
-    print(f"[ICWHI-P] land mask: {n_land:,} pixels "
-          f"({100.0 * n_land / land_mask.size:.2f}% of global grid)")
+    print(
+        f"[ICWHI-P] land mask: {n_land:,} pixels "
+        f"({100.0 * n_land / land_mask.size:.2f}% of global grid)"
+    )
 
     print("[ICWHI-P] computing percentile ranks")
     ranks = []
@@ -142,8 +145,7 @@ def main():
     icwhi_p[land_mask] = combined[land_mask]
 
     cat = _categorise(icwhi_p)
-    hist = {name: int((cat == lvl).sum())
-            for lvl, name in enumerate(CATEGORY_NAMES, start=1)}
+    hist = {name: int((cat == lvl).sum()) for lvl, name in enumerate(CATEGORY_NAMES, start=1)}
     print("[ICWHI-P] category histogram (land-only):")
     for name, n in hist.items():
         print(f"    {name:<8s}  {n:>10,}  ({100.0 * n / max(n_land, 1):.2f}% of land)")
@@ -153,8 +155,7 @@ def main():
     cat_path = UQ_DIR / "ICWHI_P_category.tif"
 
     prof_cont = dict(profile_ref)
-    prof_cont.update(dtype="float32", count=1, nodata=-9999.0,
-                     compress="lzw", tiled=False)
+    prof_cont.update(dtype="float32", count=1, nodata=-9999.0, compress="lzw", tiled=False)
     # Drop block-size keys inherited from the source raster, which may
     # not satisfy GDAL's "multiple of 16" requirement for the LZW+tiled
     # TIFF we are writing here.
@@ -166,8 +167,7 @@ def main():
     print(f"  wrote {cont_path.relative_to(REPO)}")
 
     prof_cat = dict(profile_ref)
-    prof_cat.update(dtype="uint8", count=1, nodata=255,
-                    compress="lzw", tiled=False)
+    prof_cat.update(dtype="uint8", count=1, nodata=255, compress="lzw", tiled=False)
     for k in ("blockxsize", "blockysize"):
         prof_cat.pop(k, None)
     with rasterio.open(cat_path, "w", **prof_cat) as dst:
@@ -186,8 +186,7 @@ def main():
             continue
         mean = float(np.nanmean(vals))
         crit_frac = float(((cat[rs, cs] == 4) & finite).sum() / finite.sum())
-        basin_out[name] = dict(mean=mean, critical_fraction=crit_frac,
-                               n_land=int(finite.sum()))
+        basin_out[name] = dict(mean=mean, critical_fraction=crit_frac, n_land=int(finite.sum()))
         print(f"  {name:<22s}  mean={mean:.3f}  critical_frac={crit_frac:.3f}")
 
     summary = dict(

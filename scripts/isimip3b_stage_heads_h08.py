@@ -6,10 +6,10 @@ histsoc, historical 2015soc (splice anchor) and future 2015soc files are all sta
 Output: $MR_GWASSER_DATA/isimip3b/heads_h08/<gcm>/{historical,historical_2015soc,ssp*}_groundwstor_yearly.nc
 Usage: python scripts/isimip3b_stage_heads_h08.py [<GCM> <SSP>]
 """
+
 from __future__ import annotations
 
 import os
-
 import shlex
 import subprocess
 import sys
@@ -24,20 +24,16 @@ from tqdm import tqdm
 ISIMIP_ROOT = os.environ.get("ISIMIP_ROOT", "ISIMIP3b")
 REMOTE_HOST = os.environ.get("REMOTE_HOST", "remote")
 
-CLUSTER_BASE = (
-    ISIMIP_ROOT + "/OutputData/water_global/H08"
-)
+CLUSTER_BASE = ISIMIP_ROOT + "/OutputData/water_global/H08"
 CLUSTER_TMP = "/tmp/isimip3b_h08_heads"
 REPO = Path(__file__).resolve().parents[1]
-CACHE_ROOT = (
-    Path(os.environ.get("MR_GWASSER_DATA", "./data")) / "isimip3b" / "heads_h08"
-)
+CACHE_ROOT = Path(os.environ.get("MR_GWASSER_DATA", "./data")) / "isimip3b" / "heads_h08"
 LOG_DIR = REPO / "logs"
 
 VAR = "groundwstor"
 SOC_HIST = "histsoc"
-SOC_HIST_2015 = "2015soc"       # historical-with-2015-fixed-socio, splice anchor
-SOC_FUTURE = "2015soc"          # H08 does NOT provide `2015soc-from-histsoc`
+SOC_HIST_2015 = "2015soc"  # historical-with-2015-fixed-socio, splice anchor
+SOC_FUTURE = "2015soc"  # H08 does NOT provide `2015soc-from-histsoc`
 
 HIST_START = "1901-01-01"
 HIST_END = "2014-12-31"
@@ -57,11 +53,13 @@ class _Tee:
         self.path = path
 
     def write(self, s: str) -> int:
-        self._stdout.write(s); self._fh.write(s)
+        self._stdout.write(s)
+        self._fh.write(s)
         return len(s)
 
     def flush(self) -> None:
-        self._stdout.flush(); self._fh.flush()
+        self._stdout.flush()
+        self._fh.flush()
 
     def close(self) -> None:
         self._fh.close()
@@ -78,7 +76,9 @@ def ssh_interactive(cmd: str) -> None:
 def ssh_capture(cmd: str) -> str:
     result = subprocess.run(
         ["ssh", REMOTE_HOST, f"bash -lc {shlex.quote(cmd)}"],
-        check=True, capture_output=True, text=True,
+        check=True,
+        capture_output=True,
+        text=True,
     )
     return result.stdout
 
@@ -241,7 +241,8 @@ def main() -> None:
                 sys.exit(1)
             print(f"\nAll {len(status)} combinations available.")
         finally:
-            sys.stdout = tee._stdout; tee.close()
+            sys.stdout = tee._stdout
+            tee.close()
         return
 
     if argv == ["--status"]:
@@ -253,7 +254,8 @@ def main() -> None:
         try:
             stage_one(gcm, scenario, idx=1, total=1)
         finally:
-            sys.stdout = tee._stdout; tee.close()
+            sys.stdout = tee._stdout
+            tee.close()
         return
 
     if len(argv) == 0:
@@ -265,20 +267,30 @@ def main() -> None:
             if not pending:
                 print("All combinations already cached — nothing to stage.")
                 return
-            print(f"Pre-flight: {len(rows) - len(pending)}/{len(rows)} cached, "
-                  f"{len(pending)} to stage")
+            print(
+                f"Pre-flight: {len(rows) - len(pending)}/{len(rows)} cached, "
+                f"{len(pending)} to stage"
+            )
             combos = [(g, s) for g in GCMS for s in SCENARIOS]
-            bar = tqdm(combos, desc="h08 stage", unit="combo", file=sys.stderr,
-                       disable=not sys.stderr.isatty())
+            bar = tqdm(
+                combos,
+                desc="h08 stage",
+                unit="combo",
+                file=sys.stderr,
+                disable=not sys.stderr.isatty(),
+            )
             for i, (gcm, scenario) in enumerate(bar, start=1):
                 stage_one(gcm, scenario, idx=i, total=len(combos))
             total_elapsed = time.monotonic() - t_total
             mins, secs = divmod(int(total_elapsed), 60)
             total_mb = sum(p.stat().st_size for p in CACHE_ROOT.rglob("*.nc")) / 1e6
-            print(f"\n[{_ts()}] DONE — {len(combos)}/{len(combos)} combinations "
-                  f"in {mins}m{secs:02d}s, total cache {total_mb:,.0f} MB")
+            print(
+                f"\n[{_ts()}] DONE — {len(combos)}/{len(combos)} combinations "
+                f"in {mins}m{secs:02d}s, total cache {total_mb:,.0f} MB"
+            )
         finally:
-            sys.stdout = tee._stdout; tee.close()
+            sys.stdout = tee._stdout
+            tee.close()
         return
 
     print(

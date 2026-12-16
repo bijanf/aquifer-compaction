@@ -1,6 +1,7 @@
 """Paths for the pipeline. The data root is $MR_GWASSER_DATA (default ./data) and the
 output root is $MR_GWASSER_OUT (default ./model_output).
 """
+
 import os
 from pathlib import Path
 

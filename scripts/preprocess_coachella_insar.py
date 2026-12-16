@@ -24,8 +24,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 from config import REFERENCE_RASTER
 
-CACHE = Path(os.environ.get("MR_GWASSER_DATA",
-                            Path(os.environ.get("MR_GWASSER_DATA", "./data"))))
+CACHE = Path(os.environ.get("MR_GWASSER_DATA", Path(os.environ.get("MR_GWASSER_DATA", "./data"))))
 SITE_DIR = CACHE / "public_insar_US_sites" / "coachella"
 INPUT_ASC = SITE_DIR / "950627-170627.txt"
 OUTPUT_TIF = SITE_DIR / "Subsidence_coachella_continuous.tif"
@@ -60,39 +59,52 @@ def main():
     print(f"[preprocess] reading {INPUT_ASC} ...")
     data, src_transform, nrows, ncols = read_ascii_grid(INPUT_ASC)
     valid = np.isfinite(data)
-    print(f"[preprocess] grid {nrows}x{ncols}, valid pixels: {valid.sum():,}, "
-          f"range: [{np.nanmin(data):.1f}, {np.nanmax(data):.1f}] mm cumulative")
+    print(
+        f"[preprocess] grid {nrows}x{ncols}, valid pixels: {valid.sum():,}, "
+        f"range: [{np.nanmin(data):.1f}, {np.nanmax(data):.1f}] mm cumulative"
+    )
 
     rate_mm_yr = -data / TIME_SPAN_YR
     rate_cm_yr = rate_mm_yr / 10.0
     rate_cm_yr[rate_cm_yr < 0] = 0.0
     rate_cm_yr[~valid] = np.nan
 
-    print(f"[preprocess] rate range: [{np.nanmin(rate_cm_yr):.3f}, "
-          f"{np.nanmax(rate_cm_yr):.3f}] cm/yr (positive=subsidence)")
+    print(
+        f"[preprocess] rate range: [{np.nanmin(rate_cm_yr):.3f}, "
+        f"{np.nanmax(rate_cm_yr):.3f}] cm/yr (positive=subsidence)"
+    )
 
     tmp_utm = SITE_DIR / "_tmp_rate_utm.tif"
     profile = dict(
-        driver="GTiff", height=nrows, width=ncols, count=1,
-        dtype="float32", crs=SRC_CRS, transform=src_transform,
-        nodata=np.nan, compress="lzw",
+        driver="GTiff",
+        height=nrows,
+        width=ncols,
+        count=1,
+        dtype="float32",
+        crs=SRC_CRS,
+        transform=src_transform,
+        nodata=np.nan,
+        compress="lzw",
     )
     with rasterio.open(tmp_utm, "w", **profile) as dst:
         dst.write(rate_cm_yr, 1)
     print(f"[preprocess] wrote UTM intermediate: {tmp_utm}")
 
     with rasterio.open(REFERENCE_RASTER) as ref:
-        ref_transform = ref.transform
         ref_crs = ref.crs
         ref_res = ref.res
 
     dst_transform, dst_width, dst_height = calculate_default_transform(
-        SRC_CRS, ref_crs, ncols, nrows,
+        SRC_CRS,
+        ref_crs,
+        ncols,
+        nrows,
         *rasterio.open(tmp_utm).bounds,
         resolution=ref_res,
     )
 
     from rasterio.windows import from_bounds
+
     with rasterio.open(REFERENCE_RASTER) as ref:
         win = from_bounds(*COACHELLA_BBOX, ref.transform)
         win = win.round_offsets().round_lengths()
@@ -114,9 +126,15 @@ def main():
         )
 
     out_profile = dict(
-        driver="GTiff", height=dst_height, width=dst_width, count=1,
-        dtype="float32", crs=ref_crs, transform=dst_transform,
-        nodata=np.nan, compress="lzw",
+        driver="GTiff",
+        height=dst_height,
+        width=dst_width,
+        count=1,
+        dtype="float32",
+        crs=ref_crs,
+        transform=dst_transform,
+        nodata=np.nan,
+        compress="lzw",
     )
     with rasterio.open(OUTPUT_TIF, "w", **out_profile) as dst:
         dst.write(dst_arr, 1)
@@ -124,8 +142,7 @@ def main():
     valid_out = np.isfinite(dst_arr) & (dst_arr > 0)
     print(f"[preprocess] output: {OUTPUT_TIF}")
     print(f"[preprocess] shape: {dst_height}x{dst_width}, valid pixels: {valid_out.sum():,}")
-    print(f"[preprocess] rate range: [{np.nanmin(dst_arr):.4f}, "
-          f"{np.nanmax(dst_arr):.4f}] cm/yr")
+    print(f"[preprocess] rate range: [{np.nanmin(dst_arr):.4f}, {np.nanmax(dst_arr):.4f}] cm/yr")
 
     tmp_utm.unlink(missing_ok=True)
     print("[preprocess] done.")

@@ -3,6 +3,7 @@ loss output.
 Outputs: model_output/physics/hindcast/cumulative_loss_1901_2014_mean_2km.tif,
   model_output/physics/ssp/ensemble_cum_2100_ssp{126,370,585}_2km.tif
 """
+
 from __future__ import annotations
 
 import sys
@@ -10,7 +11,6 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
-from rasterio.enums import Resampling
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
@@ -50,11 +50,13 @@ def compute_weight_field(nag: np.ndarray) -> np.ndarray:
     H, W = nag.shape
     nh, nw = H // SCALE, W // SCALE
     # block-sum to 0.5 deg
-    blocks = nag[:nh * SCALE, :nw * SCALE].reshape(nh, SCALE, nw, SCALE)
+    blocks = nag[: nh * SCALE, : nw * SCALE].reshape(nh, SCALE, nw, SCALE)
     block_mean = blocks.mean(axis=(1, 3))
     # expand back to 2 km via nearest-neighbour repeat
     mean_expanded = np.repeat(
-        np.repeat(block_mean, SCALE, axis=0), SCALE, axis=1,
+        np.repeat(block_mean, SCALE, axis=0),
+        SCALE,
+        axis=1,
     )
     with np.errstate(divide="ignore", invalid="ignore"):
         w = np.where(mean_expanded > 0, nag / mean_expanded, 1.0)
@@ -65,9 +67,14 @@ def compute_weight_field(nag: np.ndarray) -> np.ndarray:
     return w
 
 
-def downscale(halfdeg_tif: Path, weights: np.ndarray, out_tif: Path,
-              target_shape: tuple[int, int], target_transform,
-              target_crs) -> tuple[float, float]:
+def downscale(
+    halfdeg_tif: Path,
+    weights: np.ndarray,
+    out_tif: Path,
+    target_shape: tuple[int, int],
+    target_transform,
+    target_crs,
+) -> tuple[float, float]:
     """Disaggregate a 0.5 deg loss raster to 2 km with the supplied weights.
 
     Returns (halfdeg_sum, downscaled_sum) in source units for a
@@ -91,7 +98,9 @@ def downscale(halfdeg_tif: Path, weights: np.ndarray, out_tif: Path,
 
     # Expand 0.5 deg values to 2 km via nearest-neighbour
     halfdeg_on_fine = np.repeat(
-        np.repeat(halfdeg, SCALE, axis=0), SCALE, axis=1,
+        np.repeat(halfdeg, SCALE, axis=0),
+        SCALE,
+        axis=1,
     ).astype(np.float64)
 
     # Pad to target shape (rows below the nag coverage)
@@ -102,9 +111,16 @@ def downscale(halfdeg_tif: Path, weights: np.ndarray, out_tif: Path,
     fine = (halfdeg_on_fine * weights.astype(np.float64)).astype(np.float32)
 
     profile = dict(
-        driver="GTiff", height=H, width=W, count=1, dtype="float32",
-        crs=target_crs, transform=target_transform,
-        nodata=-9999.0, compress="lzw", tiled=True,
+        driver="GTiff",
+        height=H,
+        width=W,
+        count=1,
+        dtype="float32",
+        crs=target_crs,
+        transform=target_transform,
+        nodata=-9999.0,
+        compress="lzw",
+        tiled=True,
     )
     out = np.where(np.isfinite(fine), fine, -9999.0).astype(np.float32)
     with rasterio.open(out_tif, "w", **profile) as dst:
@@ -129,16 +145,14 @@ def main():
     print(f"  weights: shape {weights.shape}, fraction-nonzero {nonzero_frac:.3f}, p99 {p99:.2f}")
 
     jobs = [
-        (PHYS_HIND / "cumulative_loss_1901_2014_mean.tif",
-         PHYS_HIND / "cumulative_loss_1901_2014_mean_2km.tif"),
-        (PHYS_HIND / "rate_2010_2014_mean.tif",
-         PHYS_HIND / "rate_2010_2014_mean_2km.tif"),
-        (PHYS_SSP / "ensemble_cum_2100_ssp126.tif",
-         PHYS_SSP / "ensemble_cum_2100_ssp126_2km.tif"),
-        (PHYS_SSP / "ensemble_cum_2100_ssp370.tif",
-         PHYS_SSP / "ensemble_cum_2100_ssp370_2km.tif"),
-        (PHYS_SSP / "ensemble_cum_2100_ssp585.tif",
-         PHYS_SSP / "ensemble_cum_2100_ssp585_2km.tif"),
+        (
+            PHYS_HIND / "cumulative_loss_1901_2014_mean.tif",
+            PHYS_HIND / "cumulative_loss_1901_2014_mean_2km.tif",
+        ),
+        (PHYS_HIND / "rate_2010_2014_mean.tif", PHYS_HIND / "rate_2010_2014_mean_2km.tif"),
+        (PHYS_SSP / "ensemble_cum_2100_ssp126.tif", PHYS_SSP / "ensemble_cum_2100_ssp126_2km.tif"),
+        (PHYS_SSP / "ensemble_cum_2100_ssp370.tif", PHYS_SSP / "ensemble_cum_2100_ssp370_2km.tif"),
+        (PHYS_SSP / "ensemble_cum_2100_ssp585.tif", PHYS_SSP / "ensemble_cum_2100_ssp585_2km.tif"),
     ]
 
     for src_tif, dst_tif in jobs:
@@ -147,14 +161,20 @@ def main():
             continue
         print(f"[downscale] {src_tif.name} -> {dst_tif.name}")
         hd_sum, d_sum = downscale(
-            src_tif, weights, dst_tif, target_shape,
-            target_transform, target_crs,
+            src_tif,
+            weights,
+            dst_tif,
+            target_shape,
+            target_transform,
+            target_crs,
         )
         # The downscale computes sum(fine) / SCALE^2 which equals
         # sum(halfdeg) over the overlapping latitude band given w has
         # cell-mean 1.  Expect |(d_sum - hd_sum)| / hd_sum < 1e-4.
         rel = abs(d_sum - hd_sum) / max(abs(hd_sum), 1e-12)
-        print(f"  conservation check: halfdeg_sum={hd_sum:.6e}, down_sum={d_sum:.6e}, rel_err={rel:.2e}")
+        print(
+            f"  conservation check: halfdeg_sum={hd_sum:.6e}, down_sum={d_sum:.6e}, rel_err={rel:.2e}"
+        )
 
     print("\n[downscale] done.")
 

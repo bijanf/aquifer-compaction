@@ -3,6 +3,7 @@ of a plotting script: sans-serif Helvetica/Arial, left and bottom spines only, i
 ticks, 7.5 pt tick and 9 pt label and title sizes, frameless legends and Type 42 fonts
 in PDF/PS output. Idempotent.
 """
+
 from __future__ import annotations
 
 import matplotlib as mpl

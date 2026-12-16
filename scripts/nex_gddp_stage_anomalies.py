@@ -5,6 +5,7 @@ subsample of each 20-year window is used (1995-2014: 2006, 2014; 2041-2060: 2051
 Output: $MR_GWASSER_DATA/nex_gddp/climate/<GCM>/<ssp>_<var>_anom.nc
 Usage: python scripts/nex_gddp_stage_anomalies.py [<GCM>]
 """
+
 from __future__ import annotations
 
 import concurrent.futures as cf
@@ -31,10 +32,10 @@ HIST_SAMPLE = [2006, 2014]
 FUT_SAMPLE = [2051, 2059]
 
 # Target 0.5-degree grid (matches ISIMIP3b anomaly layout exactly)
-TARGET_LAT = np.arange(89.75, -90.0, -0.5)    # 360
-TARGET_LON = np.arange(-179.75, 180.0, 0.5)   # 720
+TARGET_LAT = np.arange(89.75, -90.0, -0.5)  # 360
+TARGET_LON = np.arange(-179.75, 180.0, 0.5)  # 720
 
-MAX_WORKERS = 6   # concurrent S3 downloads per GCM batch (tuned for ~16 MB/s link)
+MAX_WORKERS = 6  # concurrent S3 downloads per GCM batch (tuned for ~16 MB/s link)
 TMP_DIR = Path(tempfile.gettempdir()) / "nex_gddp_stage"
 TMP_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -121,9 +122,13 @@ def coarsen_and_mean(local_nc: Path, var: str) -> np.ndarray:
     arr_sorted = arr[lat_order, :]
 
     from scipy.interpolate import RegularGridInterpolator
+
     interp = RegularGridInterpolator(
-        (lat_sorted, lon_native), arr_sorted.astype(np.float32),
-        method="linear", bounds_error=False, fill_value=np.nan,
+        (lat_sorted, lon_native),
+        arr_sorted.astype(np.float32),
+        method="linear",
+        bounds_error=False,
+        fill_value=np.nan,
     )
     lat_grid, lon_grid = np.meshgrid(TARGET_LAT, TARGET_LON, indexing="ij")
     out = interp(np.column_stack([lat_grid.ravel(), lon_grid.ravel()]))
@@ -194,7 +199,7 @@ def stage_one(gcm: str, ssp: str, var: str, inv: dict) -> Path | None:
             print(f"    FAIL: no hist data for {gcm}/{var}", flush=True)
             return None
         np.save(hist_cache, hist_mean)
-        print(f"    hist done ({time.time()-t0:.0f}s)", flush=True)
+        print(f"    hist done ({time.time() - t0:.0f}s)", flush=True)
 
     t0 = time.time()
     print(f"  [fut ] {gcm}/{ssp}/{var} downloading {FUT_SAMPLE}", flush=True)
@@ -209,21 +214,22 @@ def stage_one(gcm: str, ssp: str, var: str, inv: dict) -> Path | None:
     da = xr.DataArray(
         anom[None, :, :],
         dims=("time", "lat", "lon"),
-        coords={"time": [np.datetime64("2051-01-01", "ns")],
-                "lat": TARGET_LAT, "lon": TARGET_LON},
+        coords={"time": [np.datetime64("2051-01-01", "ns")], "lat": TARGET_LAT, "lon": TARGET_LON},
         name=var,
     )
     ds = da.to_dataset()
     ds.attrs["source"] = "NEX-GDDP-CMIP6 (public S3)"
-    ds.attrs["method"] = (f"5-year-subsample 20yr window anomaly: "
-                          f"mean({FUT_SAMPLE})-mean({HIST_SAMPLE}); "
-                          "coarsened from 0.25 to 0.5 deg via bilinear interp")
+    ds.attrs["method"] = (
+        f"5-year-subsample 20yr window anomaly: "
+        f"mean({FUT_SAMPLE})-mean({HIST_SAMPLE}); "
+        "coarsened from 0.25 to 0.5 deg via bilinear interp"
+    )
     ds.attrs["gcm"] = gcm
     ds.attrs["scenario"] = ssp
     ds.attrs["realization_hist"] = hist_run
     ds.attrs["realization_ssp"] = ssp_run
     ds.to_netcdf(out_path, engine="h5netcdf")
-    print(f"    fut done ({time.time()-t0:.0f}s) -> {out_path.name}", flush=True)
+    print(f"    fut done ({time.time() - t0:.0f}s) -> {out_path.name}", flush=True)
     return out_path
 
 
@@ -236,7 +242,7 @@ def main():
             print(f"SKIP {gcm}: not in kept inventory", flush=True)
             continue
         print(f"\n=== {gcm} ===", flush=True)
-        for var in VARS:   # download hist once per var
+        for var in VARS:  # download hist once per var
             for ssp in SSPS:
                 stage_one(gcm, ssp, var, inv)
     print("\nAll done.")

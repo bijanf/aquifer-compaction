@@ -5,6 +5,7 @@ Robinson projection).
 Inputs: UQ/ICWHI_P.tif, UQ/WHI_SHAP.tif, model_output/diagnostics/whi_variants.json
 Output: figures/whi_sensitivity.pdf
 """
+
 from __future__ import annotations
 
 import json
@@ -12,27 +13,37 @@ import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("pdf")
+import cartopy.crs as ccrs  # noqa: E402
+import cartopy.feature as cfeature  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import rasterio  # noqa: E402
-import cartopy.crs as ccrs  # noqa: E402
-import cartopy.feature as cfeature  # noqa: E402
-from matplotlib.colors import ListedColormap, BoundaryNorm, Normalize  # noqa: E402
+from matplotlib.colors import BoundaryNorm, ListedColormap, Normalize  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
-from plot_shap_whi_compare import maxpool, dilate_valid, BLOCK, DILATE_ITERS  # noqa: E402
+from plot_shap_whi_compare import BLOCK, DILATE_ITERS, dilate_valid, maxpool  # noqa: E402
 
 FIGDIR = REPO / "figures"
 VAR = json.loads((REPO / "model_output" / "diagnostics" / "whi_variants.json").read_text())
 
-plt.rcParams.update({
-    "font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
-    "font.size": 6, "axes.labelsize": 6, "xtick.labelsize": 6, "ytick.labelsize": 6,
-    "legend.fontsize": 6, "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.dpi": 300,
-})
+plt.rcParams.update(
+    {
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+        "font.size": 6,
+        "axes.labelsize": 6,
+        "xtick.labelsize": 6,
+        "ytick.labelsize": 6,
+        "legend.fontsize": 6,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+        "savefig.dpi": 300,
+    }
+)
 
 
 def read(tif):
@@ -76,9 +87,18 @@ cd, _, _ = display(cls, clip=False)
 del gini, shap, cls
 
 fig = plt.figure(figsize=(7.09, 4.9))
-gs = fig.add_gridspec(nrows=4, ncols=2, height_ratios=[1.0, 0.04, 1.0, 0.05],
-                      width_ratios=[1.0, 1.0], left=0.02, right=0.98, top=0.97,
-                      bottom=0.04, hspace=0.26, wspace=0.10)
+gs = fig.add_gridspec(
+    nrows=4,
+    ncols=2,
+    height_ratios=[1.0, 0.04, 1.0, 0.05],
+    width_ratios=[1.0, 1.0],
+    left=0.02,
+    right=0.98,
+    top=0.97,
+    bottom=0.04,
+    hspace=0.26,
+    wspace=0.10,
+)
 
 
 def basemap(ax):
@@ -90,8 +110,16 @@ def basemap(ax):
 
 
 def label(ax, tag):
-    ax.text(0.0, 1.03, tag, transform=ax.transAxes, fontsize=7, fontweight="bold",
-            va="bottom", ha="left")
+    ax.text(
+        0.0,
+        1.03,
+        tag,
+        transform=ax.transAxes,
+        fontsize=7,
+        fontweight="bold",
+        va="bottom",
+        ha="left",
+    )
 
 
 cmap = plt.get_cmap("YlOrRd").copy()
@@ -101,8 +129,17 @@ axa = fig.add_subplot(gs[0, 0], projection=ccrs.Robinson())
 axb = fig.add_subplot(gs[0, 1], projection=ccrs.Robinson())
 for ax, d, tag in ((axa, gd, "a"), (axb, sd, "b")):
     basemap(ax)
-    im = ax.pcolormesh(lons, lats, np.ma.masked_invalid(d), transform=ccrs.PlateCarree(),
-                       cmap=cmap, norm=norm, shading="flat", zorder=2, rasterized=True)
+    im = ax.pcolormesh(
+        lons,
+        lats,
+        np.ma.masked_invalid(d),
+        transform=ccrs.PlateCarree(),
+        cmap=cmap,
+        norm=norm,
+        shading="flat",
+        zorder=2,
+        rasterized=True,
+    )
     label(ax, tag)
 cax = fig.add_subplot(gs[1, :])
 pos = cax.get_position()
@@ -117,28 +154,47 @@ basemap(axc)
 ccols = ["#d9d9d9", "#4a7ab5", "#f6b26b", "#7f1d1d"]
 cmap_c = ListedColormap(ccols)
 cmap_c.set_bad(alpha=0)
-axc.pcolormesh(lons, lats, np.ma.masked_invalid(cd), transform=ccrs.PlateCarree(), cmap=cmap_c,
-               norm=BoundaryNorm([-0.5, 0.5, 1.5, 2.5, 3.5], 4), shading="flat", zorder=2,
-               rasterized=True)
+axc.pcolormesh(
+    lons,
+    lats,
+    np.ma.masked_invalid(cd),
+    transform=ccrs.PlateCarree(),
+    cmap=cmap_c,
+    norm=BoundaryNorm([-0.5, 0.5, 1.5, 2.5, 3.5], 4),
+    shading="flat",
+    zorder=2,
+    rasterized=True,
+)
 label(axc, "c")
 lax = fig.add_subplot(gs[3, 0])
 lax.axis("off")
-handles = [Patch(facecolor=ccols[3], label="Hotspot in both"),
-           Patch(facecolor=ccols[2], label="Gini only"),
-           Patch(facecolor=ccols[1], label="SHAP only"),
-           Patch(facecolor=ccols[0], label="Neither")]
-lax.legend(handles=handles, loc="upper center", ncol=4, frameon=False, handlelength=1.2,
-           columnspacing=1.0, fontsize=6)
+handles = [
+    Patch(facecolor=ccols[3], label="Hotspot in both"),
+    Patch(facecolor=ccols[2], label="Gini only"),
+    Patch(facecolor=ccols[1], label="SHAP only"),
+    Patch(facecolor=ccols[0], label="Neither"),
+]
+lax.legend(
+    handles=handles,
+    loc="upper center",
+    ncol=4,
+    frameon=False,
+    handlelength=1.2,
+    columnspacing=1.0,
+    fontsize=6,
+)
 
 axd = fig.add_subplot(gs[2, 1])
 vp = VAR["vs_published"]
-rows = [("Equal weights", vp["equal_weights"]),
-        ("SHAP weights", vp["shap_top4"]),
-        ("River term inverted", vp["river_inverted"])]
+rows = [
+    ("Equal weights", vp["equal_weights"]),
+    ("SHAP weights", vp["shap_top4"]),
+    ("River term inverted", vp["river_inverted"]),
+]
 y = np.arange(len(rows))[::-1]
 kept = [100 * r[1]["frac_ref_hot_kept"] for r in rows]
 axd.barh(y, kept, color="#8c6d46", height=0.55)
-for yi, (name, r), k in zip(y, rows, kept):
+for yi, (_name, r), k in zip(y, rows, kept):
     axd.text(k + 1.5, yi, f"{k:.0f}%  (r = {r['pearson']:.2f})", va="center", fontsize=6)
 axd.set_yticks(y)
 axd.set_yticklabels([r[0] for r in rows])
@@ -148,8 +204,9 @@ axd.spines[["top", "right"]].set_visible(False)
 axd.tick_params(length=2)
 label(axd, "d")
 pos = axd.get_position()
-axd.set_position([pos.x0 + 0.24 * pos.width, pos.y0 + 0.16 * pos.height,
-                  0.72 * pos.width, 0.70 * pos.height])
+axd.set_position(
+    [pos.x0 + 0.24 * pos.width, pos.y0 + 0.16 * pos.height, 0.72 * pos.width, 0.70 * pos.height]
+)
 
 FIGDIR.mkdir(parents=True, exist_ok=True)
 fig.savefig(FIGDIR / "whi_sensitivity.pdf", bbox_inches="tight")

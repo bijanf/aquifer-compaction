@@ -4,6 +4,7 @@ Loads the 2 km compaction raster, the 30 arcsec population grid summed onto the
 2 km grid (in latitude bands to bound memory), power plants and reservoirs, and
 the counting rules used by the project's infrastructure exposure script.
 """
+
 from __future__ import annotations
 
 import sys
@@ -18,7 +19,7 @@ from rasterio.warp import Resampling, reproject
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-from config import OUTPUT_DIR, _CACHE  # noqa: E402
+from config import _CACHE, OUTPUT_DIR  # noqa: E402
 
 PHYS_SSP = OUTPUT_DIR / "physics" / "ssp"
 INFRA = _CACHE / "infrastructure"
@@ -59,9 +60,12 @@ def population_on_grid(shape, transform, crs, band_rows: int = 500) -> np.ndarra
             sub = src.read(1, window=win).astype(np.float32)
             dst = np.zeros((r1 - r0, shape[1]), dtype=np.float32)
             reproject(
-                source=sub, destination=dst,
-                src_transform=src.window_transform(win), src_crs=src.crs,
-                dst_transform=transform * Affine.translation(0, r0), dst_crs=crs,
+                source=sub,
+                destination=dst,
+                src_transform=src.window_transform(win),
+                src_crs=src.crs,
+                dst_transform=transform * Affine.translation(0, r0),
+                dst_crs=crs,
                 resampling=Resampling.sum,
             )
             out[r0:r1] = dst
@@ -69,22 +73,27 @@ def population_on_grid(shape, transform, crs, band_rows: int = 500) -> np.ndarra
 
 
 def load_plants() -> pd.DataFrame:
-    return pd.read_csv(GPPD_CSV, low_memory=False,
-                       usecols=["country_long", "capacity_mw", "latitude", "longitude"])
+    return pd.read_csv(
+        GPPD_CSV, low_memory=False, usecols=["country_long", "capacity_mw", "latitude", "longitude"]
+    )
 
 
 def load_dams() -> pd.DataFrame:
     import geopandas as gpd
-    lakes = gpd.read_file(LAKES_SHP, columns=["Lake_type", "Grand_id", "Country",
-                                              "Pour_lat", "Pour_long", "Vol_res"])
+
+    lakes = gpd.read_file(
+        LAKES_SHP, columns=["Lake_type", "Grand_id", "Country", "Pour_lat", "Pour_long", "Vol_res"]
+    )
     keep = (lakes["Lake_type"] == 2) | (lakes["Grand_id"].fillna(0) > 0)
     return pd.DataFrame(lakes.loc[keep, ["Country", "Pour_lat", "Pour_long"]])
 
 
 def sample(arr: np.ndarray, transform, lons, lats) -> np.ndarray:
     """Value of arr at the cell holding each point; NaN outside the grid."""
-    cols, rows = (~transform) * (np.asarray(lons, dtype=np.float32),
-                                 np.asarray(lats, dtype=np.float32))
+    cols, rows = (~transform) * (
+        np.asarray(lons, dtype=np.float32),
+        np.asarray(lats, dtype=np.float32),
+    )
     cols, rows = np.floor(cols).astype(int), np.floor(rows).astype(int)
     ok = (rows >= 0) & (rows < arr.shape[0]) & (cols >= 0) & (cols < arr.shape[1])
     out = np.full(len(rows), np.nan, dtype=np.float32)

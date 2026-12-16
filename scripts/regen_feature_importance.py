@@ -4,12 +4,14 @@ extract per-feature mean-decrease-in-Gini and write figures/feature_importance.p
 
 Run: python scripts/regen_feature_importance.py
 """
+
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -86,8 +88,12 @@ def main():
     X, y = load_training_table(Path(PREDICTORS_DIR))
     print("[feat-imp] training 300-tree RF")
     rf = RandomForestClassifier(
-        n_estimators=300, max_depth=14, min_samples_split=7,
-        class_weight="balanced", n_jobs=-1, random_state=42,
+        n_estimators=300,
+        max_depth=14,
+        min_samples_split=7,
+        class_weight="balanced",
+        n_jobs=-1,
+        random_state=42,
     )
     rf.fit(X, y)
 
@@ -99,8 +105,15 @@ def main():
     fig, ax = plt.subplots(figsize=(8, 0.35 * len(importances) + 1.5))
     y_pos = np.arange(len(importances))
     display = [DISPLAY.get(feature_names[i], feature_names[i]) for i in idx]
-    ax.barh(y_pos, importances[idx], xerr=std[idx], color="#1f77b4",
-            edgecolor="white", linewidth=0.5, capsize=2)
+    ax.barh(
+        y_pos,
+        importances[idx],
+        xerr=std[idx],
+        color="#1f77b4",
+        edgecolor="white",
+        linewidth=0.5,
+        capsize=2,
+    )
     ax.set_yticks(y_pos)
     ax.set_yticklabels(display, fontsize=8)
     ax.set_xlabel("Mean decrease in Gini impurity", fontsize=10)

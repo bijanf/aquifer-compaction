@@ -2,6 +2,7 @@
 hindcast states, 0.5 degree cell areas and the aquitard-eligible area field.
 The eligible-area field is computed once with aggregate_aquitard_to_halfdeg()
 and cached as an .npz in the output folder."""
+
 from __future__ import annotations
 
 import json
@@ -30,7 +31,7 @@ LON = np.linspace(-179.75, 179.75, 720)
 def cell_area_m2() -> np.ndarray:
     """Total area of each 0.5 degree cell, shape (360, 720)."""
     edges = np.deg2rad(np.linspace(90.0, -90.0, 361))
-    strip = 2 * np.pi * EARTH_RADIUS ** 2 * (np.sin(edges[:-1]) - np.sin(edges[1:]))
+    strip = 2 * np.pi * EARTH_RADIUS**2 * (np.sin(edges[:-1]) - np.sin(edges[1:]))
     return np.broadcast_to((strip / 720.0)[:, None], (360, 720)).astype(np.float64)
 
 
@@ -40,6 +41,7 @@ def eligible_area_m2(cache_dir: Path) -> np.ndarray:
     if cache.exists():
         return np.load(cache)["area_eligible_m2"].astype(np.float64)
     from scripts.physics_hindcast import aggregate_aquitard_to_halfdeg
+
     area = aggregate_aquitard_to_halfdeg()["area_eligible_m2"].astype(np.float64)
     cache_dir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(cache, area_eligible_m2=area)

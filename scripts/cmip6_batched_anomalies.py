@@ -2,6 +2,7 @@
 historical and SSP monthly NetCDFs from the remote server, compute the anomaly
 files locally with cdo, then delete the raw monthly files to keep disk use small.
 """
+
 import json
 import logging
 import os
@@ -25,40 +26,57 @@ CACHE = Path(os.environ.get("MR_GWASSER_DATA", "./data")) / "cmip6"
 ANOM_DIR = CACHE / "anomalies"
 
 MODELS = {
-    "ACCESS-CM2":       {"cmip": "CSIRO-ARCCSS", "ssp": "CSIRO-ARCCSS", "run": "r1i1p1f1"},
-    "ACCESS-ESM1-5":    {"cmip": "CSIRO",        "ssp": "CSIRO",        "run": "r1i1p1f1"},
-    "AWI-CM-1-1-MR":    {"cmip": "AWI",          "ssp": "AWI",          "run": "r1i1p1f1"},
-    "BCC-CSM2-MR":      {"cmip": "BCC",          "ssp": "BCC",          "run": "r1i1p1f1"},
-    "CAMS-CSM1-0":      {"cmip": "CAMS",         "ssp": "CAMS",         "run": "r1i1p1f1"},
-    "CanESM5":          {"cmip": "CCCma",        "ssp": "CCCma",        "run": "r1i1p1f1"},
-    "CanESM5-CanOE":    {"cmip": "CCCma",        "ssp": "CCCma",        "run": "r1i1p2f1"},
-    "CESM2-WACCM":      {"cmip": "NCAR",         "ssp": "NCAR",         "run": "r1i1p1f1"},
-    "CNRM-CM6-1":       {"cmip": "CNRM-CERFACS", "ssp": "CNRM-CERFACS", "run": "r1i1p1f2"},
-    "CNRM-ESM2-1":      {"cmip": "CNRM-CERFACS", "ssp": "CNRM-CERFACS", "run": "r1i1p1f2"},
-    "EC-Earth3":        {"cmip": "EC-Earth-Consortium", "ssp": "EC-Earth-Consortium", "run": "r1i1p1f1"},
-    "EC-Earth3-Veg":    {"cmip": "EC-Earth-Consortium", "ssp": "EC-Earth-Consortium", "run": "r1i1p1f1"},
-    "EC-Earth3-Veg-LR": {"cmip": "EC-Earth-Consortium", "ssp": "EC-Earth-Consortium", "run": "r1i1p1f1"},
-    "FGOALS-f3-L":      {"cmip": "CAS",          "ssp": "CAS",          "run": "r1i1p1f1"},
-    "FGOALS-g3":        {"cmip": "CAS",          "ssp": "CAS",          "run": "r1i1p1f1"},
-    "GFDL-ESM4":        {"cmip": "NOAA-GFDL",    "ssp": "NOAA-GFDL",    "run": "r1i1p1f1"},
-    "INM-CM4-8":        {"cmip": "INM",           "ssp": "INM",          "run": "r1i1p1f1"},
-    "INM-CM5-0":        {"cmip": "INM",           "ssp": "INM",          "run": "r1i1p1f1"},
-    "IPSL-CM6A-LR":     {"cmip": "IPSL",          "ssp": "IPSL",         "run": "r1i1p1f1"},
-    "MCM-UA-1-0":       {"cmip": "UA",            "ssp": "UA",           "run": "r1i1p1f2"},
-    "MIROC6":           {"cmip": "MIROC",         "ssp": "MIROC",        "run": "r1i1p1f1"},
-    "MIROC-ES2L":       {"cmip": "MIROC",         "ssp": "MIROC",        "run": "r1i1p1f2"},
-    "MPI-ESM1-2-HR":    {"cmip": "MPI-M",         "ssp": "DKRZ",         "run": "r1i1p1f1"},
-    "MPI-ESM1-2-LR":    {"cmip": "MPI-M",         "ssp": "MPI-M",        "run": "r1i1p1f1"},
-    "MRI-ESM2-0":       {"cmip": "MRI",           "ssp": "MRI",          "run": "r1i1p1f1"},
-    "NorESM2-LM":       {"cmip": "NCC",           "ssp": "NCC",          "run": "r1i1p1f1"},
-    "NorESM2-MM":       {"cmip": "NCC",           "ssp": "NCC",          "run": "r1i1p1f1"},
-    "UKESM1-0-LL":      {"cmip": "MOHC",          "ssp": "MOHC",         "run": "r1i1p1f2"},
+    "ACCESS-CM2": {"cmip": "CSIRO-ARCCSS", "ssp": "CSIRO-ARCCSS", "run": "r1i1p1f1"},
+    "ACCESS-ESM1-5": {"cmip": "CSIRO", "ssp": "CSIRO", "run": "r1i1p1f1"},
+    "AWI-CM-1-1-MR": {"cmip": "AWI", "ssp": "AWI", "run": "r1i1p1f1"},
+    "BCC-CSM2-MR": {"cmip": "BCC", "ssp": "BCC", "run": "r1i1p1f1"},
+    "CAMS-CSM1-0": {"cmip": "CAMS", "ssp": "CAMS", "run": "r1i1p1f1"},
+    "CanESM5": {"cmip": "CCCma", "ssp": "CCCma", "run": "r1i1p1f1"},
+    "CanESM5-CanOE": {"cmip": "CCCma", "ssp": "CCCma", "run": "r1i1p2f1"},
+    "CESM2-WACCM": {"cmip": "NCAR", "ssp": "NCAR", "run": "r1i1p1f1"},
+    "CNRM-CM6-1": {"cmip": "CNRM-CERFACS", "ssp": "CNRM-CERFACS", "run": "r1i1p1f2"},
+    "CNRM-ESM2-1": {"cmip": "CNRM-CERFACS", "ssp": "CNRM-CERFACS", "run": "r1i1p1f2"},
+    "EC-Earth3": {"cmip": "EC-Earth-Consortium", "ssp": "EC-Earth-Consortium", "run": "r1i1p1f1"},
+    "EC-Earth3-Veg": {
+        "cmip": "EC-Earth-Consortium",
+        "ssp": "EC-Earth-Consortium",
+        "run": "r1i1p1f1",
+    },
+    "EC-Earth3-Veg-LR": {
+        "cmip": "EC-Earth-Consortium",
+        "ssp": "EC-Earth-Consortium",
+        "run": "r1i1p1f1",
+    },
+    "FGOALS-f3-L": {"cmip": "CAS", "ssp": "CAS", "run": "r1i1p1f1"},
+    "FGOALS-g3": {"cmip": "CAS", "ssp": "CAS", "run": "r1i1p1f1"},
+    "GFDL-ESM4": {"cmip": "NOAA-GFDL", "ssp": "NOAA-GFDL", "run": "r1i1p1f1"},
+    "INM-CM4-8": {"cmip": "INM", "ssp": "INM", "run": "r1i1p1f1"},
+    "INM-CM5-0": {"cmip": "INM", "ssp": "INM", "run": "r1i1p1f1"},
+    "IPSL-CM6A-LR": {"cmip": "IPSL", "ssp": "IPSL", "run": "r1i1p1f1"},
+    "MCM-UA-1-0": {"cmip": "UA", "ssp": "UA", "run": "r1i1p1f2"},
+    "MIROC6": {"cmip": "MIROC", "ssp": "MIROC", "run": "r1i1p1f1"},
+    "MIROC-ES2L": {"cmip": "MIROC", "ssp": "MIROC", "run": "r1i1p1f2"},
+    "MPI-ESM1-2-HR": {"cmip": "MPI-M", "ssp": "DKRZ", "run": "r1i1p1f1"},
+    "MPI-ESM1-2-LR": {"cmip": "MPI-M", "ssp": "MPI-M", "run": "r1i1p1f1"},
+    "MRI-ESM2-0": {"cmip": "MRI", "ssp": "MRI", "run": "r1i1p1f1"},
+    "NorESM2-LM": {"cmip": "NCC", "ssp": "NCC", "run": "r1i1p1f1"},
+    "NorESM2-MM": {"cmip": "NCC", "ssp": "NCC", "run": "r1i1p1f1"},
+    "UKESM1-0-LL": {"cmip": "MOHC", "ssp": "MOHC", "run": "r1i1p1f2"},
 }
 
 SSP119_MODELS = [
-    "CAMS-CSM1-0", "CanESM5", "CNRM-ESM2-1", "EC-Earth3",
-    "EC-Earth3-Veg", "EC-Earth3-Veg-LR", "GFDL-ESM4", "IPSL-CM6A-LR",
-    "MIROC6", "MIROC-ES2L", "MRI-ESM2-0", "UKESM1-0-LL",
+    "CAMS-CSM1-0",
+    "CanESM5",
+    "CNRM-ESM2-1",
+    "EC-Earth3",
+    "EC-Earth3-Veg",
+    "EC-Earth3-Veg-LR",
+    "GFDL-ESM4",
+    "IPSL-CM6A-LR",
+    "MIROC6",
+    "MIROC-ES2L",
+    "MRI-ESM2-0",
+    "UKESM1-0-LL",
 ]
 
 SSP_RUN_OVERRIDE = {
@@ -80,8 +98,13 @@ def rsync_dir(remote_path, local_dir):
         return False
     local_dir.mkdir(parents=True, exist_ok=True)
     cmd = [
-        "rsync", "-az", "--include=*.nc", "--include=*/", "--exclude=*",
-        "-e", SSH_OPTS,
+        "rsync",
+        "-az",
+        "--include=*.nc",
+        "--include=*/",
+        "--exclude=*",
+        "-e",
+        SSH_OPTS,
         f"{SSH_HOST}:{remote_path}/",
         str(local_dir) + "/",
     ]
@@ -124,7 +147,6 @@ def process_model(model):
     model_cache = CACHE / model
     results = {"ok": [], "fail": [], "skip": []}
 
-    ssps_for_model = SSPS if model not in SSP119_MODELS else SSPS
     ssp_list = []
     for ssp in SSPS:
         if ssp == "ssp119" and model not in SSP119_MODELS:

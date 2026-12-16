@@ -6,6 +6,7 @@ Outputs: well_trend_comparison.json, well_trend_comparison_cells.csv and
          well_trend_comparison_wells.csv.gz (per-well trends, used by well_classifier_check.py).
 Usage  : python well_trend_comparison.py --out data/analysis
 """
+
 from __future__ import annotations
 
 import argparse
@@ -90,8 +91,9 @@ def load_wells() -> tuple[pd.DataFrame, pd.DataFrame]:
     ele["level"] = ele["GroundwaterElevation_masl"]
     dep["src"] = "depth"
     ele["src"] = "elevation"
-    return dep[["id", "lat", "lon", "year", "level", "DepthToWater_m", "src"]], \
-        ele[["id", "lat", "lon", "year", "level", "src"]]
+    return dep[["id", "lat", "lon", "year", "level", "DepthToWater_m", "src"]], ele[
+        ["id", "lat", "lon", "year", "level", "src"]
+    ]
 
 
 def combine_sources(dep: pd.DataFrame, ele: pd.DataFrame) -> pd.DataFrame:
@@ -104,7 +106,12 @@ def combine_sources(dep: pd.DataFrame, ele: pd.DataFrame) -> pd.DataFrame:
 def country_lookup():
     from cartopy.io import shapereader
     from shapely import STRtree
-    recs = list(shapereader.Reader(shapereader.natural_earth("50m", "cultural", "admin_0_countries")).records())
+
+    recs = list(
+        shapereader.Reader(
+            shapereader.natural_earth("50m", "cultural", "admin_0_countries")
+        ).records()
+    )
     geoms = [r.geometry for r in recs]
     names = [r.attributes["ADMIN"] for r in recs]
     conts = [r.attributes["CONTINENT"] for r in recs]
@@ -114,6 +121,7 @@ def country_lookup():
 def assign_country(lat, lon, lookup, max_dist=0.5):
     """Country and continent of each point; points offshore are matched to the nearest country within max_dist degrees."""
     from shapely import points
+
     tree, geoms, names, conts = lookup
     pts = points(np.asarray(lon), np.asarray(lat))
     idx = np.full(len(pts), -1)
@@ -131,11 +139,25 @@ def assign_country(lat, lon, lookup, max_dist=0.5):
 
 def station_table(df: pd.DataFrame) -> pd.DataFrame:
     g = df.groupby("id")
-    st = g.agg(lat=("lat", "first"), lon=("lon", "first"), n=("year", "size"),
-               first=("year", "min"), last=("year", "max"), src=("src", "first"))
-    st["n_pre2015"] = df[df["year"] <= 2014].groupby("id").size().reindex(st.index).fillna(0).astype(int)
-    st["n_2000_2014"] = df[(df["year"] >= 2000) & (df["year"] <= 2014)].groupby("id").size() \
-        .reindex(st.index).fillna(0).astype(int)
+    st = g.agg(
+        lat=("lat", "first"),
+        lon=("lon", "first"),
+        n=("year", "size"),
+        first=("year", "min"),
+        last=("year", "max"),
+        src=("src", "first"),
+    )
+    st["n_pre2015"] = (
+        df[df["year"] <= 2014].groupby("id").size().reindex(st.index).fillna(0).astype(int)
+    )
+    st["n_2000_2014"] = (
+        df[(df["year"] >= 2000) & (df["year"] <= 2014)]
+        .groupby("id")
+        .size()
+        .reindex(st.index)
+        .fillna(0)
+        .astype(int)
+    )
     return st
 
 
@@ -145,24 +167,33 @@ def inventory(dep, ele, lookup) -> dict:
         st = station_table(d.assign(src=name))
         ctry, _ = assign_country(st["lat"].values, st["lon"].values, lookup)
         out[name] = dict(
-            rows=int(len(d)), stations=int(len(st)), year_min=int(d["year"].min()),
-            year_max=int(d["year"].max()), values_per_station_median=float(st["n"].median()),
-            values_per_station_max=int(st["n"].max()), stations_ge10=int((st["n"] >= 10).sum()),
-            stations_ge30=int((st["n"] >= 30).sum()), stations_ge50=int((st["n"] >= 50).sum()),
+            rows=int(len(d)),
+            stations=int(len(st)),
+            year_min=int(d["year"].min()),
+            year_max=int(d["year"].max()),
+            values_per_station_median=float(st["n"].median()),
+            values_per_station_max=int(st["n"].max()),
+            stations_ge10=int((st["n"] >= 10).sum()),
+            stations_ge30=int((st["n"] >= 30).sum()),
+            stations_ge50=int((st["n"] >= 50).sum()),
             duplicate_station_years=int(d.duplicated(["id", "year"]).sum()),
             countries_by_location=int(len(set(ctry) - {""})),
             share_of_values_2000_2014=float(((d["year"] >= 2000) & (d["year"] <= 2014)).mean()),
         )
     out["depth_file"]["depth_to_water_m_quantiles_1_50_99"] = [
-        float(v) for v in dep["DepthToWater_m"].quantile([0.01, 0.5, 0.99])]
+        float(v) for v in dep["DepthToWater_m"].quantile([0.01, 0.5, 0.99])
+    ]
     out["stations_in_both_files"] = int(len(set(dep["id"]) & set(ele["id"])))
     out["elevation_only_stations"] = int(len(set(ele["id"]) - set(dep["id"])))
     wells = pd.read_csv(WELL_DIR / "ggmn_wells.csv")
     out["ggmn_wells_csv"] = dict(
-        rows=int(len(wells)), columns=list(wells.columns), countries=wells["country"].value_counts().to_dict(),
+        rows=int(len(wells)),
+        columns=list(wells.columns),
+        countries=wells["country"].value_counts().to_dict(),
         aquifer_type_non_missing=int(wells["aquifer_type"].notna().sum()),
         year_of_drilling_non_missing=int(wells["year_of_drilling"].notna().sum()),
-        groundwater_level_non_missing=int(wells["groundwater_level"].notna().sum()))
+        groundwater_level_non_missing=int(wells["groundwater_level"].notna().sum()),
+    )
     table = pd.read_excel(WELL_DIR / "Supplementary_Table_01.xlsx", header=None)
     names = table[0].dropna().astype(str)
     last = names[names.str.startswith("Vietnam")].index[0]
@@ -174,15 +205,30 @@ def reproduce_count(dep, ele, lookup) -> dict:
     """Station counts under alternative readings of the published selection."""
     target = 4864
     rows = []
-    for name, d in (("depth_file", dep), ("elevation_file", ele),
-                    ("union", pd.concat([dep[["id", "lat", "lon", "year"]], ele[["id", "lat", "lon", "year"]]])
-                     .drop_duplicates(["id", "year"]))):
+    for name, d in (
+        ("depth_file", dep),
+        ("elevation_file", ele),
+        (
+            "union",
+            pd.concat(
+                [dep[["id", "lat", "lon", "year"]], ele[["id", "lat", "lon", "year"]]]
+            ).drop_duplicates(["id", "year"]),
+        ),
+    ):
         st = station_table(d.assign(src=name))
-        win = d[(d["year"] >= 2013) & (d["year"] <= 2019)].groupby("id").size().reindex(st.index).fillna(0)
+        win = (
+            d[(d["year"] >= 2013) & (d["year"] <= 2019)]
+            .groupby("id")
+            .size()
+            .reindex(st.index)
+            .fillna(0)
+        )
         rules = {
             "n_total>=50": st["n"] >= 50,
             "n_total>=50 & any value 2013-2019": (st["n"] >= 50) & (win >= 1),
-            "n_total>=50 & first<=2013 & last>=2019": (st["n"] >= 50) & (st["first"] <= 2013) & (st["last"] >= 2019),
+            "n_total>=50 & first<=2013 & last>=2019": (st["n"] >= 50)
+            & (st["first"] <= 2013)
+            & (st["last"] >= 2019),
             "n_total>=50 & value in all 7 years 2013-2019": (st["n"] >= 50) & (win >= 7),
             "n_total>=50 & last>=2013": (st["n"] >= 50) & (st["last"] >= 2013),
             "n_in_2013-2019>=50": win >= 50,
@@ -192,9 +238,20 @@ def reproduce_count(dep, ele, lookup) -> dict:
         }
         for rule, m in rules.items():
             sel = st[m]
-            ctry, _ = assign_country(sel["lat"].values, sel["lon"].values, lookup) if len(sel) else ([], [])
-            rows.append(dict(dataset=name, rule=rule, wells=int(len(sel)),
-                             countries=int(len(set(ctry) - {""})), diff_to_4864=int(len(sel) - target)))
+            ctry, _ = (
+                assign_country(sel["lat"].values, sel["lon"].values, lookup)
+                if len(sel)
+                else ([], [])
+            )
+            rows.append(
+                dict(
+                    dataset=name,
+                    rule=rule,
+                    wells=int(len(sel)),
+                    countries=int(len(set(ctry) - {""})),
+                    diff_to_4864=int(len(sel) - target),
+                )
+            )
     rows.sort(key=lambda r: abs(r["diff_to_4864"]))
     return dict(target_wells=target, target_countries=64, readings=rows)
 
@@ -230,7 +287,8 @@ def aquitard_fields(out: Path) -> tuple[np.ndarray, np.ndarray]:
     if cache.exists():
         z = np.load(cache)
         return z["s_eff"], z["eligible"]
-    from scripts.physics_hindcast import aggregate_aquitard_to_halfdeg, _effective_storage_coef
+    from scripts.physics_hindcast import _effective_storage_coef, aggregate_aquitard_to_halfdeg
+
     aq = aggregate_aquitard_to_halfdeg()
     s_eff = _effective_storage_coef(aq)
     eligible = aq["area_eligible_m2"] > 0
@@ -241,6 +299,7 @@ def aquitard_fields(out: Path) -> tuple[np.ndarray, np.ndarray]:
 def model_head_ensemble(ghm: str, s_eff: np.ndarray) -> np.ndarray:
     """Ensemble-mean head-equivalent series (114, 360, 720), 1901-2014, in m."""
     from scripts.physics_hindcast import GCMS, _load_head_series
+
     total, count = None, None
     for gcm in GCMS:
         h = _load_head_series(gcm, s_eff, ghm)
@@ -288,8 +347,14 @@ def agreement(obs: np.ndarray, mod: np.ndarray) -> dict:
     po = float((o == m).mean())
     pe = float(o.mean() * m.mean() + (1 - o.mean()) * (1 - m.mean()))
     kappa = (po - pe) / (1 - pe) if pe < 1 else np.nan
-    return dict(n_sign=int(ok.sum()), agree=po, agree_chance=pe, kappa=kappa,
-                obs_rising_share=float(o.mean()), model_rising_share=float(m.mean()))
+    return dict(
+        n_sign=int(ok.sum()),
+        agree=po,
+        agree_chance=pe,
+        kappa=kappa,
+        obs_rising_share=float(o.mean()),
+        model_rising_share=float(m.mean()),
+    )
 
 
 def spearman_boot(x: np.ndarray, y: np.ndarray, n_boot: int = N_BOOT, seed: int = SEED) -> dict:
@@ -326,7 +391,9 @@ def compare(obs: np.ndarray, mod: dict, mask: np.ndarray, ci: bool = True) -> di
         m = np.where(mask, mod[q], np.nan)
         res[q] = dict(sign=agreement(o, m))
         res[q]["spearman"] = spearman_boot(o, m, n_boot=N_BOOT if ci else 0)
-    res["ratio_model_head_to_observed_both_declining"] = ratio_stats(o, np.where(mask, mod["head"], np.nan))
+    res["ratio_model_head_to_observed_both_declining"] = ratio_stats(
+        o, np.where(mask, mod["head"], np.nan)
+    )
     return res
 
 
@@ -352,21 +419,26 @@ def coverage(st: pd.DataFrame, eligible: np.ndarray) -> dict:
     cells = set(zip(w["row"], w["col"]))
     elig = [c for c in cells if eligible[c]]
     out = dict(
-        wells=int(len(w)), countries=int(w["country"].replace("", np.nan).nunique()),
-        cells=len(cells), cells_eligible=len(elig), eligible_cells_total=int(eligible.sum()),
+        wells=int(len(w)),
+        countries=int(w["country"].replace("", np.nan).nunique()),
+        cells=len(cells),
+        cells_eligible=len(elig),
+        eligible_cells_total=int(eligible.sum()),
         by_continent=w["continent"].value_counts().to_dict(),
         by_country_top15=w["country"].value_counts().head(15).to_dict(),
         by_source=w["src"].value_counts().to_dict(),
         wells_with_30_or_more_values_before_2015=int((w["n_pre2015"] >= 30).sum()),
         wells_in_dataset_with_30_or_more_values_before_2015=int((st["n_pre2015"] >= 30).sum()),
-        record_start_hist=hist_years(w["first"]), record_end_hist=hist_years(w["last"]),
+        record_start_hist=hist_years(w["first"]),
+        record_end_hist=hist_years(w["last"]),
     )
     out["boxes"] = {}
     for name, box in BOXES.items():
         m = in_box(w["lat"], w["lon"], box)
         bc = set(zip(w.loc[m, "row"], w.loc[m, "col"]))
-        out["boxes"][name] = dict(wells=int(m.sum()), cells=len(bc),
-                                  cells_eligible=sum(1 for c in bc if eligible[c]))
+        out["boxes"][name] = dict(
+            wells=int(m.sum()), cells=len(bc), cells_eligible=sum(1 for c in bc if eligible[c])
+        )
     return out
 
 
@@ -388,11 +460,18 @@ def trend_comparison(cells: dict, trends: dict, eligible: np.ndarray, lat_g, lon
                     do_ci = (min_w == 3) or (est == "ts")
                     key = f"{w}|{ghm}|min_wells={min_w}|{est}"
                     fin = np.isfinite(obs)
-                    subsets = {"all": fin, "eligible": fin & eligible,
-                               "obs_decline_gt_0.1": fin & (obs < -0.1),
-                               "eligible_obs_decline_gt_0.1": fin & eligible & (obs < -0.1)}
-                    out[key] = {s: compare(obs, mod, m, ci=do_ci and (est == "ts" or s in ("all", "eligible")))
-                                for s, m in subsets.items()}
+                    subsets = {
+                        "all": fin,
+                        "eligible": fin & eligible,
+                        "obs_decline_gt_0.1": fin & (obs < -0.1),
+                        "eligible_obs_decline_gt_0.1": fin & eligible & (obs < -0.1),
+                    }
+                    out[key] = {
+                        s: compare(
+                            obs, mod, m, ci=do_ci and (est == "ts" or s in ("all", "eligible"))
+                        )
+                        for s, m in subsets.items()
+                    }
                     if est == "ts" and min_w in (1, 3):
                         out[key]["boxes"] = {}
                         for name, box in BOXES.items():
@@ -409,8 +488,11 @@ def trend_comparison(cells: dict, trends: dict, eligible: np.ndarray, lat_g, lon
 def depth_proxy(wells: pd.DataFrame, trends: dict, eligible: np.ndarray) -> dict:
     """Sign agreement and rank correlation for wells grouped by mean depth to water (2000-2014 trend wells)."""
     w = wells[np.isfinite(wells["mean_depth"])].copy()
-    classes = {"<10 m": w["mean_depth"] < 10, "10-50 m": (w["mean_depth"] >= 10) & (w["mean_depth"] <= 50),
-               ">50 m": w["mean_depth"] > 50}
+    classes = {
+        "<10 m": w["mean_depth"] < 10,
+        "10-50 m": (w["mean_depth"] >= 10) & (w["mean_depth"] <= 50),
+        ">50 m": w["mean_depth"] > 50,
+    }
     out = {"n_wells_with_depth": int(len(w))}
     for cname, m in classes.items():
         sub = w[m]
@@ -419,16 +501,25 @@ def depth_proxy(wells: pd.DataFrame, trends: dict, eligible: np.ndarray) -> dict
             mod = trends[(ghm, "2000_2014")]["head"]
             mv = mod[sub["row"].values, sub["col"].values]
             res[ghm] = dict(
-                well_level=dict(sign=agreement(sub["ts"].values, mv),
-                                spearman=dict(n=int(np.isfinite(mv).sum()),
-                                              rho=float(stats.spearmanr(sub["ts"].values[np.isfinite(mv)],
-                                                                        mv[np.isfinite(mv)])[0]))))
+                well_level=dict(
+                    sign=agreement(sub["ts"].values, mv),
+                    spearman=dict(
+                        n=int(np.isfinite(mv).sum()),
+                        rho=float(
+                            stats.spearmanr(sub["ts"].values[np.isfinite(mv)], mv[np.isfinite(mv)])[
+                                0
+                            ]
+                        ),
+                    ),
+                )
+            )
             for min_w in (1, 3):
                 cell = cell_obs(sub, "ts", min_w)
                 fin = np.isfinite(cell)
                 res[ghm][f"cell_level_min_wells={min_w}"] = dict(
                     all=compare(cell, trends[(ghm, "2000_2014")], fin, ci=True),
-                    eligible=compare(cell, trends[(ghm, "2000_2014")], fin & eligible, ci=True))
+                    eligible=compare(cell, trends[(ghm, "2000_2014")], fin & eligible, ci=True),
+                )
         out[cname] = res
     return out
 
@@ -462,8 +553,14 @@ def timing(obs: pd.DataFrame, series: dict, eligible: np.ndarray) -> tuple[dict,
             continue
         g = g.sort_values("year")
         yrs, ov = g["year"].values, g["median"].values
-        rec = dict(row=r, col=c, n_wells=int(g["n_wells"].iloc[0]), n_years=len(g),
-                   obs_lowest=record_stats(yrs, ov)[0], obs_first_low=record_stats(yrs, ov)[1])
+        rec = dict(
+            row=r,
+            col=c,
+            n_wells=int(g["n_wells"].iloc[0]),
+            n_years=len(g),
+            obs_lowest=record_stats(yrs, ov)[0],
+            obs_first_low=record_stats(yrs, ov)[1],
+        )
         for ghm in GHMS:
             mv = series[ghm][yrs - 1901, r, c]
             if not np.all(np.isfinite(mv)):
@@ -474,8 +571,11 @@ def timing(obs: pd.DataFrame, series: dict, eligible: np.ndarray) -> tuple[dict,
     t = pd.DataFrame(rows)
     t["lat"], t["lon"] = cell_center(t["row"], t["col"])
     t["eligible"] = eligible[t["row"].values, t["col"].values]
-    out = dict(cells=int(len(t)), cells_eligible=int(t["eligible"].sum()),
-               obs_lowest_in_last_5_years_share=float((t["obs_lowest"] >= 2010).mean()))
+    out = dict(
+        cells=int(len(t)),
+        cells_eligible=int(t["eligible"].sum()),
+        obs_lowest_in_last_5_years_share=float((t["obs_lowest"] >= 2010).mean()),
+    )
     rng = np.random.default_rng(SEED)
     for ghm in GHMS:
         res = {}
@@ -483,17 +583,29 @@ def timing(obs: pd.DataFrame, series: dict, eligible: np.ndarray) -> tuple[dict,
             d = t[f"{ghm}_{stat}"] - t[f"obs_{stat}"]
             ok = d.notna()
             both = t.loc[ok]
-            shuffled = [(np.abs(rng.permutation(both[f"{ghm}_{stat}"].values) - both[f"obs_{stat}"].values) <= 10).mean()
-                        for _ in range(500)]
+            shuffled = [
+                (
+                    np.abs(
+                        rng.permutation(both[f"{ghm}_{stat}"].values) - both[f"obs_{stat}"].values
+                    )
+                    <= 10
+                ).mean()
+                for _ in range(500)
+            ]
             res[stat] = dict(
-                n_cells=int(ok.sum()), n_cells_eligible=int((ok & t["eligible"]).sum()),
-                median_diff=float(d[ok].median()), q25=float(d[ok].quantile(0.25)), q75=float(d[ok].quantile(0.75)),
+                n_cells=int(ok.sum()),
+                n_cells_eligible=int((ok & t["eligible"]).sum()),
+                median_diff=float(d[ok].median()),
+                q25=float(d[ok].quantile(0.25)),
+                q75=float(d[ok].quantile(0.75)),
                 share_within_10yr=float((d[ok].abs() <= 10).mean()),
                 share_within_10yr_cells_shuffled_mean=float(np.mean(shuffled)),
                 model_lowest_median_year=float(both[f"{ghm}_{stat}"].median()),
                 obs_median_year=float(both[f"obs_{stat}"].median()),
                 n_eligible_share_within_10yr=float((d[ok & t["eligible"]].abs() <= 10).mean())
-                if (ok & t["eligible"]).sum() else None)
+                if (ok & t["eligible"]).sum()
+                else None,
+            )
         out[ghm] = res
     lat, lon = t["lat"].values, t["lon"].values
     out["boxes"] = {}
@@ -505,7 +617,9 @@ def timing(obs: pd.DataFrame, series: dict, eligible: np.ndarray) -> tuple[dict,
                 rec[f"obs_{stat}_median"] = float(sub[f"obs_{stat}"].median())
                 for ghm in GHMS:
                     rec[f"{ghm}_{stat}_median"] = float(sub[f"{ghm}_{stat}"].median())
-                    rec[f"{ghm}_{stat}_diff_median"] = float((sub[f"{ghm}_{stat}"] - sub[f"obs_{stat}"]).median())
+                    rec[f"{ghm}_{stat}_diff_median"] = float(
+                        (sub[f"{ghm}_{stat}"] - sub[f"obs_{stat}"]).median()
+                    )
         out["boxes"][name] = rec
     return out, t
 
@@ -527,12 +641,17 @@ def timing_nulls(obs: pd.DataFrame, series: dict, eligible: np.ndarray, n_perm: 
     box = (rc[:, 0] // 10) * 1000 + rc[:, 1] // 10
     obs_stats = np.array([record_stats(i + 1901, v) for _, _, i, v in cells])
     first_after = np.array([(record_stats(i + 1901, v)[1] - (i[0] + 1901)) for _, _, i, v in cells])
-    out = dict(cells=len(cells),
-               obs_first_low_years_after_record_start=dict(
-                   n=int(np.isfinite(first_after).sum()), median=float(np.nanmedian(first_after)),
-                   q25=float(np.nanpercentile(first_after, 25)), q75=float(np.nanpercentile(first_after, 75))),
-               definition="model sampled only on the observed years of the cell; first new low = first valid "
-                          "year after the first 10 valid years with a value below the minimum of those 10")
+    out = dict(
+        cells=len(cells),
+        obs_first_low_years_after_record_start=dict(
+            n=int(np.isfinite(first_after).sum()),
+            median=float(np.nanmedian(first_after)),
+            q25=float(np.nanpercentile(first_after, 25)),
+            q75=float(np.nanpercentile(first_after, 75)),
+        ),
+        definition="model sampled only on the observed years of the cell; first new low = first valid "
+        "year after the first 10 valid years with a value below the minimum of those 10",
+    )
     rng = np.random.default_rng(SEED)
 
     def metrics(model_stats: np.ndarray, mask: np.ndarray) -> dict:
@@ -546,18 +665,36 @@ def timing_nulls(obs: pd.DataFrame, series: dict, eligible: np.ndarray, n_perm: 
     for ghm in GHMS:
         full = np.array([series[ghm][:, r, c] for r, c, _, _ in cells])
         good = np.isfinite(full).all(1)
+
         def stats_for(source: np.ndarray) -> np.ndarray:
-            return np.array([record_stats(i + 1901, source[k][i]) if np.isfinite(source[k][i]).all()
-                             else (np.nan, np.nan) for k, (_, _, i, _) in enumerate(cells)])
+            return np.array(
+                [
+                    record_stats(i + 1901, source[k][i])
+                    if np.isfinite(source[k][i]).all()
+                    else (np.nan, np.nan)
+                    for k, (_, _, i, _) in enumerate(cells)
+                ]
+            )
+
         subsets = {"all": np.ones(len(cells), bool), "eligible": elig}
         res = {"actual": {s: metrics(stats_for(full), m) for s, m in subsets.items()}}
-        nulls = {"other_cell_anywhere": [], "other_cell_same_5deg_box": [], "time_shuffled_own_series": []}
+        nulls = {
+            "other_cell_anywhere": [],
+            "other_cell_same_5deg_box": [],
+            "time_shuffled_own_series": [],
+        }
         idx_good = np.where(good)[0]
         for _ in range(n_perm):
             j = rng.choice(idx_good, len(cells))
             nulls["other_cell_anywhere"].append(stats_for(full[j]))
-            jb = np.array([rng.choice(cand) if len(cand := idx_good[(box[idx_good] == box[k]) & (idx_good != k)])
-                           else -1 for k in range(len(cells))])
+            jb = np.array(
+                [
+                    rng.choice(cand)
+                    if len(cand := idx_good[(box[idx_good] == box[k]) & (idx_good != k)])
+                    else -1
+                    for k in range(len(cells))
+                ]
+            )
             sb = stats_for(full[np.where(jb >= 0, jb, 0)])
             sb[jb < 0] = np.nan
             nulls["other_cell_same_5deg_box"].append(sb)
@@ -569,12 +706,19 @@ def timing_nulls(obs: pd.DataFrame, series: dict, eligible: np.ndarray, n_perm: 
             res[name] = {}
             for s, m in subsets.items():
                 per = [metrics(st, m) for st in runs]
-                res[name][s] = {stat: dict(
-                    within10_mean=float(np.mean([p[stat][0] for p in per])),
-                    within10_range95=[float(v) for v in np.percentile([p[stat][0] for p in per], [2.5, 97.5])],
-                    median_abs_diff_mean=float(np.mean([p[stat][1] for p in per])),
-                    median_abs_diff_range95=[float(v) for v in np.percentile([p[stat][1] for p in per], [2.5, 97.5])])
-                    for stat in ("lowest", "first_low")}
+                res[name][s] = {
+                    stat: dict(
+                        within10_mean=float(np.mean([p[stat][0] for p in per])),
+                        within10_range95=[
+                            float(v) for v in np.percentile([p[stat][0] for p in per], [2.5, 97.5])
+                        ],
+                        median_abs_diff_mean=float(np.mean([p[stat][1] for p in per])),
+                        median_abs_diff_range95=[
+                            float(v) for v in np.percentile([p[stat][1] for p in per], [2.5, 97.5])
+                        ],
+                    )
+                    for stat in ("lowest", "first_low")
+                }
         out[ghm] = res
     return out
 
@@ -623,12 +767,28 @@ def main() -> None:
     for w, (y0, y1) in WINDOWS.items():
         tr = window_trends(long, y0, y1)
         wells[w] = st.join(tr, how="inner")
-    depth_mean = long[(long["year"] >= 2000) & (long["year"] <= 2014)].groupby("id")["DepthToWater_m"].mean()
+    depth_mean = (
+        long[(long["year"] >= 2000) & (long["year"] <= 2014)].groupby("id")["DepthToWater_m"].mean()
+    )
     for w in WINDOWS:
         wells[w]["mean_depth"] = depth_mean.reindex(wells[w].index).values
         result.setdefault("wells_with_trend", {})[w] = int(len(wells[w]))
-    table = wells["2000_2014"].reset_index()[["id", "lat", "lon", "row", "col", "src", "country", "continent",
-                                              "n_win", "ols", "ts", "mean_depth"]]
+    table = wells["2000_2014"].reset_index()[
+        [
+            "id",
+            "lat",
+            "lon",
+            "row",
+            "col",
+            "src",
+            "country",
+            "continent",
+            "n_win",
+            "ols",
+            "ts",
+            "mean_depth",
+        ]
+    ]
     table.to_csv(args.out / "well_trend_comparison_wells.csv.gz", index=False)
 
     cells, counts = {}, {}
@@ -642,22 +802,38 @@ def main() -> None:
     lon_g = np.repeat(cell_center(0, np.arange(720))[1][None, :], 360, axis=0)
 
     log("trend comparison")
-    result["cell_counts"] = {f"{w}|min_wells={m}": int(np.isfinite(cells[(w, 'ts', m)]).sum())
-                             for w in WINDOWS for m in (1, 3, 10)}
-    result["cell_counts_eligible"] = {f"{w}|min_wells={m}": int((np.isfinite(cells[(w, 'ts', m)]) & eligible).sum())
-                                      for w in WINDOWS for m in (1, 3, 10)}
+    result["cell_counts"] = {
+        f"{w}|min_wells={m}": int(np.isfinite(cells[(w, "ts", m)]).sum())
+        for w in WINDOWS
+        for m in (1, 3, 10)
+    }
+    result["cell_counts_eligible"] = {
+        f"{w}|min_wells={m}": int((np.isfinite(cells[(w, "ts", m)]) & eligible).sum())
+        for w in WINDOWS
+        for m in (1, 3, 10)
+    }
     result["trend_comparison"] = trend_comparison(cells, trends, eligible, lat_g, lon_g)
     result["observed_trend_distribution"] = {
-        w: dict(wells=int(len(wells[w])), ts_median=float(wells[w]["ts"].median()),
-                ts_quartiles=[float(v) for v in wells[w]["ts"].quantile([0.25, 0.75])],
-                share_declining=float((wells[w]["ts"] < 0).mean()),
-                share_decline_gt_0p1=float((wells[w]["ts"] < -0.1).mean()))
-        for w in WINDOWS}
+        w: dict(
+            wells=int(len(wells[w])),
+            ts_median=float(wells[w]["ts"].median()),
+            ts_quartiles=[float(v) for v in wells[w]["ts"].quantile([0.25, 0.75])],
+            share_declining=float((wells[w]["ts"] < 0).mean()),
+            share_decline_gt_0p1=float((wells[w]["ts"] < -0.1).mean()),
+        )
+        for w in WINDOWS
+    }
     result["model_trend_summary"] = {
-        f"{ghm}|{w}": dict(head_median_m_yr_eligible=float(np.nanmedian(trends[(ghm, w)]["head"][eligible])),
-                           storage_median_mm_yr_eligible=float(np.nanmedian(trends[(ghm, w)]["storage"][eligible])),
-                           share_eligible_declining=float((trends[(ghm, w)]["head"][eligible] < 0).mean()))
-        for ghm in GHMS for w in WINDOWS}
+        f"{ghm}|{w}": dict(
+            head_median_m_yr_eligible=float(np.nanmedian(trends[(ghm, w)]["head"][eligible])),
+            storage_median_mm_yr_eligible=float(
+                np.nanmedian(trends[(ghm, w)]["storage"][eligible])
+            ),
+            share_eligible_declining=float((trends[(ghm, w)]["head"][eligible] < 0).mean()),
+        )
+        for ghm in GHMS
+        for w in WINDOWS
+    }
     log("depth proxy")
     result["depth_proxy"] = depth_proxy(wells["2000_2014"], trends, eligible)
     log("timing")

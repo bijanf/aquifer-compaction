@@ -1,10 +1,13 @@
 """
 Global-total bar chart: ensemble mean with inter-model 5-95% range per SSP.
 """
+
 import json
 from pathlib import Path
-import numpy as np
+
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -33,9 +36,17 @@ def main():
 
     fig, ax = plt.subplots(figsize=(8, 5))
     x = np.arange(len(SSP_ORDER))
-    bars = ax.bar(x, means, color=SSP_COLORS, edgecolor="black", linewidth=0.5, width=0.6)
-    ax.errorbar(x, means, yerr=[lo_err, hi_err], fmt="none", ecolor="black",
-                capsize=5, capthick=1.5, linewidth=1.5)
+    ax.bar(x, means, color=SSP_COLORS, edgecolor="black", linewidth=0.5, width=0.6)
+    ax.errorbar(
+        x,
+        means,
+        yerr=[lo_err, hi_err],
+        fmt="none",
+        ecolor="black",
+        capsize=5,
+        capthick=1.5,
+        linewidth=1.5,
+    )
 
     for i, (m, n) in enumerate(zip(means, n_models)):
         ax.text(i, m + hi_err[i] + 0.01, f"n={n}", ha="center", va="bottom", fontsize=9)

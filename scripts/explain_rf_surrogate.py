@@ -4,6 +4,7 @@ subsiding pixels (Central Valley, Tehran, Indo-Gangetic).
 Outputs: figures/rf_surrogate.{pdf,png},
 figures/surrogate_fidelity.json
 """
+
 from __future__ import annotations
 
 import json
@@ -11,6 +12,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -59,8 +61,8 @@ DISPLAY = {
 # Archetypal pixels for decision-path walk-through.
 PROBE_PIXELS = [
     ("Central Valley", -120.0, 36.5),
-    ("Tehran",           51.4, 35.7),
-    ("Indo-Gangetic",    77.0, 28.0),
+    ("Tehran", 51.4, 35.7),
+    ("Indo-Gangetic", 77.0, 28.0),
 ]
 
 N_TRAIN_MAX = 50_000
@@ -80,10 +82,7 @@ def load_training_table(predictors_dir: Path) -> tuple[pd.DataFrame, np.ndarray,
     y = sub_arr[rows, cols].astype(np.int32)
     print(f"  target-valid pixels: {len(y):,}")
 
-    predictor_paths = sorted(
-        p for p in predictors_dir.glob("*.tif")
-        if p.stem != "Subsidence"
-    )
+    predictor_paths = sorted(p for p in predictors_dir.glob("*.tif") if p.stem != "Subsidence")
 
     feature_values = {}
     for p in predictor_paths:
@@ -129,14 +128,21 @@ def train_rf(X: pd.DataFrame, y: np.ndarray) -> RandomForestClassifier:
     return clf
 
 
-def fit_surrogate(rf: RandomForestClassifier, X: pd.DataFrame) -> tuple[DecisionTreeClassifier, float]:
+def fit_surrogate(
+    rf: RandomForestClassifier, X: pd.DataFrame
+) -> tuple[DecisionTreeClassifier, float]:
     """Fit depth-3 CART surrogate to RF's argmax predictions."""
     y_rf = rf.predict(X)
     X_tr, X_te, y_tr, y_te = train_test_split(
-        X, y_rf, test_size=0.3, random_state=RANDOM_STATE, stratify=y_rf,
+        X,
+        y_rf,
+        test_size=0.3,
+        random_state=RANDOM_STATE,
+        stratify=y_rf,
     )
     surrogate = DecisionTreeClassifier(
-        max_depth=4, random_state=RANDOM_STATE,
+        max_depth=4,
+        random_state=RANDOM_STATE,
     )
     surrogate.fit(X_tr, y_tr)
     fidelity = accuracy_score(y_te, surrogate.predict(X_te))
@@ -160,7 +166,8 @@ def render_surrogate(surrogate: DecisionTreeClassifier, feature_names: list[str]
     )
     ax.set_title(
         "Depth-4 CART surrogate of the 300-tree / depth-14 random forest",
-        fontsize=11, fontweight="bold",
+        fontsize=11,
+        fontweight="bold",
     )
     out_pdf = FIG_DIR / "rf_surrogate.pdf"
     fig.savefig(out_pdf, dpi=220, bbox_inches="tight")
@@ -181,7 +188,7 @@ def nearest_valid_pixel(target_row: int, target_col: int, meta: dict) -> int | N
     cols = meta["cols"]
     d2 = (rows - target_row) ** 2 + (cols - target_col) ** 2
     idx = int(np.argmin(d2))
-    if d2[idx] > 200 ** 2:  # >4 degrees away -> no nearby valid pixel
+    if d2[idx] > 200**2:  # >4 degrees away -> no nearby valid pixel
         return None
     return idx
 
@@ -201,10 +208,17 @@ def trace_decision_path(
         target_row, target_col = lonlat_to_rowcol(lon, lat, meta["ref_transform"])
         idx = nearest_valid_pixel(target_row, target_col, meta)
         if idx is None:
-            rows.append(dict(
-                name=name, lon=lon, lat=lat, rf_class=None, surrogate_class=None,
-                path=[], note="no valid pixel within 4 deg",
-            ))
+            rows.append(
+                dict(
+                    name=name,
+                    lon=lon,
+                    lat=lat,
+                    rf_class=None,
+                    surrogate_class=None,
+                    path=[],
+                    note="no valid pixel within 4 deg",
+                )
+            )
             continue
 
         x = X.iloc[idx].values.reshape(1, -1)
@@ -225,13 +239,17 @@ def trace_decision_path(
                 node_id = tree.children_right[node_id]
             path_steps.append(step)
 
-        rows.append(dict(
-            name=name, lon=lon, lat=lat,
-            rf_class=CLASS_LABELS[rf_cls],
-            surrogate_class=CLASS_LABELS[sur_cls],
-            path=path_steps,
-            note="",
-        ))
+        rows.append(
+            dict(
+                name=name,
+                lon=lon,
+                lat=lat,
+                rf_class=CLASS_LABELS[rf_cls],
+                surrogate_class=CLASS_LABELS[sur_cls],
+                path=path_steps,
+                note="",
+            )
+        )
     return rows
 
 
@@ -244,7 +262,7 @@ def main():
 
     print("[surrogate] fitting depth-4 CART surrogate")
     surrogate, fidelity = fit_surrogate(rf, X)
-    print(f"  surrogate fidelity on held-out 30%: {fidelity*100:.1f}%")
+    print(f"  surrogate fidelity on held-out 30%: {fidelity * 100:.1f}%")
 
     print("[surrogate] rendering tree diagram")
     render_surrogate(surrogate, list(X.columns))
@@ -258,8 +276,7 @@ def main():
         "n_features": int(X.shape[1]),
         "feature_names": list(X.columns),
         "probes": [
-            dict(name=r["name"], rf=r["rf_class"], surrogate=r["surrogate_class"],
-                 path=r["path"])
+            dict(name=r["name"], rf=r["rf_class"], surrogate=r["surrogate_class"], path=r["path"])
             for r in paths
         ],
     }

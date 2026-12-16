@@ -7,12 +7,14 @@ For 16 cases (b = 30, 100 m; Kv = 1e-9, 1e-10 m/s; oscillation amplitude 0, 10, 
 Outputs: model_output/physics/lumped_vs_pde_benchmark.json,
 figures/lumped_vs_pde_benchmark.{pdf,png}
 """
+
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -25,24 +27,27 @@ JSON_OUT.parent.mkdir(parents=True, exist_ok=True)
 
 try:
     from scripts.figure_style import apply_style
+
     apply_style()
 except Exception:
     pass
 
 S_PER_YR = 365.25 * 86400.0
 S_SKV = 3.0e-4  # 1/m — log-mean of Hoffmann 2003 sand/clay end-members
-DECLINE_RATE_M_PER_YR = 0.5      # linear aquifer-head decline
-H_AQ_INITIAL_M = 20.0            # initial aquifer head above preconsolidation
+DECLINE_RATE_M_PER_YR = 0.5  # linear aquifer-head decline
+H_AQ_INITIAL_M = 20.0  # initial aquifer head above preconsolidation
 T_TOTAL_YR = 100.0
-DT_YR = 0.05                     # 18-day step; well below the 1-yr period
-H_PC = 0.0                       # preconsolidation head (initial)
+DT_YR = 0.05  # 18-day step; well below the 1-yr period
+H_PC = 0.0  # preconsolidation head (initial)
 
 
 def _h_aq(t: np.ndarray, osc_amp: float, period_yr: float = 1.0) -> np.ndarray:
     """Aquifer-side head: linear decline from +20 m + sinusoidal annual irrigation.
     Breach (h < 0) occurs around t ~ 40 yr under the linear part."""
-    return H_AQ_INITIAL_M - DECLINE_RATE_M_PER_YR * t + osc_amp * H_AQ_INITIAL_M * np.sin(
-        2 * np.pi * t / period_yr
+    return (
+        H_AQ_INITIAL_M
+        - DECLINE_RATE_M_PER_YR * t
+        + osc_amp * H_AQ_INITIAL_M * np.sin(2 * np.pi * t / period_yr)
     )
 
 
@@ -58,8 +63,11 @@ def _solve_riley(t: np.ndarray, h_aq: np.ndarray, tau_yr: float) -> np.ndarray:
 
 
 def _solve_pde(
-    t: np.ndarray, h_aq: np.ndarray,
-    b_m: float, K_v_m_per_s: float, n_z: int = 41,
+    t: np.ndarray,
+    h_aq: np.ndarray,
+    b_m: float,
+    K_v_m_per_s: float,
+    n_z: int = 41,
 ) -> np.ndarray:
     """1D diffusion solve, return depth-averaged head per timestep.
 
@@ -82,7 +90,7 @@ def _solve_pde(
     avg[0] = h.mean()
     for i in range(1, len(t)):
         dt = t[i] - t[i - 1]
-        r = D_m2_per_yr * dt / dz ** 2
+        r = D_m2_per_yr * dt / dz**2
         n = n_z
         a = np.full(n - 1, -r)
         b_diag = np.full(n, 1.0 + 2 * r)
@@ -142,7 +150,7 @@ def main() -> None:
     cases = []
     for b_m in (30.0, 100.0):
         for K_v in (1.0e-9, 1.0e-10):
-            tau_yr = b_m ** 2 * S_SKV / (np.pi ** 2 * K_v) / S_PER_YR
+            tau_yr = b_m**2 * S_SKV / (np.pi**2 * K_v) / S_PER_YR
             for osc in (0.0, 0.10, 0.30, 0.50):
                 h_aq = _h_aq(t, osc)
                 h_riley = _solve_riley(t, h_aq, tau_yr)
@@ -150,20 +158,28 @@ def main() -> None:
                 by_riley = _breach_year(t, h_riley)
                 by_pde = _breach_year(t, h_pde)
                 delta_by = by_riley - by_pde
-                cases.append(dict(
-                    b_m=b_m, K_v_m_per_s=K_v, tau_yr=tau_yr,
-                    osc_amp=osc,
-                    breach_year_riley=by_riley,
-                    breach_year_pde=by_pde,
-                    delta_breach_year=delta_by,
-                    max_dev_h_m=float(np.max(np.abs(h_riley - h_pde))),
-                ))
-                print(f"  b={b_m:5.0f}m  K_v={K_v:.0e}  tau={tau_yr:7.2f}yr  "
-                      f"osc={osc:.2f}  BY_Riley={by_riley:6.2f}  "
-                      f"BY_PDE={by_pde:6.2f}  delta={delta_by:+5.2f} yr  "
-                      f"max|h_R-h_P|={cases[-1]['max_dev_h_m']:.3f} m")
+                cases.append(
+                    dict(
+                        b_m=b_m,
+                        K_v_m_per_s=K_v,
+                        tau_yr=tau_yr,
+                        osc_amp=osc,
+                        breach_year_riley=by_riley,
+                        breach_year_pde=by_pde,
+                        delta_breach_year=delta_by,
+                        max_dev_h_m=float(np.max(np.abs(h_riley - h_pde))),
+                    )
+                )
+                print(
+                    f"  b={b_m:5.0f}m  K_v={K_v:.0e}  tau={tau_yr:7.2f}yr  "
+                    f"osc={osc:.2f}  BY_Riley={by_riley:6.2f}  "
+                    f"BY_PDE={by_pde:6.2f}  delta={delta_by:+5.2f} yr  "
+                    f"max|h_R-h_P|={cases[-1]['max_dev_h_m']:.3f} m"
+                )
 
-    deltas = np.array([c["delta_breach_year"] for c in cases if np.isfinite(c["delta_breach_year"])])
+    deltas = np.array(
+        [c["delta_breach_year"] for c in cases if np.isfinite(c["delta_breach_year"])]
+    )
     summary = dict(
         cases=cases,
         n_cases=len(cases),
@@ -179,18 +195,23 @@ def main() -> None:
 
     # Figure: single-panel bar chart of Delta_BY per case (16 cases)
     fig, ax1 = plt.subplots(1, 1, figsize=(5.4, 4.0))
-    labels = [f"b={c['b_m']:.0f}\nKv={c['K_v_m_per_s']:.0e}\nosc={c['osc_amp']:.0%}"
-              for c in cases]
+    labels = [f"b={c['b_m']:.0f}\nKv={c['K_v_m_per_s']:.0e}\nosc={c['osc_amp']:.0%}" for c in cases]
     deltas = np.array([c["delta_breach_year"] for c in cases])
     valid = np.isfinite(deltas)
-    ax1.bar(np.arange(len(cases))[valid], deltas[valid],
-            color="#1b7c83", edgecolor="#0e3d40", linewidth=0.5)
+    ax1.bar(
+        np.arange(len(cases))[valid],
+        deltas[valid],
+        color="#1b7c83",
+        edgecolor="#0e3d40",
+        linewidth=0.5,
+    )
     ax1.axhline(0, color="#333", lw=0.6)
     ax1.axhline(2, color="#9e2a2b", lw=0.6, ls="--")
     ax1.axhline(-2, color="#9e2a2b", lw=0.6, ls="--")
     ax1.set_xticks(np.arange(len(cases))[valid])
-    ax1.set_xticklabels([labels[i] for i in range(len(cases)) if valid[i]],
-                        rotation=90, fontsize=5.5)
+    ax1.set_xticklabels(
+        [labels[i] for i in range(len(cases)) if valid[i]], rotation=90, fontsize=5.5
+    )
     ax1.set_ylabel("BY$_{\\mathrm{Riley}}$ - BY$_{\\mathrm{PDE}}$ (yr)", fontsize=8.5)
     ax1.tick_params(axis="y", labelsize=7)
 

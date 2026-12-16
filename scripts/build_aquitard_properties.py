@@ -5,6 +5,7 @@ outside the aquitard-eligibility mask of lithology_extent_mask.py are NaN.
 Outputs: <data>/aquitard_props/{b,Sskv,Sske,tau_b}.tif
 Usage: python scripts/build_aquitard_properties.py [--kv 5e-10]
 """
+
 from __future__ import annotations
 
 import argparse
@@ -17,7 +18,7 @@ import rasterio
 # Allow ``import src.consolidation`` when running as a script from the repo.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from config import PREDICTORS_DIR, _CACHE  # noqa: E402
+from config import _CACHE, PREDICTORS_DIR  # noqa: E402
 from src.consolidation import (  # noqa: E402
     KV_DEFAULT,
     drainage_timescale,
@@ -55,9 +56,16 @@ def _read(path: Path) -> tuple[np.ndarray, dict]:
 
 def _write(path: Path, arr: np.ndarray, ref_profile: dict) -> None:
     profile = ref_profile.copy()
-    profile.update(dtype="float32", count=1, nodata=np.float32(-9999.0),
-                   compress="deflate", predictor=3, tiled=True,
-                   blockxsize=512, blockysize=512)
+    profile.update(
+        dtype="float32",
+        count=1,
+        nodata=np.float32(-9999.0),
+        compress="deflate",
+        predictor=3,
+        tiled=True,
+        blockxsize=512,
+        blockysize=512,
+    )
     out = np.where(np.isfinite(arr), arr, -9999.0).astype(np.float32)
     with rasterio.open(path, "w", **profile) as dst:
         dst.write(out, 1)
@@ -72,15 +80,14 @@ def build(kv: float = KV_DEFAULT) -> None:
     thick_sed, _ = _read(SEDIMENT_THICKNESS)
 
     if clay.shape != conf.shape:
-        raise ValueError(
-            f"Grid mismatch: clay {clay.shape} vs confining {conf.shape}"
-        )
+        raise ValueError(f"Grid mismatch: clay {clay.shape} vs confining {conf.shape}")
 
     # Aquitard-eligibility mask: clay-rich AND confining-present.
     eligible = (clay > CLAY_THRESHOLD) & (conf > CONFINING_THRESHOLD)
     eligible &= np.isfinite(clay) & np.isfinite(conf)
-    print(f"  eligible cells: {eligible.sum():,} / {eligible.size:,} "
-          f"({100 * eligible.mean():.2f}%)")
+    print(
+        f"  eligible cells: {eligible.sum():,} / {eligible.size:,} ({100 * eligible.mean():.2f}%)"
+    )
 
     # b: the drainable-aquitard thickness is the larger of (i) the
     # measured clay-layer thickness and (ii) the clay-fraction-weighted
@@ -105,8 +112,12 @@ def build(kv: float = KV_DEFAULT) -> None:
     tau = np.where(eligible, tau, np.nan)
 
     # Print a quick diagnostic histogram summary.
-    for name, arr in [("b [m]", b), ("Sskv [1/m]", sskv),
-                      ("Sske [1/m]", sske), ("tau_b [yr]", tau)]:
+    for name, arr in [
+        ("b [m]", b),
+        ("Sskv [1/m]", sskv),
+        ("Sske [1/m]", sske),
+        ("tau_b [yr]", tau),
+    ]:
         v = arr[np.isfinite(arr)]
         if v.size:
             print(
@@ -127,7 +138,9 @@ def build(kv: float = KV_DEFAULT) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--kv", type=float, default=KV_DEFAULT,
+        "--kv",
+        type=float,
+        default=KV_DEFAULT,
         help=f"Vertical hydraulic conductivity (m/s), default {KV_DEFAULT:g}.",
     )
     args = parser.parse_args()

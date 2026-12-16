@@ -2,6 +2,7 @@
 Recomputes the per-cell field exactly as storage_headroom.py does (V = (h_eff - h_pc) * Sy * cell area over cells that are
 responsive, have ensemble-mean inelastic change <= 1e-6 m and h_eff - h_pc > 0) and checks it against data/analysis/storage_headroom.json.
 Output: figures/FigS_headroom.{pdf,png}"""
+
 from __future__ import annotations
 
 import json
@@ -10,18 +11,18 @@ import os
 for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ.setdefault(k, "4")
 
-import numpy as np
 import cartopy.crs as ccrs
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.colors import LogNorm
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 import common as c
-from threshold_crossing import REGION_RULES, region_label
-from storage_headroom import cell_area
 import figure_style_supplement as fs
 import main_figure_helpers as mh
+from storage_headroom import cell_area
+from threshold_crossing import REGION_RULES, region_label
 
 OUT = fs.FIGDIR
 W, H = 183.0, 172.0
@@ -31,7 +32,10 @@ SY = (0.05, 0.12, 0.25)
 
 def field():
     st = c.load_states("watergap", ("h_eff", "h_pc", "delta_inel", "delta_elas"))
-    mean = {k: np.nanmean(np.stack([s[k] for s in st.values()]), axis=0) for k in next(iter(st.values()))}
+    mean = {
+        k: np.nanmean(np.stack([s[k] for s in st.values()]), axis=0)
+        for k in next(iter(st.values()))
+    }
     resp = (np.abs(mean["delta_elas"]) > 1e-6) | (np.abs(mean["delta_inel"]) > 1e-6)
     dh = mean["h_eff"] - mean["h_pc"]
     m = resp & ~(mean["delta_inel"] > 1e-6) & (dh > 0)
@@ -56,17 +60,38 @@ def main():
     lo, hi = float(np.nanmin(cell)), float(np.nanmax(cell))
     vmin, vmax = 10 ** np.floor(np.log10(lo)), 10 ** np.ceil(np.log10(hi))
     cmap = plt.get_cmap("viridis_r")
-    im = ax.scatter(LON[k][o], LAT[k][o], c=cell[k][o], s=2.6, marker="s", linewidths=0, cmap=cmap,
-                    norm=LogNorm(vmin, vmax), transform=ccrs.PlateCarree(), zorder=2, rasterized=True)
+    im = ax.scatter(
+        LON[k][o],
+        LAT[k][o],
+        c=cell[k][o],
+        s=2.6,
+        marker="s",
+        linewidths=0,
+        cmap=cmap,
+        norm=LogNorm(vmin, vmax),
+        transform=ccrs.PlateCarree(),
+        zorder=2,
+        rasterized=True,
+    )
     ax.set_extent([-180, 180, mh.LAT_MIN, mh.LAT_MAX], crs=ccrs.PlateCarree())
     fs.fig_label(fig, SIZE, "a", 2, 2)
     cb_top = 4 + h + 3
     cax = fs.axmm(fig, SIZE, mh.top_box(H, 30, cb_top, 90, 3.2))
     cb = fig.colorbar(im, cax=cax, orientation="horizontal")
-    cb.set_label("Modelled storage headroom (km$^3$ per half-degree cell, specific yield 0.12)", labelpad=2)
+    cb.set_label(
+        "Modelled storage headroom (km$^3$ per half-degree cell, specific yield 0.12)", labelpad=2
+    )
     cb.outline.set_linewidth(0.4)
-    mh.legend_box(fig, SIZE, cb_top - 2.5, 130, 48, 8.0, [Patch(facecolor="#d9d9d9", edgecolor="#888888", linewidth=0.4)],
-                  ["Land without headroom"])
+    mh.legend_box(
+        fig,
+        SIZE,
+        cb_top - 2.5,
+        130,
+        48,
+        8.0,
+        [Patch(facecolor="#d9d9d9", edgecolor="#888888", linewidth=0.4)],
+        ["Land without headroom"],
+    )
     # panel b
     names = [n for n, _ in REGION_RULES] + ["Other"]
     reg = {}
@@ -84,7 +109,10 @@ def main():
     for i, n in enumerate(order):
         v05, v12, v25 = reg[n]
         axb.barh(i, v12, height=0.5, color=fs.NAVY, edgecolor=fs.NAVY, zorder=2)
-        for kw in (dict(color="white", lw=1.8, zorder=3, solid_capstyle="butt"), dict(color="black", lw=0.9, zorder=4)):
+        for kw in (
+            dict(color="white", lw=1.8, zorder=3, solid_capstyle="butt"),
+            dict(color="black", lw=0.9, zorder=4),
+        ):
             axb.plot([v05, v25], [i, i], **kw)
             axb.plot([v05, v05], [i - 0.2, i + 0.2], **kw)
             axb.plot([v25, v25], [i - 0.2, i + 0.2], **kw)
@@ -93,18 +121,54 @@ def main():
     axb.set_yticklabels(order)
     axb.set_xlim(0, capmax * 1.24)
     axb.spines["right"].set_visible(False)
-    axb.text(col_x, 1.02, "Value at specific yield\n0.12 (km$^3$)", transform=axb.get_xaxis_transform(), ha="right", va="bottom", fontsize=6, linespacing=1.1)
+    axb.text(
+        col_x,
+        1.02,
+        "Value at specific yield\n0.12 (km$^3$)",
+        transform=axb.get_xaxis_transform(),
+        ha="right",
+        va="bottom",
+        fontsize=6,
+        linespacing=1.1,
+    )
     axb.set_ylim(-0.6, len(order) - 0.4)
     axb.set_xlabel("Modelled storage headroom (km$^3$)")
-    hs = [Patch(facecolor=fs.NAVY, edgecolor=fs.NAVY), Line2D([], [], color="black", lw=0.9, marker="|", ms=4)]
-    mh.legend_box(fig, SIZE, b_top + bh + 11, 50, 130, 8.5, hs,
-                  ["Value at specific yield 0.12 (km$^3$), printed in the right-hand column", "Range from specific yield 0.05 to 0.25"])
+    hs = [
+        Patch(facecolor=fs.NAVY, edgecolor=fs.NAVY),
+        Line2D([], [], color="black", lw=0.9, marker="|", ms=4),
+    ]
+    mh.legend_box(
+        fig,
+        SIZE,
+        b_top + bh + 11,
+        50,
+        130,
+        8.5,
+        hs,
+        [
+            "Value at specific yield 0.12 (km$^3$), printed in the right-hand column",
+            "Range from specific yield 0.05 to 0.25",
+        ],
+    )
     fs.fig_label(fig, SIZE, "b", 2, b_top - 4)
     OUT.mkdir(parents=True, exist_ok=True)
     fs.save(fig, OUT, "FigS_headroom")
     shares = {n: reg[n][1] / vol[0.12] for n in reg}
-    print(json.dumps(dict(n=int(m.sum()), share_of_10857=m.sum() / 10857, vol=vol, median_m=float(np.median(dh[m])),
-                          cell_min=lo, cell_max=hi, regions=reg, shares=shares), indent=1))
+    print(
+        json.dumps(
+            dict(
+                n=int(m.sum()),
+                share_of_10857=m.sum() / 10857,
+                vol=vol,
+                median_m=float(np.median(dh[m])),
+                cell_min=lo,
+                cell_max=hi,
+                regions=reg,
+                shares=shares,
+            ),
+            indent=1,
+        )
+    )
 
 
 if __name__ == "__main__":

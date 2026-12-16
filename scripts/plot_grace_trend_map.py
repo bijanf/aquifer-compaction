@@ -4,19 +4,21 @@ by grace_watergap_bias.py::grace_trend_cm_per_yr().
 Input: model_output/grace/grace_trend_2002_2019.tif
 Output: figures/grace_trend_map.{pdf,png,svg}
 """
+
 from __future__ import annotations
 
 from pathlib import Path
 
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
-from cartopy.mpl.gridliner import LongitudeFormatter, LatitudeFormatter
 import matplotlib
+from cartopy.mpl.gridliner import LatitudeFormatter, LongitudeFormatter
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import TwoSlopeNorm
 import numpy as np
 import rasterio
+from matplotlib.colors import TwoSlopeNorm
 
 REPO = Path(__file__).resolve().parent.parent
 GRACE = REPO / "model_output" / "grace" / "grace_trend_2002_2019.tif"
@@ -39,18 +41,22 @@ def main():
 
     fig = plt.figure(figsize=(11.0, 5.8))
     gs = fig.add_gridspec(
-        nrows=2, ncols=1, height_ratios=[1.0, 0.045],
-        left=0.065, right=0.985, top=0.97, bottom=0.10, hspace=0.22,
+        nrows=2,
+        ncols=1,
+        height_ratios=[1.0, 0.045],
+        left=0.065,
+        right=0.985,
+        top=0.97,
+        bottom=0.10,
+        hspace=0.22,
     )
 
     ax = fig.add_subplot(gs[0, 0], projection=ccrs.PlateCarree())
     ax.set_extent([-180, 180, -90, 90], crs=ccrs.PlateCarree())
     ax.add_feature(cfeature.OCEAN, facecolor="#eaf2fb", zorder=0)
     ax.add_feature(cfeature.LAND, facecolor="#f5f3ef", zorder=1)
-    ax.add_feature(cfeature.COASTLINE, linewidth=0.4, color="#3a3a3a",
-                   zorder=3)
-    ax.add_feature(cfeature.BORDERS, linewidth=0.2, color="#8a8a8a",
-                   zorder=3)
+    ax.add_feature(cfeature.COASTLINE, linewidth=0.4, color="#3a3a3a", zorder=3)
+    ax.add_feature(cfeature.BORDERS, linewidth=0.2, color="#8a8a8a", zorder=3)
 
     norm = TwoSlopeNorm(vmin=-2.5, vcenter=0.0, vmax=2.5)
     cmap = plt.get_cmap("RdBu").copy()
@@ -59,9 +65,15 @@ def main():
     lons = np.linspace(-180, 180, W + 1)
     lats = np.linspace(90, -90, H + 1)
     im = ax.pcolormesh(
-        lons, lats, np.ma.masked_invalid(trend),
+        lons,
+        lats,
+        np.ma.masked_invalid(trend),
         transform=ccrs.PlateCarree(),
-        cmap=cmap, norm=norm, shading="flat", rasterized=True, zorder=2,
+        cmap=cmap,
+        norm=norm,
+        shading="flat",
+        rasterized=True,
+        zorder=2,
     )
 
     # Numerical longitude/latitude degree tick labels.  Longitude labels
@@ -83,8 +95,12 @@ def main():
 
     # Faint interior gridlines at the same intervals for readability.
     ax.gridlines(
-        xlocs=x_major, ylocs=y_major,
-        linewidth=0.25, color="0.55", alpha=0.5, zorder=4,
+        xlocs=x_major,
+        ylocs=y_major,
+        linewidth=0.25,
+        color="0.55",
+        alpha=0.5,
+        zorder=4,
         draw_labels=False,
     )
 

@@ -9,6 +9,7 @@ Input : predictor rasters located through config.PREDICTORS_DIR.
 Output: classifier_spatial_validation.json and
         classifier_spatial_validation_predictions.csv in --out.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -24,11 +25,14 @@ import rasterio
 from scipy import ndimage
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import (average_precision_score, confusion_matrix,
-                             log_loss, precision_recall_fscore_support,
-                             roc_auc_score)
-from sklearn.model_selection import (StratifiedGroupKFold, StratifiedKFold,
-                                     train_test_split)
+from sklearn.metrics import (
+    average_precision_score,
+    confusion_matrix,
+    log_loss,
+    precision_recall_fscore_support,
+    roc_auc_score,
+)
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold, train_test_split
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -46,13 +50,18 @@ CELL_DEG = 1.0
 
 # Primary specification: the training code used for the published model
 # (max_features=7, fractional minimum leaf size 1e-5, seed 567).
-RF_PRIMARY = dict(n_estimators=300, max_depth=14, min_samples_split=7,
-                  min_samples_leaf=1e-5, max_features=7,
-                  class_weight="balanced", oob_score=False)
+RF_PRIMARY = dict(
+    n_estimators=300,
+    max_depth=14,
+    min_samples_split=7,
+    min_samples_leaf=1e-5,
+    max_features=7,
+    class_weight="balanced",
+    oob_score=False,
+)
 # Secondary specification: the settings of the probability-map script
 # (library default max_features, default leaf size, seed 42).
-RF_SECONDARY = dict(n_estimators=300, max_depth=14, min_samples_split=7,
-                    class_weight="balanced")
+RF_SECONDARY = dict(n_estimators=300, max_depth=14, min_samples_split=7, class_weight="balanced")
 
 # Region names by bounding box of the region centre (lon_min, lon_max,
 # lat_min, lat_max); applied to the largest regions only.
@@ -120,12 +129,20 @@ def region_table(region, y, lon, lat):
     rows = []
     for rid in np.unique(region):
         m = region == rid
-        rows.append(dict(
-            region=int(rid), n=int(m.sum()),
-            lon_min=float(lon[m].min()), lon_max=float(lon[m].max()),
-            lat_min=float(lat[m].min()), lat_max=float(lat[m].max()),
-            n_class_1=int((y[m] == 1).sum()), n_class_5=int((y[m] == 5).sum()),
-            n_class_10=int((y[m] == 10).sum()), name=None))
+        rows.append(
+            dict(
+                region=int(rid),
+                n=int(m.sum()),
+                lon_min=float(lon[m].min()),
+                lon_max=float(lon[m].max()),
+                lat_min=float(lat[m].min()),
+                lat_max=float(lat[m].max()),
+                n_class_1=int((y[m] == 1).sum()),
+                n_class_5=int((y[m] == 5).sum()),
+                n_class_10=int((y[m] == 10).sum()),
+                name=None,
+            )
+        )
     for row in rows[:N_NAMED]:
         clon = 0.5 * (row["lon_min"] + row["lon_max"])
         clat = 0.5 * (row["lat_min"] + row["lat_max"])
@@ -151,13 +168,27 @@ def ece_and_table(p, o, n_bins=10):
     for b in range(n_bins):
         m = idx == b
         if m.sum() == 0:
-            table.append(dict(bin_low=edges[b], bin_high=edges[b + 1],
-                              mean_forecast=None, observed_frequency=None, count=0))
+            table.append(
+                dict(
+                    bin_low=edges[b],
+                    bin_high=edges[b + 1],
+                    mean_forecast=None,
+                    observed_frequency=None,
+                    count=0,
+                )
+            )
             continue
         mf, of = float(p[m].mean()), float(o[m].mean())
         ece += m.mean() * abs(mf - of)
-        table.append(dict(bin_low=float(edges[b]), bin_high=float(edges[b + 1]),
-                          mean_forecast=mf, observed_frequency=of, count=int(m.sum())))
+        table.append(
+            dict(
+                bin_low=float(edges[b]),
+                bin_high=float(edges[b + 1]),
+                mean_forecast=mf,
+                observed_frequency=of,
+                count=int(m.sum()),
+            )
+        )
     return float(ece), table
 
 
@@ -176,8 +207,7 @@ def score(y, proba, ref):
     """
     pred = CLASSES[np.argmax(proba, axis=1)]
     obs = onehot(y)
-    prec, rec, f1, sup = precision_recall_fscore_support(
-        y, pred, labels=CLASSES, zero_division=0)
+    prec, rec, f1, sup = precision_recall_fscore_support(y, pred, labels=CLASSES, zero_division=0)
     present = sup > 0
     out = dict(
         n=int(len(y)),
@@ -185,9 +215,12 @@ def score(y, proba, ref):
         balanced_accuracy=float(rec[present].mean()),
         f1_weighted=float((f1 * sup).sum() / sup.sum()),
         f1_macro=float(f1[present].mean()),
-        per_class={str(int(c)): dict(precision=float(prec[i]), recall=float(rec[i]),
-                                     f1=float(f1[i]), support=int(sup[i]))
-                   for i, c in enumerate(CLASSES)},
+        per_class={
+            str(int(c)): dict(
+                precision=float(prec[i]), recall=float(rec[i]), f1=float(f1[i]), support=int(sup[i])
+            )
+            for i, c in enumerate(CLASSES)
+        },
         confusion_matrix=confusion_matrix(y, pred, labels=CLASSES).tolist(),
     )
     brier = float(np.mean(np.sum((proba - obs) ** 2, axis=1)))
@@ -202,7 +235,8 @@ def score(y, proba, ref):
         ok = 0 < o.sum() < len(o)
         out["roc_auc_ovr"][str(int(c))] = safe(roc_auc_score, o, proba[:, i]) if ok else None
         out["average_precision"][str(int(c))] = (
-            safe(average_precision_score, o, proba[:, i]) if ok else None)
+            safe(average_precision_score, o, proba[:, i]) if ok else None
+        )
     out["binary_event_ge_1cm"] = score_binary(y, proba, ref)
     return out
 
@@ -220,9 +254,12 @@ def score_binary(y, proba, ref):
         prevalence=float(o.mean()),
         roc_auc=safe(roc_auc_score, o, p) if ok else None,
         average_precision=safe(average_precision_score, o, p) if ok else None,
-        brier=brier, brier_reference=brier_ref,
+        brier=brier,
+        brier_reference=brier_ref,
         brier_skill=1 - brier / brier_ref if brier_ref > 0 else None,
-        ece_10bins=ece, reliability=table)
+        ece_10bins=ece,
+        reliability=table,
+    )
 
 
 def fit_predict(rf_kwargs, seed, X_tr, y_tr, X_te):
@@ -252,8 +289,9 @@ def run_folds(splits, X, y, rf_kwargs, seed, groups=None, calibrate=False):
     fold = np.full(len(y), -1)
     for k, (tr, te) in enumerate(splits):
         if calibrate:
-            proba[te] = fit_predict_calibrated(rf_kwargs, seed, X.iloc[tr], y[tr],
-                                               groups[tr], X.iloc[te])
+            proba[te] = fit_predict_calibrated(
+                rf_kwargs, seed, X.iloc[tr], y[tr], groups[tr], X.iloc[te]
+            )
         else:
             proba[te] = fit_predict(rf_kwargs, seed, X.iloc[tr], y[tr], X.iloc[te])
         ref[te] = train_frequencies(y[tr])
@@ -265,8 +303,7 @@ def run_folds(splits, X, y, rf_kwargs, seed, groups=None, calibrate=False):
 def main():
     sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", type=Path,
-                    default=ROOT / "data" / "analysis")
+    ap.add_argument("--out", type=Path, default=ROOT / "data" / "analysis")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     warnings.filterwarnings("ignore", category=UserWarning)
@@ -278,17 +315,26 @@ def main():
     print(f"samples {len(y):,}; class counts {counts}")
     region = define_regions(lon, lat)
     regions = region_table(region, y, lon, lat)
-    print(f"regions {len(regions)}; largest "
-          f"{[(r['region'], r['n'], r['name']) for r in regions[:5]]}")
+    print(
+        f"regions {len(regions)}; largest {[(r['region'], r['n'], r['name']) for r in regions[:5]]}"
+    )
 
     results = dict(
-        settings=dict(rf_primary=RF_PRIMARY, rf_secondary=RF_SECONDARY,
-                      seed_split=SEED_SPLIT, seed_folds=SEED_FOLDS,
-                      seed_model=SEED_MODEL, seed_model_secondary=42,
-                      n_samples=len(y), class_counts=counts,
-                      predictors=list(X.columns), region_cell_degrees=CELL_DEG,
-                      min_samples_leave_one_region_out=MIN_LOCO),
-        regions=regions)
+        settings=dict(
+            rf_primary=RF_PRIMARY,
+            rf_secondary=RF_SECONDARY,
+            seed_split=SEED_SPLIT,
+            seed_folds=SEED_FOLDS,
+            seed_model=SEED_MODEL,
+            seed_model_secondary=42,
+            n_samples=len(y),
+            class_counts=counts,
+            predictors=list(X.columns),
+            region_cell_degrees=CELL_DEG,
+            min_samples_leave_one_region_out=MIN_LOCO,
+        ),
+        regions=regions,
+    )
     preds = pd.DataFrame(dict(lon=lon, lat=lat, region=region, true_class=y))
 
     def add_preds(tag, proba):
@@ -297,8 +343,7 @@ def main():
         preds[f"pred_{tag}"] = CLASSES[np.argmax(proba, axis=1)]
 
     idx = np.arange(len(y))
-    tr, te = train_test_split(idx, test_size=0.3, random_state=SEED_SPLIT,
-                              shuffle=True, stratify=y)
+    tr, te = train_test_split(idx, test_size=0.3, random_state=SEED_SPLIT, shuffle=True, stratify=y)
     schemes = {}
 
     t = time.time()
@@ -321,15 +366,19 @@ def main():
     schemes["c_region_grouped_10fold"] = score(y, p_c, ref_c)
     schemes["c_region_grouped_10fold"]["fold_sizes"] = [int(len(te_)) for _, te_ in splits_c]
     schemes["c_region_grouped_10fold"]["fold_regions"] = [
-        sorted(int(r) for r in np.unique(region[te_])) if len(np.unique(region[te_])) <= 12
-        else int(len(np.unique(region[te_]))) for _, te_ in splits_c]
+        sorted(int(r) for r in np.unique(region[te_]))
+        if len(np.unique(region[te_])) <= 12
+        else int(len(np.unique(region[te_])))
+        for _, te_ in splits_c
+    ]
     add_preds("c", p_c)
     preds["fold_c"] = fold_c
-    print(f"c done {time.time() - t:.0f}s: acc {schemes['c_region_grouped_10fold']['accuracy']:.3f}")
+    print(
+        f"c done {time.time() - t:.0f}s: acc {schemes['c_region_grouped_10fold']['accuracy']:.3f}"
+    )
 
     t = time.time()
-    p_cal, _, _ = run_folds(splits_c, X, y, RF_PRIMARY, SEED_MODEL,
-                            groups=region, calibrate=True)
+    p_cal, _, _ = run_folds(splits_c, X, y, RF_PRIMARY, SEED_MODEL, groups=region, calibrate=True)
     schemes["c_region_grouped_10fold_isotonic"] = score(y, p_cal, ref_c)
     add_preds("c_isotonic", p_cal)
     print(f"c isotonic done {time.time() - t:.0f}s")
@@ -358,8 +407,9 @@ def main():
     results["runtime_seconds"] = time.time() - t0
     with open(args.out / "classifier_spatial_validation.json", "w") as f:
         json.dump(results, f, indent=1)
-    preds.to_csv(args.out / "classifier_spatial_validation_predictions.csv",
-                 index=False, float_format="%.6g")
+    preds.to_csv(
+        args.out / "classifier_spatial_validation_predictions.csv", index=False, float_format="%.6g"
+    )
     print(f"total {time.time() - t0:.0f}s; wrote files to {args.out}")
 
 

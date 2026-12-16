@@ -7,6 +7,7 @@ ratio is only meaningful in the aquitard-eligible basins where groundwater domin
 Outputs: model_output/grace/{grace_trend_2002_2019.tif, watergap_trend_2002_2019.tif,
 bias_factor_grace_over_watergap.tif, grace_watergap_summary.json}
 """
+
 from __future__ import annotations
 
 import json
@@ -38,19 +39,19 @@ YEAR_END = 2019
 BIAS_CLIP = (0.1, 25.0)
 
 BASINS = [
-    ("Central Valley",      -122.5, 35.0, -119.0, 40.5),
-    ("High Plains",         -104.0, 32.0,  -97.0, 43.0),
-    ("Indo-Gangetic",         73.0, 22.0,   90.0, 32.0),
-    ("North China Plain",    113.0, 34.0,  120.0, 41.0),
-    ("Iran Central",          48.0, 29.0,   60.0, 38.0),
-    ("Arabian",               40.0, 20.0,   55.0, 30.0),
+    ("Central Valley", -122.5, 35.0, -119.0, 40.5),
+    ("High Plains", -104.0, 32.0, -97.0, 43.0),
+    ("Indo-Gangetic", 73.0, 22.0, 90.0, 32.0),
+    ("North China Plain", 113.0, 34.0, 120.0, 41.0),
+    ("Iran Central", 48.0, 29.0, 60.0, 38.0),
+    ("Arabian", 40.0, 20.0, 55.0, 30.0),
 ]
 
 
 def compute_pixel_slope(time_yr: np.ndarray, values: np.ndarray) -> np.ndarray:
     """OLS slope along the time axis.  ``values`` shape (T, lat, lon)."""
     t_centred = time_yr - time_yr.mean()
-    denom = float((t_centred ** 2).sum())
+    denom = float((t_centred**2).sum())
     if denom == 0:
         return np.full(values.shape[1:], np.nan, dtype=np.float32)
     mean_v = np.nanmean(values, axis=0)
@@ -117,12 +118,18 @@ def watergap_trend_cm_per_yr() -> np.ndarray:
 def save_tif(path: Path, arr: np.ndarray) -> None:
     import rasterio
     from rasterio.transform import from_origin
+
     H, W = arr.shape
     profile = dict(
-        driver="GTiff", height=H, width=W, count=1, dtype="float32",
+        driver="GTiff",
+        height=H,
+        width=W,
+        count=1,
+        dtype="float32",
         crs="EPSG:4326",
         transform=from_origin(-180.0, 90.0, 360 / W, 180 / H),
-        nodata=-9999.0, compress="lzw",
+        nodata=-9999.0,
+        compress="lzw",
     )
     data = np.where(np.isfinite(arr), arr, -9999.0).astype(np.float32)
     with rasterio.open(path, "w", **profile) as dst:
@@ -153,6 +160,7 @@ def basin_stats(arr: np.ndarray, bbox: tuple[float, float, float, float]) -> dic
 
 def main():
     import pandas as pd  # noqa: F401 used in the grace slope helper comment
+
     print("[bias] computing GRACE TWSA trend 2002-2019 (cm/yr)")
     grace = grace_trend_cm_per_yr()
     print(f"  shape={grace.shape}, valid fraction {np.mean(np.isfinite(grace)):.3f}")
@@ -168,9 +176,7 @@ def main():
     # (N->S by construction from the ISIMIP3b loader).  A silent reversal
     # of either loader would reintroduce the sign-flipped basin aggregates
     # Guard with a shape + lat-band check.
-    assert grace.shape == wg.shape, (
-        f"GRACE {grace.shape} vs WaterGAP {wg.shape}: grid mismatch"
-    )
+    assert grace.shape == wg.shape, f"GRACE {grace.shape} vs WaterGAP {wg.shape}: grid mismatch"
     # Top row of a N-down 0.5 deg global array is the 89-90 deg N band,
     # which is ocean / ice for both products -> should be almost entirely
     # invalid or near zero.  Bottom row (-89 to -90 S) likewise.  If this
@@ -195,8 +201,12 @@ def main():
         "global_bias_factor": {
             "mean": float(np.nanmean(bias)),
             "median": float(np.nanmedian(bias)),
-            "p25": float(np.nanpercentile(bias[np.isfinite(bias)], 25)) if np.isfinite(bias).any() else None,
-            "p75": float(np.nanpercentile(bias[np.isfinite(bias)], 75)) if np.isfinite(bias).any() else None,
+            "p25": float(np.nanpercentile(bias[np.isfinite(bias)], 25))
+            if np.isfinite(bias).any()
+            else None,
+            "p75": float(np.nanpercentile(bias[np.isfinite(bias)], 75))
+            if np.isfinite(bias).any()
+            else None,
         },
         "basins": {},
     }
@@ -215,7 +225,7 @@ def main():
         gm = gs.get("mean", float("nan"))
         wm = ws.get("mean", float("nan"))
         bm = bs.get("mean", float("nan"))
-        print(f"  {name:<22} {gs.get('n',0):>4}  {gm:>14.3f}  {wm:>14.3f}  {bm:>8.2f}")
+        print(f"  {name:<22} {gs.get('n', 0):>4}  {gm:>14.3f}  {wm:>14.3f}  {bm:>8.2f}")
 
     out_json = OUT_DIR / "grace_watergap_summary.json"
     out_json.write_text(json.dumps(summary, indent=2))

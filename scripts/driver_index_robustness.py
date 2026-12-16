@@ -4,6 +4,7 @@ Reproduces the index on the 2 km grid, evaluates deterministic weighting
 variants and 1,000 Dirichlet weight draws (10 km block means), and writes
 driver_index_robustness.json.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -68,16 +69,23 @@ def compare(idx, base, rows_g, name, n_match_base):
         sb = group_summary(g, base, bfix, valid)
         sx = group_summary(g, idx, xfix, valid)
         res[gname] = dict(
-            mean_rank=ranks_list(sx["mean"]), share_rank=ranks_list(sx["share"]),
-            tau_mean=tau(sb["mean"], sx["mean"]), tau_share=tau(sb["share"], sx["share"]),
-            mean=sx["mean"].tolist(), share=sx["share"].tolist(), base_mean=sb["mean"].tolist(),
-            base_share=sb["share"].tolist())
+            mean_rank=ranks_list(sx["mean"]),
+            share_rank=ranks_list(sx["share"]),
+            tau_mean=tau(sb["mean"], sx["mean"]),
+            tau_share=tau(sb["share"], sx["share"]),
+            mean=sx["mean"].tolist(),
+            share=sx["share"].tolist(),
+            base_mean=sb["mean"].tolist(),
+            base_share=sb["share"].tolist(),
+        )
     out["groups"] = res
     return out
 
 
 def ranks_list(v):
-    return [None if not np.isfinite(r) else float(r) for r in L.ranks_desc(np.nan_to_num(v, nan=-9))]
+    return [
+        None if not np.isfinite(r) else float(r) for r in L.ranks_desc(np.nan_to_num(v, nan=-9))
+    ]
 
 
 def block_means(comps, rows, cols, f=5, ncol=3600, min_cells=13):
@@ -129,8 +137,13 @@ def dirichlet(X, groups, lab, base_w, n_draw, seed):
 
 def summarise(a):
     a = np.asarray(a, dtype=float)
-    return dict(median=float(np.nanmedian(a)), p05=float(np.nanpercentile(a, 5)),
-                p95=float(np.nanpercentile(a, 95)), min=float(np.nanmin(a)), max=float(np.nanmax(a)))
+    return dict(
+        median=float(np.nanmedian(a)),
+        p05=float(np.nanpercentile(a, 5)),
+        p95=float(np.nanpercentile(a, 95)),
+        min=float(np.nanmin(a)),
+        max=float(np.nanmax(a)),
+    )
 
 
 def main():
@@ -149,15 +162,23 @@ def main():
         print("components built", round(time.time() - t0), "s", flush=True)
     comps, rows, cols = L.load_components(cache)
     n = comps.shape[1]
-    res = dict(n_land_cells=int(n), predictors=[p[0] for p in L.PREDICTORS],
-               component_names=L.NAMES, hotspot_cut=L.HOT, seed=a.seed)
+    res = dict(
+        n_land_cells=int(n),
+        predictors=[p[0] for p in L.PREDICTORS],
+        component_names=L.NAMES,
+        hotspot_cut=L.HOT,
+        seed=a.seed,
+    )
     vw = L.variant_weights()
     base = L.combine(comps, *vw["baseline"])
     uq = L.OUTPUT_DIR / "UQ"
     stored = read_at(uq / "ICWHI_P.tif", rows, cols, -1.0)
     res["reproduction"] = dict(
-        max_abs_diff=float(np.nanmax(np.abs(base - stored))), n_nan_stored=int(np.isnan(stored).sum()),
-        n_hot_rebuilt=int((base >= L.HOT).sum()), n_hot_stored=int((stored >= L.HOT).sum()))
+        max_abs_diff=float(np.nanmax(np.abs(base - stored))),
+        n_nan_stored=int(np.isnan(stored).sum()),
+        n_hot_rebuilt=int((base >= L.HOT).sum()),
+        n_hot_stored=int((stored >= L.HOT).sum()),
+    )
     del stored
     lon, lat = L.cell_lonlat(rows, cols)
     lab = L.region_labels(lon, lat)
@@ -165,16 +186,26 @@ def main():
     allv = np.ones(n, dtype=bool)
     hot = base >= L.HOT
     res["weights"] = dict(zip(L.NAMES, vw["baseline"][0].tolist()))
-    res["normalisation"] = "percentile rank (rank-0.5)/N over land cells valid in all four rasters; aridity as 1-rank"
+    res["normalisation"] = (
+        "percentile rank (rank-0.5)/N over land cells valid in all four rasters; aridity as 1-rank"
+    )
     bs = {}
     for gname, g in groups.items():
         s = group_summary(g, base, hot, allv)
         tot_hot, tot_mass = float(hot.sum()), float(base.sum(dtype=np.float64))
         mass, _ = g.sums(base, allv)
-        bs[gname] = [dict(name=g.names[i], n_cells=int(s["n"][i]), mean_index=float(s["mean"][i]),
-                          n_hot=int(s["hot"][i]), hot_share_of_cells=float(s["share"][i]),
-                          share_of_global_hot=float(s["hot"][i] / tot_hot),
-                          share_of_global_index_mass=float(mass[i] / tot_mass)) for i in range(g.n)]
+        bs[gname] = [
+            dict(
+                name=g.names[i],
+                n_cells=int(s["n"][i]),
+                mean_index=float(s["mean"][i]),
+                n_hot=int(s["hot"][i]),
+                hot_share_of_cells=float(s["share"][i]),
+                share_of_global_hot=float(s["hot"][i] / tot_hot),
+                share_of_global_index_mass=float(mass[i] / tot_mass),
+            )
+            for i in range(g.n)
+        ]
     res["baseline"] = dict(n_hot=int(hot.sum()), by=bs)
     del lon, lat
 
@@ -190,11 +221,15 @@ def main():
         print(name, round(vres[name]["jaccard_fixed"], 3), round(time.time() - t0), "s", flush=True)
     shap = read_at(uq / "WHI_SHAP.tif", rows, cols, -1.0)
     vres["shap_weights_stored"] = compare(shap, base, groups, "shap", int(hot.sum()))
-    vres["shap_weights_stored"]["note"] = "stored raster with confining-layer thickness in place of river distance; common valid cells only"
+    vres["shap_weights_stored"]["note"] = (
+        "stored raster with confining-layer thickness in place of river distance; common valid cells only"
+    )
     vres["shap_weights_stored"].pop("hot_all_fixed_mask")
     del shap
     res["variants"] = vres
-    res["note_drop_river"] = "removing the river term with renormalised weights is variant drop_river_distance (e)"
+    res["note_drop_river"] = (
+        "removing the river term with renormalised weights is variant drop_river_distance (e)"
+    )
 
     X, brow, bcol = block_means(comps, rows, cols)
     blon, blat = L.cell_lonlat(brow, bcol, res=0.1)
@@ -207,25 +242,42 @@ def main():
     chk = {}
     for i, nm in enumerate(g10["basins"].names):
         s10 = group_summary(g10["basins"], b10, hot10, v10)["share"][i]
-        chk[nm] = dict(share_2km=bs["basins"][i]["hot_share_of_cells"], share_10km=float(s10),
-                       n_cells_10km=int((g10["basins"].grp == i).sum()))
+        chk[nm] = dict(
+            share_2km=bs["basins"][i]["hot_share_of_cells"],
+            share_10km=float(s10),
+            n_cells_10km=int((g10["basins"].grp == i).sum()),
+        )
     nb2 = int(hot.sum()) / n
     thr10 = np.partition(b10, int(b10.size * (1 - nb2)))[int(b10.size * (1 - nb2))]
     m10 = b10 >= thr10
     s10m = group_summary(g10["basins"], b10, m10, v10)["share"]
     for i, nm in enumerate(g10["basins"].names):
         chk[nm]["share_10km_matched_count"] = float(s10m[i])
-    eq10 = compare(np.float32(0.25) * X.sum(0).astype(np.float32), b10.astype(np.float32), g10, "eq10",
-                   int(hot10.sum()))
+    eq10 = compare(
+        np.float32(0.25) * X.sum(0).astype(np.float32),
+        b10.astype(np.float32),
+        g10,
+        "eq10",
+        int(hot10.sum()),
+    )
     res["grid_10km_check"] = dict(
-        n_cells_10km=int(b10.size), n_hot_10km_fixed=int(hot10.sum()), hot_fraction_2km=nb2,
-        hot_fraction_10km_fixed=float(hot10.mean()), by_basin=chk,
+        n_cells_10km=int(b10.size),
+        n_hot_10km_fixed=int(hot10.sum()),
+        hot_fraction_2km=nb2,
+        hot_fraction_10km_fixed=float(hot10.mean()),
+        by_basin=chk,
         equal_weights_jaccard_fixed_10km=eq10["jaccard_fixed"],
         equal_weights_jaccard_matched_10km=eq10["jaccard_matched"],
-        equal_weights_spearman_10km=eq10["spearman_all_cells"])
+        equal_weights_spearman_10km=eq10["spearman_all_cells"],
+    )
     W, rec = dirichlet(X, g10, blab, bw, a.draws, a.seed)
-    dres = dict(n_draws=a.draws, grid="10 km block means", weight_mean=W.mean(0).tolist(),
-                weight_min=W.min(0).tolist(), weight_max=W.max(0).tolist())
+    dres = dict(
+        n_draws=a.draws,
+        grid="10 km block means",
+        weight_mean=W.mean(0).tolist(),
+        weight_min=W.min(0).tolist(),
+        weight_max=W.max(0).tolist(),
+    )
     for k in ("jac_fixed", "ret_fixed", "jac_matched", "ret_matched", "spearman"):
         dres[k] = summarise(rec[k])
     for gname, g in g10.items():
@@ -234,11 +286,17 @@ def main():
         d["tau_share"] = summarise(rec["tau_share_" + gname])
         for metric in ("mean", "share"):
             R = np.array(rec[metric + "_rank_" + gname])
-            d[metric + "_rank"] = {nm: dict(median=float(np.median(R[:, i])), p05=float(np.percentile(R[:, i], 5)),
-                                            p95=float(np.percentile(R[:, i], 95)), min=float(R[:, i].min()),
-                                            max=float(R[:, i].max()),
-                                            frac_top5=float((R[:, i] <= 5).mean()))
-                                   for i, nm in enumerate(g.names)}
+            d[metric + "_rank"] = {
+                nm: dict(
+                    median=float(np.median(R[:, i])),
+                    p05=float(np.percentile(R[:, i], 5)),
+                    p95=float(np.percentile(R[:, i], 95)),
+                    min=float(R[:, i].min()),
+                    max=float(R[:, i].max()),
+                    frac_top5=float((R[:, i] <= 5).mean()),
+                )
+                for i, nm in enumerate(g.names)
+            }
         dres[gname] = d
     res["dirichlet"] = dres
     res["runtime_s"] = round(time.time() - t0)

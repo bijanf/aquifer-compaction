@@ -4,6 +4,7 @@ min_samples_split 7, balanced class weights, seed 42) that vote for the 1-5 or
 missing predictor are -9999.
 Output: model_output/UQ/RF_probability_greater_1cm.tif
 """
+
 from __future__ import annotations
 
 import sys
@@ -27,8 +28,12 @@ CLASSES = np.array([1, 5, 10])
 SUBSIDING_CLASSES = (5, 10)  # "1-5 cm/yr" and ">5 cm/yr"
 
 RF_KWARGS = dict(
-    n_estimators=300, max_depth=14, min_samples_split=7,
-    class_weight="balanced", n_jobs=-1, random_state=42,
+    n_estimators=300,
+    max_depth=14,
+    min_samples_split=7,
+    class_weight="balanced",
+    n_jobs=-1,
+    random_state=42,
 )
 
 ROW_STRIP = 500  # rows per inference chunk -> ~9M pixels at a time
@@ -69,13 +74,13 @@ def train_rf(X: pd.DataFrame, y: np.ndarray) -> RandomForestClassifier:
     clf = RandomForestClassifier(**RF_KWARGS)
     t0 = time.time()
     clf.fit(X, y)
-    print(f"  RF trained in {time.time()-t0:.0f}s  (in-sample acc = "
-          f"{clf.score(X, y):.3f})")
+    print(f"  RF trained in {time.time() - t0:.0f}s  (in-sample acc = {clf.score(X, y):.3f})")
     return clf
 
 
-def infer_probability_raster(clf: RandomForestClassifier, feature_names: list[str],
-                              pred_dir: Path, out_tif: Path) -> None:
+def infer_probability_raster(
+    clf: RandomForestClassifier, feature_names: list[str], pred_dir: Path, out_tif: Path
+) -> None:
     """Walk row-strips and emit the P(>=1 cm/yr) raster."""
     # Open all predictors once and stream row strips in parallel
     handles = {}
@@ -91,9 +96,16 @@ def infer_probability_raster(clf: RandomForestClassifier, feature_names: list[st
     target_cols = [int(np.where(clf.classes_ == c)[0][0]) for c in SUBSIDING_CLASSES]
 
     profile = dict(
-        driver="GTiff", height=H, width=W, count=1, dtype="float32",
-        nodata=-9999.0, transform=transform, crs=crs,
-        compress="lzw", tiled=False,
+        driver="GTiff",
+        height=H,
+        width=W,
+        count=1,
+        dtype="float32",
+        nodata=-9999.0,
+        transform=transform,
+        crs=crs,
+        compress="lzw",
+        tiled=False,
     )
 
     with rasterio.open(out_tif, "w", **profile) as dst:
@@ -125,14 +137,17 @@ def infer_probability_raster(clf: RandomForestClassifier, feature_names: list[st
                 tile_prob[idx] = p_sub.astype(np.float32)
 
             dst.write(
-                tile_prob.reshape(row1 - row0, W), 1,
+                tile_prob.reshape(row1 - row0, W),
+                1,
                 window=window,
             )
             elapsed = time.time() - t0
             done = row1 / H
             eta = elapsed / max(done, 1e-6) - elapsed
-            print(f"  rows 0..{row1:5d}/{H}  ({done*100:5.1f}%)  "
-                  f"valid {len(idx):>9,}  elapsed {elapsed:6.0f}s  eta {eta:5.0f}s")
+            print(
+                f"  rows 0..{row1:5d}/{H}  ({done * 100:5.1f}%)  "
+                f"valid {len(idx):>9,}  elapsed {elapsed:6.0f}s  eta {eta:5.0f}s"
+            )
 
     for h in handles.values():
         h.close()

@@ -5,6 +5,7 @@ driver_index_robustness.json. Requires the component cache written by
 driver_index_robustness.py. The 2 km Iran file is stored at one tenth of the
 native rate and is multiplied by 10 to give cm/yr.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -27,7 +28,10 @@ DATA = Path(L.PREDICTORS_DIR).parent
 INSAR = {
     "California": (DATA / "public_insar_CA/Subsidence_CA_continuous.tif", -9999.0),
     "Iran": (DATA / "public_insar_IR/Subsidence_IR_continuous.tif", -9999.0),
-    "Coachella": (DATA / "public_insar_US_sites/coachella/Subsidence_coachella_continuous.tif", -9999.0),
+    "Coachella": (
+        DATA / "public_insar_US_sites/coachella/Subsidence_coachella_continuous.tif",
+        -9999.0,
+    ),
 }
 UQ = L.OUTPUT_DIR / "UQ"
 SCALE = {"Iran": 10.0}
@@ -67,8 +71,13 @@ def boot(obs, sc, block, draws, rng):
         ix = np.concatenate([members[i] for i in pick])
         vals.append(metrics(obs[ix], sc[ix]))
     keys = vals[0].keys()
-    return {k: [float(np.nanpercentile([v[k] for v in vals], 2.5)),
-                float(np.nanpercentile([v[k] for v in vals], 97.5))] for k in keys}
+    return {
+        k: [
+            float(np.nanpercentile([v[k] for v in vals], 2.5)),
+            float(np.nanpercentile([v[k] for v in vals], 97.5)),
+        ]
+        for k in keys
+    }
 
 
 def evaluate(obs, scores, block, draws, seed):
@@ -144,7 +153,9 @@ def grace_section(comps, rows, cols, draws, seed, min_cells=156):
     inb = np.zeros(tr.shape, dtype=bool)
     for _, x0, x1, y0, y1 in L.BASINS:
         inb |= (LON >= x0) & (LON <= x1) & (LAT >= y0) & (LAT <= y1)
-    block = ((np.arange(nr)[:, None] // 10) * 1000 + np.arange(nc)[None, :] // 10) * np.ones(tr.shape, int)
+    block = ((np.arange(nr)[:, None] // 10) * 1000 + np.arange(nc)[None, :] // 10) * np.ones(
+        tr.shape, int
+    )
     y = tr.ravel()
     out = {"min_fine_cells_per_coarse_cell": min_cells}
     sets = {"all_land_cells": np.ones(y.size, bool), "basin_cells": inb.ravel()}
@@ -155,7 +166,12 @@ def grace_section(comps, rows, cols, draws, seed, min_cells=156):
         for vn, vec in vars_.items():
             x = coarse_means(vec, cid, y.size, min_cells)
             ok = np.isfinite(x) & np.isfinite(y) & mask
-            m = {"n_cells": int(ok.sum()), "spearman_index_vs_trend": float(np.corrcoef(rankdata(x[ok]), rankdata(y[ok]))[0, 1])}
+            m = {
+                "n_cells": int(ok.sum()),
+                "spearman_index_vs_trend": float(
+                    np.corrcoef(rankdata(x[ok]), rankdata(y[ok]))[0, 1]
+                ),
+            }
             if vn in ("baseline", "equal_weights", "river_inverted", "single_net_abstraction"):
                 m["ci95"] = bootsp(x[ok], y[ok], block.ravel()[ok], draws, seed)
             out[sname][vn] = m
@@ -183,17 +199,28 @@ def wells_section(base, cid, ncell, draws, seed, min_cells=156, y0=2000, y1=2014
     t = t[t.StnID.isin(keep)].copy()
     t["x"] = t.IntegerYear - 2007
     t["xy"], t["xx"] = t.x * t.DepthToWater_m, t.x * t.x
-    s = t.groupby("StnID").agg(n=("x", "size"), sx=("x", "sum"), sy=("DepthToWater_m", "sum"),
-                               sxy=("xy", "sum"), sxx=("xx", "sum"), lat=("Lat", "first"), lon=("Lon", "first"))
-    s["slope"] = (s.n * s.sxy - s.sx * s.sy) / (s.n * s.sxx - s.sx ** 2)
+    s = t.groupby("StnID").agg(
+        n=("x", "size"),
+        sx=("x", "sum"),
+        sy=("DepthToWater_m", "sum"),
+        sxy=("xy", "sum"),
+        sxx=("xx", "sum"),
+        lat=("Lat", "first"),
+        lon=("Lon", "first"),
+    )
+    s["slope"] = (s.n * s.sxy - s.sx * s.sy) / (s.n * s.sxx - s.sx**2)
     nr, nc = 360, 720
     s["row"] = np.clip(((90 - s.lat) / 0.5).astype(int), 0, nr - 1)
     s["col"] = np.clip(((s.lon + 180) / 0.5).astype(int), 0, nc - 1)
     s["cell"] = s.row * nc + s.col
     cm = s.groupby("cell").slope.agg(["median", "size"])
     idx = coarse_means(base, cid, ncell, min_cells)
-    out = {"n_wells": int(len(s)), "window": [y0, y1], "min_years": min_years,
-           "sign_convention": "positive slope = depth to water increasing (declining level)"}
+    out = {
+        "n_wells": int(len(s)),
+        "window": [y0, y1],
+        "min_years": min_years,
+        "sign_convention": "positive slope = depth to water increasing (declining level)",
+    }
     for minw in (1, 3):
         c = cm[cm["size"] >= minw]
         x = idx[c.index.values]
@@ -203,7 +230,8 @@ def wells_section(base, cid, ncell, draws, seed, min_cells=156, y0=2000, y1=2014
         out[f"min_wells_per_cell_{minw}"] = dict(
             n_cells=int(ok.sum()),
             spearman_index_vs_depth_trend=float(np.corrcoef(rankdata(x[ok]), rankdata(yv))[0, 1]),
-            ci95=bootsp(x[ok], yv, blk, draws, seed) if ok.sum() > 20 else None)
+            ci95=bootsp(x[ok], yv, blk, draws, seed) if ok.sum() > 20 else None,
+        )
     return out
 
 
@@ -216,7 +244,12 @@ def main():
     out = Path(a.out)
     comps, rows, cols = L.load_components(out / "_cache_driver_index")
     t0 = time.time()
-    obs = {"seed": a.seed, "bootstrap_draws": a.draws, "insar_block_deg": 0.5, "grace_wells_block_deg": 5.0}
+    obs = {
+        "seed": a.seed,
+        "bootstrap_draws": a.draws,
+        "insar_block_deg": 0.5,
+        "grace_wells_block_deg": 5.0,
+    }
     obs["insar"] = insar_section(comps, rows, cols, a.draws, a.seed)
     obs["grace"], base, cid, ncell = grace_section(comps, rows, cols, a.draws, a.seed)
     obs["wells"] = wells_section(base, cid, ncell, a.draws, a.seed)

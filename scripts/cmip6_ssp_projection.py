@@ -6,35 +6,34 @@ std, q05, q95) are taken over all models.
 Outputs: model_output/UQ/GLOBAL_storage_loss_<SSP>_{mean,std,q05,q95}.tif,
 data/cmip6_ssp_projection_summary.json
 """
+
 from __future__ import annotations
 
-import os
 import gc
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
 import numpy as np
 import rasterio
+import xarray as xr
 from rasterio.windows import Window
 from scipy.interpolate import RegularGridInterpolator
 from sklearn.ensemble import RandomForestClassifier
-import xarray as xr
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-from config import PREDICTORS_DIR, OUTPUT_DIR
+from config import OUTPUT_DIR, PREDICTORS_DIR
 from src.storage_loss_constants import PREFACTOR, RATE_MIDPOINTS_M_PER_YR
 
 PRED_DIR = Path(PREDICTORS_DIR)
 UQ_DIR = OUTPUT_DIR / "UQ"
 UQ_DIR.mkdir(parents=True, exist_ok=True)
 
-ANOM_DIR = (Path(os.environ.get("MR_GWASSER_DATA", "./data"))
-            / "cmip6" / "anomalies")
-TMP_DIR = (Path(os.environ.get("MR_GWASSER_DATA", "./data"))
-           / "cmip6" / "model_rasters")
+ANOM_DIR = Path(os.environ.get("MR_GWASSER_DATA", "./data")) / "cmip6" / "anomalies"
+TMP_DIR = Path(os.environ.get("MR_GWASSER_DATA", "./data")) / "cmip6" / "model_rasters"
 
 CLASSES = np.array([1, 5, 10])
 RASTER_VAL_TO_CLASS = {1: 0, 5: 1, 10: 2}
@@ -50,12 +49,12 @@ CHUNK = 50_000
 SSPS = ["ssp119", "ssp126", "ssp245", "ssp370", "ssp585"]
 
 CONTINENT_BOUNDS = {
-    "Africa":        (-20, -35, 55, 37),
-    "Asia":          (25, -12, 180, 82),
-    "Europe":        (-25, 35, 45, 72),
+    "Africa": (-20, -35, 55, 37),
+    "Asia": (25, -12, 180, 82),
+    "Europe": (-25, 35, 45, 72),
     "North America": (-170, 10, -50, 84),
     "South America": (-82, -56, -34, 13),
-    "Oceania":       (110, -50, 180, -10),
+    "Oceania": (110, -50, 180, -10),
 }
 
 
@@ -96,8 +95,12 @@ def load_training_data():
     del X_cols, keep
     gc.collect()
 
-    meta = dict(ref_shape=ref_shape, ref_transform=ref_transform,
-                ref_crs=ref_crs, feature_names=feature_names)
+    meta = dict(
+        ref_shape=ref_shape,
+        ref_transform=ref_transform,
+        ref_crs=ref_crs,
+        feature_names=feature_names,
+    )
     return X, y, meta
 
 
@@ -110,9 +113,11 @@ def pixel_area_m2(lat_deg, res_deg=0.02):
 
 def load_and_regrid_anomaly(nc_path, target_lons, target_lats):
     ds = xr.open_dataset(nc_path)
-    varname = [v for v in ds.data_vars if v not in
-               ("time_bnds", "lat_bnds", "lon_bnds",
-                "latitude_bnds", "longitude_bnds")][0]
+    varname = [
+        v
+        for v in ds.data_vars
+        if v not in ("time_bnds", "lat_bnds", "lon_bnds", "latitude_bnds", "longitude_bnds")
+    ][0]
     da = ds[varname].squeeze(drop=True)
 
     lat_name = "lat" if "lat" in da.dims else "latitude"
@@ -124,9 +129,11 @@ def load_and_regrid_anomaly(nc_path, target_lons, target_lats):
         shift_idx = np.searchsorted(src_lons, 180.0)
         src_lons = np.concatenate([src_lons[shift_idx:] - 360.0, src_lons[:shift_idx]])
         data = da.values
-        data = np.concatenate([data[shift_idx:, :], data[:shift_idx, :]], axis=0) \
-            if data.ndim == 2 else \
-            np.concatenate([data[:, shift_idx:], data[:, :shift_idx]], axis=1)
+        data = (
+            np.concatenate([data[shift_idx:, :], data[:shift_idx, :]], axis=0)
+            if data.ndim == 2
+            else np.concatenate([data[:, shift_idx:], data[:, :shift_idx]], axis=1)
+        )
     else:
         data = da.values
 
@@ -140,8 +147,11 @@ def load_and_regrid_anomaly(nc_path, target_lons, target_lats):
     data = np.where(np.isfinite(data), data, 0.0)
 
     interp = RegularGridInterpolator(
-        (src_lats, src_lons), data.astype(float),
-        method="linear", bounds_error=False, fill_value=0.0
+        (src_lats, src_lons),
+        data.astype(float),
+        method="linear",
+        bounds_error=False,
+        fill_value=0.0,
     )
 
     tgt_lat_grid, tgt_lon_grid = np.meshgrid(target_lats, target_lons, indexing="ij")
@@ -157,9 +167,15 @@ def predict_perturbed(clf, meta, delta_precp_2d, delta_tmax_2d, out_path):
     t = meta["ref_transform"]
 
     profile = dict(
-        driver="GTiff", height=h, width=w, count=1, dtype="float64",
-        crs=meta["ref_crs"], transform=meta["ref_transform"],
-        nodata=-9999.0, compress="deflate",
+        driver="GTiff",
+        height=h,
+        width=w,
+        count=1,
+        dtype="float64",
+        crs=meta["ref_crs"],
+        transform=meta["ref_transform"],
+        nodata=-9999.0,
+        compress="deflate",
     )
     dst = rasterio.open(out_path, "w", **profile)
 
@@ -211,8 +227,9 @@ def predict_perturbed(clf, meta, delta_precp_2d, delta_tmax_2d, out_path):
 
             lats = t.f + (r0 + np.arange(nr) + 0.5) * t.e
             areas = pixel_area_m2(lats)
-            rate_m = np.array([RATE_MIDPOINTS_M_PER_YR.get(
-                RASTER_VAL_TO_CLASS.get(int(c), 0), 0.0) for c in pred])
+            rate_m = np.array(
+                [RATE_MIDPOINTS_M_PER_YR.get(RASTER_VAL_TO_CLASS.get(int(c), 0), 0.0) for c in pred]
+            )
             row_idx = idx // w
             pixel_loss = PREFACTOR * rate_m * areas[row_idx]
             tile_loss[idx] = pixel_loss
@@ -232,10 +249,15 @@ def predict_perturbed(clf, meta, delta_precp_2d, delta_tmax_2d, out_path):
 
 def write_ensemble_raster(path, data_2d, meta, nodata=-9999.0):
     profile = dict(
-        driver="GTiff", height=meta["ref_shape"][0],
-        width=meta["ref_shape"][1], count=1, dtype="float64",
-        crs=meta["ref_crs"], transform=meta["ref_transform"],
-        nodata=nodata, compress="deflate",
+        driver="GTiff",
+        height=meta["ref_shape"][0],
+        width=meta["ref_shape"][1],
+        count=1,
+        dtype="float64",
+        crs=meta["ref_crs"],
+        transform=meta["ref_transform"],
+        nodata=nodata,
+        compress="deflate",
     )
     with rasterio.open(path, "w", **profile) as dst:
         dst.write(data_2d.astype(np.float64), 1)
@@ -248,9 +270,15 @@ def compute_ensemble_stats(model_paths, meta, ssp):
     for stat_name in ["mean", "std", "q05", "q95"]:
         out_path = UQ_DIR / f"GLOBAL_storage_loss_{ssp}_{stat_name}.tif"
         profile = dict(
-            driver="GTiff", height=h, width=w, count=1, dtype="float64",
-            crs=meta["ref_crs"], transform=meta["ref_transform"],
-            nodata=-9999.0, compress="deflate",
+            driver="GTiff",
+            height=h,
+            width=w,
+            count=1,
+            dtype="float64",
+            crs=meta["ref_crs"],
+            transform=meta["ref_transform"],
+            nodata=-9999.0,
+            compress="deflate",
         )
         with rasterio.open(out_path, "w", **profile) as dst:
             pass
@@ -344,8 +372,12 @@ def run():
 
     print("[SSP] training RF classifier")
     clf = RandomForestClassifier(
-        n_estimators=300, max_depth=14, min_samples_split=7,
-        class_weight="balanced", n_jobs=-1, random_state=42,
+        n_estimators=300,
+        max_depth=14,
+        min_samples_split=7,
+        class_weight="balanced",
+        n_jobs=-1,
+        random_state=42,
     )
     clf.fit(X, y)
     del X, y
@@ -372,7 +404,7 @@ def run():
         model_totals = []
 
         for mi, model in enumerate(models):
-            print(f"  [{mi+1}/{len(models)}] {model}")
+            print(f"  [{mi + 1}/{len(models)}] {model}")
             out_path = ssp_tmp / f"{model}_loss.tif"
 
             if out_path.exists():
@@ -411,11 +443,13 @@ def run():
             "ensemble_q95_km3_yr": round(float(np.percentile(totals_arr, 95)), 4),
         }
 
-        print(f"  ensemble: {results[ssp]['ensemble_mean_km3_yr']:.4f} "
-              f"[{results[ssp]['ensemble_q05_km3_yr']:.4f} - "
-              f"{results[ssp]['ensemble_q95_km3_yr']:.4f}] km^3/yr")
+        print(
+            f"  ensemble: {results[ssp]['ensemble_mean_km3_yr']:.4f} "
+            f"[{results[ssp]['ensemble_q05_km3_yr']:.4f} - "
+            f"{results[ssp]['ensemble_q95_km3_yr']:.4f}] km^3/yr"
+        )
 
-        print(f"  computing spatial ensemble statistics")
+        print("  computing spatial ensemble statistics")
         compute_ensemble_stats(model_paths, meta, ssp)
 
         for stat in ["mean", "std", "q05", "q95"]:
@@ -439,7 +473,7 @@ def run():
     print(f"\n[SSP] summary written to {summary_path}")
 
     elapsed = time.time() - t0
-    print(f"[SSP] done in {elapsed/60:.1f} min")
+    print(f"[SSP] done in {elapsed / 60:.1f} min")
     return results
 
 

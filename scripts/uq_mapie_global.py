@@ -1,6 +1,7 @@
 """Global MAPIE conformal prediction sets on the 3-class subsidence classifier.
 Outputs: MAPIE_contains_class0_GLOBAL.tif, uq_mapie_global_summary.json
 """
+
 from __future__ import annotations
 
 import gc
@@ -11,10 +12,10 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+from mapie.classification import SplitConformalClassifier
 from rasterio.windows import Window
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
-from mapie.classification import SplitConformalClassifier
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
@@ -93,8 +94,10 @@ def load_training_data(pred_dir: Path):
     gc.collect()
 
     meta = dict(
-        ref_shape=ref_shape, ref_transform=ref_transform,
-        ref_crs=ref_crs, feature_names=feature_names,
+        ref_shape=ref_shape,
+        ref_transform=ref_transform,
+        ref_crs=ref_crs,
+        feature_names=feature_names,
     )
     return X, y, meta
 
@@ -179,8 +182,10 @@ def continent_breakdown(setsize_2d, ref_transform):
     breakdown = {}
     for cname, (lon_min, lat_min, lon_max, lat_max) in CONTINENT_BOUNDS.items():
         mask = (
-            (lon_flat >= lon_min) & (lon_flat <= lon_max)
-            & (lat_flat >= lat_min) & (lat_flat <= lat_max)
+            (lon_flat >= lon_min)
+            & (lon_flat <= lon_max)
+            & (lat_flat >= lat_min)
+            & (lat_flat <= lat_max)
             & (ss_flat > 0)
         )
         vals = ss_flat[mask]
@@ -199,17 +204,18 @@ def _block_max(arr, block):
     h, w = arr.shape
     nh = h // block
     nw = w // block
-    cropped = arr[:nh * block, :nw * block]
+    cropped = arr[: nh * block, : nw * block]
     return cropped.reshape(nh, block, nw, block).max(axis=(1, 3))
 
 
 def fig_setsize_global(setsize_2d, meta, pct, out_stem):
     import matplotlib
+
     matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     import cartopy.crs as ccrs
     import cartopy.feature as cfeature
-    from matplotlib.colors import ListedColormap, BoundaryNorm
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import BoundaryNorm, ListedColormap
 
     t = meta["ref_transform"]
     h, w = meta["ref_shape"]
@@ -224,17 +230,23 @@ def fig_setsize_global(setsize_2d, meta, pct, out_stem):
     data_crs = ccrs.PlateCarree()
     fig, ax = plt.subplots(figsize=(16, 8), subplot_kw=dict(projection=proj))
     masked = np.where(ds == 0, np.nan, ds.astype(float))
-    im = ax.imshow(masked, extent=extent, origin="upper",
-                   transform=data_crs, cmap=cmap, norm=norm,
-                   interpolation="nearest", zorder=2)
+    im = ax.imshow(
+        masked,
+        extent=extent,
+        origin="upper",
+        transform=data_crs,
+        cmap=cmap,
+        norm=norm,
+        interpolation="nearest",
+        zorder=2,
+    )
     ax.add_feature(cfeature.LAND, facecolor="#f0f0f0", zorder=0)
     ax.add_feature(cfeature.OCEAN, facecolor="#d4e5f7", zorder=0)
     ax.coastlines(linewidth=0.4, color="0.3", zorder=3)
     ax.add_feature(cfeature.BORDERS, linewidth=0.3, edgecolor="0.5", zorder=3)
     ax.set_global()
 
-    cb = fig.colorbar(im, ax=ax, orientation="horizontal",
-                      pad=0.04, shrink=0.5, ticks=[1, 2, 3])
+    cb = fig.colorbar(im, ax=ax, orientation="horizontal", pad=0.04, shrink=0.5, ticks=[1, 2, 3])
     cb.ax.set_xticklabels(["1 (confident)", "2 (moderate)", "3 (uncertain)"])
     cb.set_label("Prediction set size at \u03b1 = 0.10")
 
@@ -267,10 +279,17 @@ def run():
     gc.collect()
 
     X_train, X_cal_test, y_train, y_cal_test = train_test_split(
-        X_sample, y_sample, test_size=0.40, random_state=SEED_SPLIT, stratify=y_sample,
+        X_sample,
+        y_sample,
+        test_size=0.40,
+        random_state=SEED_SPLIT,
+        stratify=y_sample,
     )
     X_cal, X_test, y_cal, y_test = train_test_split(
-        X_cal_test, y_cal_test, test_size=0.80, random_state=SEED_SPLIT,
+        X_cal_test,
+        y_cal_test,
+        test_size=0.80,
+        random_state=SEED_SPLIT,
         stratify=y_cal_test,
     )
     del X_sample, y_sample, X_cal_test, y_cal_test
@@ -282,34 +301,44 @@ def run():
 
     print("[MAPIE-GLOBAL] training 3-class RandomForestClassifier")
     clf = RandomForestClassifier(
-        n_estimators=300, max_depth=14, min_samples_split=7,
-        class_weight="balanced", n_jobs=-1, random_state=SEED_SAMPLE,
+        n_estimators=300,
+        max_depth=14,
+        min_samples_split=7,
+        class_weight="balanced",
+        n_jobs=-1,
+        random_state=SEED_SAMPLE,
     )
     clf.fit(X_train, y_train)
     test_acc = float(np.mean(clf.predict(X_test) == y_test))
     print(f"  test accuracy: {test_acc:.3f}")
 
-    confidence_levels = [1.0 - ALPHA]
     coverages = {}
     for score_name in ("lac", "aps"):
         print(f"[MAPIE-GLOBAL] calibrating {score_name.upper()} conformal predictor")
         mc = SplitConformalClassifier(
-            estimator=clf, confidence_level=1.0 - ALPHA,
-            conformity_score=score_name, prefit=True, random_state=SEED_SAMPLE,
+            estimator=clf,
+            confidence_level=1.0 - ALPHA,
+            conformity_score=score_name,
+            prefit=True,
+            random_state=SEED_SAMPLE,
         )
         mc.conformalize(X_cal, y_cal)
         _, ps_test = mc.predict_set(X_test)
-        cov = float(np.mean([
-            ps_test[j, np.where(CLASSES == y_test[j])[0][0], 0]
-            for j in range(len(y_test))
-        ]))
+        cov = float(
+            np.mean(
+                [ps_test[j, np.where(CLASSES == y_test[j])[0][0], 0] for j in range(len(y_test))]
+            )
+        )
         coverages[score_name] = cov
         print(f"  {score_name.upper()} empirical coverage at alpha={ALPHA}: {cov:.4f}")
 
     print("[MAPIE-GLOBAL] fitting APS model for global map (conservative sets)")
     mapie_aps = SplitConformalClassifier(
-        estimator=clf, confidence_level=1.0 - ALPHA,
-        conformity_score="aps", prefit=True, random_state=SEED_SAMPLE,
+        estimator=clf,
+        confidence_level=1.0 - ALPHA,
+        conformity_score="aps",
+        prefit=True,
+        random_state=SEED_SAMPLE,
     )
     mapie_aps.conformalize(X_cal, y_cal)
 
@@ -318,15 +347,23 @@ def run():
 
     print("[MAPIE-GLOBAL] predicting set sizes on full global grid (tiled)")
     setsize_2d, class0_in_set = predict_global_tiled(
-        mapie_aps, Path(PREDICTORS_DIR), meta["feature_names"], meta["ref_shape"],
+        mapie_aps,
+        Path(PREDICTORS_DIR),
+        meta["feature_names"],
+        meta["ref_shape"],
     )
 
     mask_path = FIG_DIR / "MAPIE_contains_class0_GLOBAL.tif"
     profile = dict(
-        driver="GTiff", height=meta["ref_shape"][0],
-        width=meta["ref_shape"][1], count=1, dtype="uint8",
-        crs=meta["ref_crs"], transform=meta["ref_transform"],
-        nodata=255, compress="deflate",
+        driver="GTiff",
+        height=meta["ref_shape"][0],
+        width=meta["ref_shape"][1],
+        count=1,
+        dtype="uint8",
+        crs=meta["ref_crs"],
+        transform=meta["ref_transform"],
+        nodata=255,
+        compress="deflate",
     )
     with rasterio.open(mask_path, "w", **profile) as dst:
         dst.write(class0_in_set, 1)
@@ -343,9 +380,11 @@ def run():
     print("[MAPIE-GLOBAL] computing per-continent breakdown")
     continent_stats = continent_breakdown(setsize_2d, meta["ref_transform"])
     for cname, stats in continent_stats.items():
-        print(f"  {cname}: n={stats['n_pixels']:,}  "
-              f"set1={stats['set1_pct']:.1f}% set2={stats['set2_pct']:.1f}% "
-              f"set3={stats['set3_pct']:.1f}%")
+        print(
+            f"  {cname}: n={stats['n_pixels']:,}  "
+            f"set1={stats['set1_pct']:.1f}% set2={stats['set2_pct']:.1f}% "
+            f"set3={stats['set3_pct']:.1f}%"
+        )
 
     print("[MAPIE-GLOBAL] rendering Robinson projection map")
     fig_setsize_global(setsize_2d, meta, pct, "uq_mapie_setsize_GLOBAL")

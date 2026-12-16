@@ -5,6 +5,7 @@ California and Iran: (1) cell scale (0.5 deg) scatter and Spearman rho, descript
 (Herrera-Garcia 2021), target within a factor 2-3.
 Inputs: Subsidence_CA_continuous.tif, Subsidence_IR_continuous.tif (cm/yr)
 """
+
 from __future__ import annotations
 
 import json
@@ -12,6 +13,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -22,7 +24,13 @@ from scipy import stats
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from config import _CACHE  # noqa: E402
 
-MODEL_RATE_TIF = Path(__file__).resolve().parents[1] / "model_output" / "physics" / "hindcast" / "rate_2010_2014_mean.tif"
+MODEL_RATE_TIF = (
+    Path(__file__).resolve().parents[1]
+    / "model_output"
+    / "physics"
+    / "hindcast"
+    / "rate_2010_2014_mean.tif"
+)
 OUTPUT_DIR = Path(__file__).resolve().parents[1] / "model_output" / "physics" / "validation"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 FIG_DIR = Path(__file__).resolve().parents[1] / "figures" / "physics_validation"
@@ -45,7 +53,7 @@ REGIONS = {
 # forcing's effective resolution.  Looser than plan's 0.5 deg gates because
 
 RHO_GATE_2DEG = 0.4
-BIAS_GATE_2DEG = 0.6    # fractional
+BIAS_GATE_2DEG = 0.6  # fractional
 
 
 def _load_model_mm_yr() -> tuple[np.ndarray, rasterio.transform.Affine, rasterio.crs.CRS]:
@@ -85,17 +93,22 @@ def _insar_to_model_grid(
     # Area-average onto model grid.
     dst = np.full(ref_shape, np.nan, dtype=np.float32)
     reproject(
-        source=arr, destination=dst,
-        src_transform=src_tf, src_crs=src_crs,
-        dst_transform=ref_tf, dst_crs=ref_crs,
+        source=arr,
+        destination=dst,
+        src_transform=src_tf,
+        src_crs=src_crs,
+        dst_transform=ref_tf,
+        dst_crs=ref_crs,
         resampling=Resampling.average,
-        src_nodata=np.nan, dst_nodata=np.nan,
+        src_nodata=np.nan,
+        dst_nodata=np.nan,
     )
     return dst
 
 
-def _clip_to_bbox(arr: np.ndarray, ref_tf: rasterio.transform.Affine,
-                  bbox: tuple[float, float, float, float]) -> np.ndarray:
+def _clip_to_bbox(
+    arr: np.ndarray, ref_tf: rasterio.transform.Affine, bbox: tuple[float, float, float, float]
+) -> np.ndarray:
     w, s, e, n = bbox
     H, W = arr.shape
     # rasterio: ~tf * (lon, lat) -> (col, row)
@@ -138,7 +151,8 @@ def _scatter(m: np.ndarray, i: np.ndarray, title: str, out_path: Path) -> None:
     lo = max(1e-2, min(np.nanmin(m), np.nanmin(i)) * 0.5)
     hi = max(np.nanmax(m), np.nanmax(i)) * 1.2
     ax.plot([lo, hi], [lo, hi], "k-", lw=0.7, label="1:1")
-    ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
+    ax.set_xlim(lo, hi)
+    ax.set_ylim(lo, hi)
     ax.set_xlabel("InSAR rate (mm/yr)")
     ax.set_ylabel("Physics model rate (mm/yr)")
     ax.set_title(title)
@@ -160,7 +174,11 @@ def validate() -> dict:
             continue
 
         insar = _insar_to_model_grid(
-            Path(cfg["insar_path"]), cfg["insar_units"], tf, ref_shape, crs,
+            Path(cfg["insar_path"]),
+            cfg["insar_units"],
+            tf,
+            ref_shape,
+            crs,
         )
         model_region = _clip_to_bbox(model, tf, cfg["bbox_lonlat"]).copy()
         insar_region = _clip_to_bbox(insar, tf, cfg["bbox_lonlat"]).copy()
@@ -171,13 +189,18 @@ def validate() -> dict:
         if mask.sum() >= 10:
             s = _stats_for_pair(model_region[mask], insar_region[mask])
             region_report["cell_scale_0p5deg"] = s
-            print(f"  [0.5 deg, n={s['n_pairs']}]  rho={s['spearman_rho']:+.3f}  "
-                  f"bias={s['relative_bias']:+.1%}  "
-                  f"model/InSAR means: {s['model_mean_mm_yr']:.2f} / {s['insar_mean_mm_yr']:.2f} mm/yr  "
-                  f"[diagnostic, no gate]")
-            _scatter(model_region[mask], insar_region[mask],
-                     f"{name} — 0.5 deg  n={s['n_pairs']}  rho={s['spearman_rho']:.2f}",
-                     FIG_DIR / f"scatter_{name.lower()}_0p5deg.pdf")
+            print(
+                f"  [0.5 deg, n={s['n_pairs']}]  rho={s['spearman_rho']:+.3f}  "
+                f"bias={s['relative_bias']:+.1%}  "
+                f"model/InSAR means: {s['model_mean_mm_yr']:.2f} / {s['insar_mean_mm_yr']:.2f} mm/yr  "
+                f"[diagnostic, no gate]"
+            )
+            _scatter(
+                model_region[mask],
+                insar_region[mask],
+                f"{name} — 0.5 deg  n={s['n_pairs']}  rho={s['spearman_rho']:.2f}",
+                FIG_DIR / f"scatter_{name.lower()}_0p5deg.pdf",
+            )
 
         # Layer 2: effective-resolution (2 deg) — primary quantitative gate
         m2 = _block_average(model_region, 4)
@@ -192,15 +215,20 @@ def validate() -> dict:
             s2["rho_gate_pass"] = bool(rho_ok)
             s2["bias_gate_pass"] = bool(bias_ok)
             region_report["effective_res_2deg"] = s2
-            print(f"  [2 deg,   n={s2['n_pairs']}]  rho={s2['spearman_rho']:+.3f} "
-                  f"(gate>={RHO_GATE_2DEG} {'PASS' if rho_ok else 'FAIL'})  "
-                  f"bias={s2['relative_bias']:+.1%} "
-                  f"(gate<={BIAS_GATE_2DEG:.0%} {'PASS' if bias_ok else 'FAIL'})  "
-                  f"[PRIMARY GATE]")
-            _scatter(m2[mask2], i2[mask2],
-                     f"{name} — 2 deg  n={s2['n_pairs']}  rho={s2['spearman_rho']:.2f}  "
-                     f"bias={s2['relative_bias']:+.0%}",
-                     FIG_DIR / f"scatter_{name.lower()}_2deg.pdf")
+            print(
+                f"  [2 deg,   n={s2['n_pairs']}]  rho={s2['spearman_rho']:+.3f} "
+                f"(gate>={RHO_GATE_2DEG} {'PASS' if rho_ok else 'FAIL'})  "
+                f"bias={s2['relative_bias']:+.1%} "
+                f"(gate<={BIAS_GATE_2DEG:.0%} {'PASS' if bias_ok else 'FAIL'})  "
+                f"[PRIMARY GATE]"
+            )
+            _scatter(
+                m2[mask2],
+                i2[mask2],
+                f"{name} — 2 deg  n={s2['n_pairs']}  rho={s2['spearman_rho']:.2f}  "
+                f"bias={s2['relative_bias']:+.0%}",
+                FIG_DIR / f"scatter_{name.lower()}_2deg.pdf",
+            )
         else:
             print(f"  [2 deg]  INSUFFICIENT PAIRS ({mask2.sum()})")
 
@@ -209,7 +237,7 @@ def validate() -> dict:
         # the model grid (0.5 deg, use latitude-dependent area).
         lat_edges = np.linspace(90, -90, 361)
         lat_rad = np.deg2rad(lat_edges)
-        strip = 2 * np.pi * 6371008.8 ** 2 * (np.sin(lat_rad[:-1]) - np.sin(lat_rad[1:]))
+        strip = 2 * np.pi * 6371008.8**2 * (np.sin(lat_rad[:-1]) - np.sin(lat_rad[1:]))
         area_row = (strip / 720).astype(np.float32)
         # Clip area rows to this region's latitude band to keep units consistent.
         col_w, row_n = ~tf * (cfg["bbox_lonlat"][0], cfg["bbox_lonlat"][3])
@@ -221,14 +249,17 @@ def validate() -> dict:
         model_vol_km3_yr = float(np.nansum(model_region / 1000.0 * area_region) / 1e9)
         insar_vol_km3_yr = float(np.nansum(insar_region / 1000.0 * area_region) / 1e9)
         region_report["regional_volume_km3_yr"] = dict(
-            model=model_vol_km3_yr, insar=insar_vol_km3_yr,
+            model=model_vol_km3_yr,
+            insar=insar_vol_km3_yr,
             ratio_model_over_insar=(
                 model_vol_km3_yr / insar_vol_km3_yr if insar_vol_km3_yr > 0 else None
             ),
         )
-        print(f"  [regional volume] model={model_vol_km3_yr:.2f} km^3/yr  "
-              f"InSAR={insar_vol_km3_yr:.2f} km^3/yr  "
-              f"ratio={model_vol_km3_yr / max(insar_vol_km3_yr, 1e-12):.2f}")
+        print(
+            f"  [regional volume] model={model_vol_km3_yr:.2f} km^3/yr  "
+            f"InSAR={insar_vol_km3_yr:.2f} km^3/yr  "
+            f"ratio={model_vol_km3_yr / max(insar_vol_km3_yr, 1e-12):.2f}"
+        )
 
         report[name] = region_report
 

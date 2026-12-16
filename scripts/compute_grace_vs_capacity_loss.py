@@ -5,6 +5,7 @@ Outputs: model_output/grace/grace_vs_capacity_loss_basins.csv,
   model_output/grace/grace_vs_capacity_loss_basins.json,
   model_output/grace/grace_trend_1deg.tif, model_output/grace/capacity_loss_1deg.tif
 """
+
 from __future__ import annotations
 
 import json
@@ -26,22 +27,22 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 # (name, lon_min, lat_min, lon_max, lat_max, archetype)
 BASINS = [
     # Alluvial-plain irrigation belt
-    ("Central Valley",        -122.5, 35.0, -119.0, 40.5, "alluvial"),
-    ("High Plains",           -104.0, 32.0,  -97.0, 43.0, "alluvial"),
-    ("Indo-Gangetic",           73.0, 22.0,   90.0, 32.0, "alluvial"),
-    ("North China Plain",      113.0, 34.0,  120.0, 41.0, "alluvial"),
-    ("Iran Central",            48.0, 29.0,   60.0, 38.0, "alluvial"),
-    ("Arabian Shield",          40.0, 20.0,   55.0, 30.0, "alluvial"),
-    ("Murray-Darling",         140.0,-37.0,  150.0,-29.0, "alluvial"),
+    ("Central Valley", -122.5, 35.0, -119.0, 40.5, "alluvial"),
+    ("High Plains", -104.0, 32.0, -97.0, 43.0, "alluvial"),
+    ("Indo-Gangetic", 73.0, 22.0, 90.0, 32.0, "alluvial"),
+    ("North China Plain", 113.0, 34.0, 120.0, 41.0, "alluvial"),
+    ("Iran Central", 48.0, 29.0, 60.0, 38.0, "alluvial"),
+    ("Arabian Shield", 40.0, 20.0, 55.0, 30.0, "alluvial"),
+    ("Murray-Darling", 140.0, -37.0, 150.0, -29.0, "alluvial"),
     # Megacity endorheic
-    ("Mexico Valley",         -100.5, 19.0,  -98.0, 20.8, "endorheic"),
+    ("Mexico Valley", -100.5, 19.0, -98.0, 20.8, "endorheic"),
     # Deltaic megacity
-    ("Bengal Delta",            88.0, 21.5,   92.5, 25.5, "deltaic"),
-    ("Nile Delta",              29.5, 30.0,   32.5, 32.5, "deltaic"),
-    ("Java (Jakarta)",         106.3, -7.0,  107.5, -5.8, "deltaic"),
+    ("Bengal Delta", 88.0, 21.5, 92.5, 25.5, "deltaic"),
+    ("Nile Delta", 29.5, 30.0, 32.5, 32.5, "deltaic"),
+    ("Java (Jakarta)", 106.3, -7.0, 107.5, -5.8, "deltaic"),
     # Fossil aquifer
-    ("Nubian Sandstone",        22.0, 19.0,   34.0, 30.0, "fossil"),
-    ("NW Sahara",                1.0, 28.0,   12.0, 35.0, "fossil"),
+    ("Nubian Sandstone", 22.0, 19.0, 34.0, 30.0, "fossil"),
+    ("NW Sahara", 1.0, 28.0, 12.0, 35.0, "fossil"),
 ]
 
 
@@ -71,13 +72,7 @@ def aggregate_to_1deg_mean(arr05: np.ndarray) -> np.ndarray:
     """Aggregate a 0.5-deg field to 1 deg by nan-mean of the 2x2 block."""
     H, W = arr05.shape
     h1, w1 = H // 2, W // 2
-    out = np.full((h1, w1), np.nan, dtype=np.float64)
-    for di in range(2):
-        for dj in range(2):
-            sub = arr05[di:h1 * 2:2, dj:w1 * 2:2]
-            # running nanmean accumulation
-            pass
-    blk = arr05[:h1 * 2, :w1 * 2].reshape(h1, 2, w1, 2)
+    blk = arr05[: h1 * 2, : w1 * 2].reshape(h1, 2, w1, 2)
     with np.errstate(invalid="ignore"):
         out = np.nanmean(blk, axis=(1, 3))
     return out
@@ -87,15 +82,20 @@ def aggregate_2km_sum_to_1deg(arr2km: np.ndarray) -> np.ndarray:
     """Sum a 0.02-deg field over 50x50 blocks to 1 deg (conservative)."""
     H, W = arr2km.shape  # 7500 x 18000
     h1, w1 = H // 50, 360  # 150 x 360 (covers 90N..-60N)
-    blk = arr2km[:h1 * 50, :w1 * 50].reshape(h1, 50, w1, 50)
+    blk = arr2km[: h1 * 50, : w1 * 50].reshape(h1, 50, w1, 50)
     with np.errstate(invalid="ignore"):
         out = np.where(np.isfinite(blk), blk, 0.0).sum(axis=(1, 3))
     return out
 
 
-def bbox_to_1deg_indices(lo: float, la: float, loM: float, laM: float,
-                         grid_lat_origin: float = 90.0,
-                         grid_lon_origin: float = -180.0) -> tuple[int, int, int, int]:
+def bbox_to_1deg_indices(
+    lo: float,
+    la: float,
+    loM: float,
+    laM: float,
+    grid_lat_origin: float = 90.0,
+    grid_lon_origin: float = -180.0,
+) -> tuple[int, int, int, int]:
     """Return (row0, row1, col0, col1) into a north-down 1 deg array."""
     r0 = int(math.floor(grid_lat_origin - laM))
     r1 = int(math.ceil(grid_lat_origin - la))
@@ -104,15 +104,23 @@ def bbox_to_1deg_indices(lo: float, la: float, loM: float, laM: float,
     return r0, r1, c0, c1
 
 
-def write_1deg_geotiff(path: Path, arr: np.ndarray, north_cap: float = 90.0,
-                       south_cap: float = -60.0) -> None:
+def write_1deg_geotiff(
+    path: Path, arr: np.ndarray, north_cap: float = 90.0, south_cap: float = -60.0
+) -> None:
     """Write a 150x360 (or full 180x360) 1 deg GeoTIFF, EPSG:4326."""
     H, W = arr.shape
     transform = Affine(1.0, 0.0, -180.0, 0.0, -1.0, north_cap)
     profile = dict(
-        driver="GTiff", height=H, width=W, count=1, dtype="float32",
-        nodata=-9999.0, crs="EPSG:4326", transform=transform,
-        compress="lzw", tiled=False,
+        driver="GTiff",
+        height=H,
+        width=W,
+        count=1,
+        dtype="float32",
+        nodata=-9999.0,
+        crs="EPSG:4326",
+        transform=transform,
+        compress="lzw",
+        tiled=False,
     )
     arr_out = np.where(np.isfinite(arr), arr, -9999.0).astype(np.float32)
     with rasterio.open(path, "w", **profile) as dst:
@@ -160,7 +168,8 @@ def main():
             g_mean = float(np.nansum(g_box * a_box) / np.nansum(np.where(g_valid, a_box, 0.0)))
             g_n = int(g_valid.sum())
         else:
-            g_mean = float("nan"); g_n = 0
+            g_mean = float("nan")
+            g_n = 0
         # Capacity loss: sum in km^3/yr + area-weighted mean cm/yr
         c_box_vol = cap1[r0:r1, c0:c1]
         c_sum_km3 = float(np.nansum(c_box_vol) * 1e-9)  # m3 -> km3
@@ -174,20 +183,30 @@ def main():
             tws_km3 = float(np.nansum(g_box * a_box * 1e-2 * 1e-3))  # cm*km2 -> m*km2 -> km3
         else:
             tws_km3 = float("nan")
-        ratio = (c_sum_km3 / -tws_km3) if (tws_km3 and tws_km3 < 0 and c_sum_km3 > 0) else float("nan")
-        rows.append(dict(
-            basin=name, archetype=archetype,
-            lon_min=lo, lat_min=la, lon_max=loM, lat_max=laM,
-            n_1deg_cells=g_n,
-            grace_trend_cm_per_yr=g_mean,
-            tws_loss_km3_per_yr=(-tws_km3 if np.isfinite(tws_km3) else float("nan")),
-            capacity_loss_km3_per_yr=c_sum_km3,
-            capacity_loss_cm_per_yr_we=c_mean_cmyr,
-            capacity_fraction_of_tws=ratio,
-        ))
-        print(f"  {name:22s}  GRACE={g_mean:+.2f} cm/yr  "
-              f"cap-loss={c_sum_km3:.3f} km3/yr  "
-              f"({c_mean_cmyr:.2f} cm/yr w.e.)  ratio={ratio:.3f}")
+        ratio = (
+            (c_sum_km3 / -tws_km3) if (tws_km3 and tws_km3 < 0 and c_sum_km3 > 0) else float("nan")
+        )
+        rows.append(
+            dict(
+                basin=name,
+                archetype=archetype,
+                lon_min=lo,
+                lat_min=la,
+                lon_max=loM,
+                lat_max=laM,
+                n_1deg_cells=g_n,
+                grace_trend_cm_per_yr=g_mean,
+                tws_loss_km3_per_yr=(-tws_km3 if np.isfinite(tws_km3) else float("nan")),
+                capacity_loss_km3_per_yr=c_sum_km3,
+                capacity_loss_cm_per_yr_we=c_mean_cmyr,
+                capacity_fraction_of_tws=ratio,
+            )
+        )
+        print(
+            f"  {name:22s}  GRACE={g_mean:+.2f} cm/yr  "
+            f"cap-loss={c_sum_km3:.3f} km3/yr  "
+            f"({c_mean_cmyr:.2f} cm/yr w.e.)  ratio={ratio:.3f}"
+        )
 
     df = pd.DataFrame(rows)
     csv_path = OUT_DIR / "grace_vs_capacity_loss_basins.csv"
@@ -199,11 +218,11 @@ def main():
     print(f"[grace-vs-cap] wrote {json_path.relative_to(REPO)}")
 
     # 1 deg rasters for the figure
-    write_1deg_geotiff(OUT_DIR / "grace_trend_1deg.tif", grace1,
-                       north_cap=90.0, south_cap=-90.0)
-    write_1deg_geotiff(OUT_DIR / "capacity_loss_1deg.tif", cap1_cmyr,
-                       north_cap=90.0, south_cap=-90.0)
-    print(f"[grace-vs-cap] wrote grace_trend_1deg.tif, capacity_loss_1deg.tif")
+    write_1deg_geotiff(OUT_DIR / "grace_trend_1deg.tif", grace1, north_cap=90.0, south_cap=-90.0)
+    write_1deg_geotiff(
+        OUT_DIR / "capacity_loss_1deg.tif", cap1_cmyr, north_cap=90.0, south_cap=-90.0
+    )
+    print("[grace-vs-cap] wrote grace_trend_1deg.tif, capacity_loss_1deg.tif")
 
 
 if __name__ == "__main__":

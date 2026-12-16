@@ -8,7 +8,6 @@ Produces:
 
 from __future__ import annotations
 
-import os
 import sys
 from pathlib import Path
 
@@ -17,7 +16,6 @@ import pandas as pd
 import rasterio
 import shap
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import train_test_split
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
@@ -30,12 +28,12 @@ CLASSES = np.array([1, 5, 10])
 CLASS_LABELS = {1: "<1 cm/yr", 5: "1\u20135 cm/yr", 10: ">5 cm/yr"}
 
 AQUIFERS_NA = {
-    "Central Valley":         (-122.5, 35.0, -119.0, 40.5),
-    "High Plains (Ogallala)": (-104.0, 32.0,  -97.0, 43.0),
-    "Mississippi Embayment":  ( -93.0, 32.0,  -88.0, 37.0),
-    "Houston-Galveston":      ( -96.0, 29.0,  -94.5, 30.5),
-    "Mexico City Basin":      ( -99.5, 19.0,  -98.5, 20.0),
-    "Phoenix / Arizona":      (-113.0, 32.0, -110.5, 34.5),
+    "Central Valley": (-122.5, 35.0, -119.0, 40.5),
+    "High Plains (Ogallala)": (-104.0, 32.0, -97.0, 43.0),
+    "Mississippi Embayment": (-93.0, 32.0, -88.0, 37.0),
+    "Houston-Galveston": (-96.0, 29.0, -94.5, 30.5),
+    "Mexico City Basin": (-99.5, 19.0, -98.5, 20.0),
+    "Phoenix / Arizona": (-113.0, 32.0, -110.5, 34.5),
 }
 
 PREDICTOR_DISPLAY = {
@@ -117,8 +115,12 @@ def train_classifier(X, y):
         X_tr, y_tr = X, y
 
     clf = RandomForestClassifier(
-        n_estimators=300, max_depth=14, min_samples_split=7,
-        class_weight="balanced", n_jobs=-1, random_state=42,
+        n_estimators=300,
+        max_depth=14,
+        min_samples_split=7,
+        class_weight="balanced",
+        n_jobs=-1,
+        random_state=42,
     )
     clf.fit(X_tr, y_tr)
     return clf
@@ -174,6 +176,7 @@ def display_name(feat):
 
 def fig_global_shap(shap_vals, feature_names, out_stem):
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -195,6 +198,7 @@ def fig_global_shap(shap_vals, feature_names, out_stem):
     ax.set_title("Global predictor importance — NA 3-class classifier", fontsize=11)
 
     from matplotlib.patches import Patch
+
     legend_elements = [
         Patch(facecolor="#d62728", label="Drives toward higher subsidence class"),
         Patch(facecolor="#1f77b4", label="Drives toward lower subsidence class"),
@@ -210,6 +214,7 @@ def fig_global_shap(shap_vals, feature_names, out_stem):
 
 def fig_aquifer_shap(aquifer_results, feature_names, out_stem):
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 

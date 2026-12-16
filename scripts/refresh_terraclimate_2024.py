@@ -6,6 +6,7 @@ The InSAR training target stays at 2013-2019. Annual TerraClimate NetCDFs
 $TERRACLIMATE_LOCAL.
 Usage: python scripts/refresh_terraclimate_2024.py [--dry-run]
 """
+
 from __future__ import annotations
 
 import argparse
@@ -23,28 +24,30 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 from config import PREDICTORS_DIR
 
-TC_LOCAL = Path(os.environ.get(
-    "TERRACLIMATE_LOCAL",
-    Path(os.environ.get("MR_GWASSER_DATA", "./data")) / "terraclimate",
-))
+TC_LOCAL = Path(
+    os.environ.get(
+        "TERRACLIMATE_LOCAL",
+        Path(os.environ.get("MR_GWASSER_DATA", "./data")) / "terraclimate",
+    )
+)
 
 YEARS = list(range(2013, 2025))  # 2013-2024 inclusive
 
 # TerraClimate variable name -> (filename stem, output target file)
 MEAN_VARS = {
-    "ppt":  ("TRCLM_precp.tif",   "mm"),
-    "tmax": ("TRCLM_Tmax.tif",    "degC"),
-    "aet":  ("TRCLM_ET.tif",      "mm"),
-    "pet":  ("TRCLM_RET.tif",     "mm"),
-    "soil": ("TRCLM_soil.tif",    "mm"),
+    "ppt": ("TRCLM_precp.tif", "mm"),
+    "tmax": ("TRCLM_Tmax.tif", "degC"),
+    "aet": ("TRCLM_ET.tif", "mm"),
+    "pet": ("TRCLM_RET.tif", "mm"),
+    "soil": ("TRCLM_soil.tif", "mm"),
 }
 
 # Trend variables: TerraClimate var -> output filename
 TREND_VARS = {
-    "ppt":  "ppt_trend_2013_2024.tif",
+    "ppt": "ppt_trend_2013_2024.tif",
     "tmax": "tmax_trend_2013_2024.tif",
     "tmin": "tmin_trend_2013_2024.tif",
-    "pet":  "pet_trend_2013_2024.tif",
+    "pet": "pet_trend_2013_2024.tif",
 }
 
 
@@ -91,13 +94,18 @@ def compute_slope(stack: xr.DataArray) -> np.ndarray:
     return slope.astype(np.float32)
 
 
-def reproject_to_target(src_arr: np.ndarray, src_ds: xr.DataArray, target_tif: Path,
-                        method: Resampling = Resampling.bilinear) -> np.ndarray:
+def reproject_to_target(
+    src_arr: np.ndarray,
+    src_ds: xr.DataArray,
+    target_tif: Path,
+    method: Resampling = Resampling.bilinear,
+) -> np.ndarray:
     """Warp from TerraClimate's native 1/24 grid to the predictor 0.02 grid."""
     src_transform = from_origin(
         float(src_ds.lon.min().item()) - 0.0208333 / 2,
         float(src_ds.lat.max().item()) + 0.0208333 / 2,
-        0.0208333, 0.0208333,
+        0.0208333,
+        0.0208333,
     )
     with rasterio.open(target_tif) as dst_meta:
         dst_transform = dst_meta.transform
@@ -129,13 +137,14 @@ def write_tif(path: Path, arr: np.ndarray, reference_tif: Path) -> None:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dry-run", action="store_true",
-                        help="only audit required TerraClimate files")
+    parser.add_argument(
+        "--dry-run", action="store_true", help="only audit required TerraClimate files"
+    )
     args = parser.parse_args()
 
     print(f"[terraclim-refresh] TerraClimate source: {TC_LOCAL}")
     print(f"[terraclim-refresh] output grid:        {PREDICTORS_DIR}")
-    print(f"[terraclim-refresh] target window:      2013-2024")
+    print("[terraclim-refresh] target window:      2013-2024")
 
     missing = audit_inputs()
     if missing:

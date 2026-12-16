@@ -5,6 +5,7 @@ percentile-rank, land mask and inversion are those of the Gini index, and two pr
 sets are used (top four, and the cumulative-80% set).
 Outputs: model_output/UQ/{WHI_SHAP.tif, WHI_SHAP_cum80.tif}, figures/shap_whi_summary.json
 """
+
 from __future__ import annotations
 
 import json
@@ -18,25 +19,25 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 
-from config import PREDICTORS_DIR  # noqa: E402
+import shap  # noqa: E402
 
 # Reuse the EXACT Gini-WHI machinery so the two indices differ only in weights.
 from compute_icwhi_p import (  # noqa: E402
+    BASINS,
+    _bbox_slice,
+    _categorise,
     _load_masked,
     _percentile_rank,
-    _categorise,
-    _bbox_slice,
-    CATEGORY_NAMES,
-    BASINS,
+)
+from compute_icwhi_p import (
     PREDICTORS as GINI_PREDICTORS,  # [(filename, gini, invert), ...]
 )
+from config import PREDICTORS_DIR  # noqa: E402
 from explain_rf_surrogate import (  # noqa: E402
+    RANDOM_STATE,
     load_training_table,
     train_rf,
-    RANDOM_STATE,
 )
-
-import shap  # noqa: E402
 
 UQ_DIR = REPO / "model_output" / "UQ"
 SI_DIR = REPO / "figures"
@@ -45,9 +46,9 @@ SI_DIR.mkdir(parents=True, exist_ok=True)
 
 GINI_TIF = UQ_DIR / "ICWHI_P.tif"
 
-HIGH_CLASS = 10        # >5 cm/yr subsidence = highest-hazard class
-N_SHAP_SAMPLE = 4000   # rows for TreeSHAP (tree_path_dependent, exact per row)
-CUM_TARGET = 0.80      # cumulative mean|SHAP| target
+HIGH_CLASS = 10  # >5 cm/yr subsidence = highest-hazard class
+N_SHAP_SAMPLE = 4000  # rows for TreeSHAP (tree_path_dependent, exact per row)
+CUM_TARGET = 0.80  # cumulative mean|SHAP| target
 
 
 def _stem(fn: str) -> str:
@@ -66,13 +67,13 @@ def compute_shap_importance(rf, X_sample):
     hi = classes.index(HIGH_CLASS)
     if isinstance(sv, list):
         # list of K arrays, each (n_samples, n_features)
-        stack = np.stack([np.abs(s) for s in sv], axis=0)   # (K, n, f)
-        abs_mean = stack.mean(axis=(0, 1))                  # (f,)
-        shap_high = np.asarray(sv[hi])                      # (n, f)
+        stack = np.stack([np.abs(s) for s in sv], axis=0)  # (K, n, f)
+        abs_mean = stack.mean(axis=(0, 1))  # (f,)
+        shap_high = np.asarray(sv[hi])  # (n, f)
     else:
-        sv = np.asarray(sv)                                 # (n, f, K)
-        abs_mean = np.abs(sv).mean(axis=(0, 2))             # (f,)
-        shap_high = sv[:, :, hi]                            # (n, f)
+        sv = np.asarray(sv)  # (n, f, K)
+        abs_mean = np.abs(sv).mean(axis=(0, 2))  # (f,)
+        shap_high = sv[:, :, hi]  # (n, f)
     return abs_mean.astype(np.float64), shap_high.astype(np.float64)
 
 
@@ -130,8 +131,7 @@ def build_whi(selected, weights, directions, ref_shape):
 
 def write_raster(whi, profile_ref, out_path):
     prof = dict(profile_ref)
-    prof.update(dtype="float32", count=1, nodata=-9999.0,
-                compress="lzw", tiled=False)
+    prof.update(dtype="float32", count=1, nodata=-9999.0, compress="lzw", tiled=False)
     for k in ("blockxsize", "blockysize"):
         prof.pop(k, None)
     out = np.where(np.isfinite(whi), whi, -9999.0).astype(np.float32)
@@ -152,6 +152,7 @@ def compare_maps(whi_shap, gini_arr):
     m = min(500_000, n)
     idx = rng.choice(n, m, replace=False)
     from scipy.stats import spearmanr
+
     spearman = float(spearmanr(a[idx], b[idx]).statistic)
 
     a_hot = a >= 0.75
@@ -166,10 +167,15 @@ def compare_maps(whi_shap, gini_arr):
     cat_agree = float((cat_a == cat_b).mean())
 
     return dict(
-        n_common=n, pearson_r=pearson, spearman_r=spearman,
-        gini_hotspot_n=int(b_hot.sum()), shap_hotspot_n=int(a_hot.sum()),
-        hotspot_intersection=inter, hotspot_union=union,
-        hotspot_jaccard=jaccard, hotspot_overlap_frac_of_gini=overlap_of_gini,
+        n_common=n,
+        pearson_r=pearson,
+        spearman_r=spearman,
+        gini_hotspot_n=int(b_hot.sum()),
+        shap_hotspot_n=int(a_hot.sum()),
+        hotspot_intersection=inter,
+        hotspot_union=union,
+        hotspot_jaccard=jaccard,
+        hotspot_overlap_frac_of_gini=overlap_of_gini,
         category_agreement=cat_agree,
     )
 
@@ -201,12 +207,16 @@ def main():
     ranking = []
     for j, f in enumerate(feature_names):
         corr, invert = direction_from_shap(X_shap.iloc[:, j].values, shap_high[:, j])
-        ranking.append(dict(
-            feature=f, mean_abs_shap=float(abs_mean[j]),
-            shap_high_corr=corr, invert=bool(invert),
-            gini=gini_imp.get(f, float("nan")),
-            is_gini_whi_predictor=(f in GINI_STEMS),
-        ))
+        ranking.append(
+            dict(
+                feature=f,
+                mean_abs_shap=float(abs_mean[j]),
+                shap_high_corr=corr,
+                invert=bool(invert),
+                gini=gini_imp.get(f, float("nan")),
+                is_gini_whi_predictor=(f in GINI_STEMS),
+            )
+        )
     ranking.sort(key=lambda d: d["mean_abs_shap"], reverse=True)
     total_shap = sum(d["mean_abs_shap"] for d in ranking)
     cum = 0.0
@@ -217,9 +227,11 @@ def main():
 
     print("[shap-whi] global mean|SHAP| ranking:")
     for r, d in enumerate(ranking, 1):
-        print(f"  {r:2d}. {d['feature']:<40s} |SHAP|={d['mean_abs_shap']:.4f} "
-              f"frac={d['shap_frac']:.3f} cum={d['cum_frac']:.3f} "
-              f"invert={d['invert']} gini={d['gini']:.4f}")
+        print(
+            f"  {r:2d}. {d['feature']:<40s} |SHAP|={d['mean_abs_shap']:.4f} "
+            f"frac={d['shap_frac']:.3f} cum={d['cum_frac']:.3f} "
+            f"invert={d['invert']} gini={d['gini']:.4f}"
+        )
 
     # Top-4 by mean|SHAP|
     topA = ranking[:4]
@@ -242,22 +254,37 @@ def main():
             break
     wB = np.array(wB_raw, dtype=np.float64)
     wB = wB / wB.sum()
-    print(f"[shap-whi] cumulative-80% set: {len(selB)} predictors reach {CUM_TARGET:.0%} "
-          f"cumulative mean|SHAP|: {selB}")
+    print(
+        f"[shap-whi] cumulative-80% set: {len(selB)} predictors reach {CUM_TARGET:.0%} "
+        f"cumulative mean|SHAP|: {selB}"
+    )
 
     # Persist the ranking + selections now, before the heavy raster build, so
     # the (expensive) SHAP results survive even if a later stage is interrupted.
     partial = dict(
-        rf_hyperparams=dict(n_estimators=300, max_depth=14, min_samples_split=7,
-                            class_weight="balanced", random_state=RANDOM_STATE),
-        n_shap_sample=int(m), n_features=len(feature_names),
-        gini_whi_predictors=list(GINI_STEMS.keys()), ranking=ranking,
-        option_A_top4=dict(predictors=selA, weights=[float(x) for x in wA],
-                           directions={k: bool(v) for k, v in dirA.items()},
-                           identical_to_gini_four=bool(same_as_gini)),
-        option_B_cum80=dict(n_predictors=len(selB), predictors=selB,
-                            weights=[float(x) for x in wB],
-                            cumulative_target=CUM_TARGET),
+        rf_hyperparams=dict(
+            n_estimators=300,
+            max_depth=14,
+            min_samples_split=7,
+            class_weight="balanced",
+            random_state=RANDOM_STATE,
+        ),
+        n_shap_sample=int(m),
+        n_features=len(feature_names),
+        gini_whi_predictors=list(GINI_STEMS.keys()),
+        ranking=ranking,
+        option_A_top4=dict(
+            predictors=selA,
+            weights=[float(x) for x in wA],
+            directions={k: bool(v) for k, v in dirA.items()},
+            identical_to_gini_four=bool(same_as_gini),
+        ),
+        option_B_cum80=dict(
+            n_predictors=len(selB),
+            predictors=selB,
+            weights=[float(x) for x in wB],
+            cumulative_target=CUM_TARGET,
+        ),
     )
     (SI_DIR / "shap_whi_summary.json").write_text(json.dumps(partial, indent=2))
     print("[shap-whi] wrote partial ranking JSON")
@@ -265,6 +292,7 @@ def main():
     # Free the training-stage objects (multi-GB) before loading full rasters.
     del X, X_shap, shap_high, rf
     import gc
+
     gc.collect()
 
     # Reference grid / profile from the first predictor
@@ -294,14 +322,18 @@ def main():
     print("[shap-whi] comparing SHAP-WHI vs Gini-WHI")
     cmpA = compare_maps(whiA, gini_arr)
     cmpB = compare_maps(whiB, gini_arr)
-    print(f"  top-4 set: r_pearson={cmpA['pearson_r']:.3f} "
-          f"r_spearman={cmpA['spearman_r']:.3f} "
-          f"hotspot_overlap_of_gini={cmpA['hotspot_overlap_frac_of_gini']:.3f} "
-          f"jaccard={cmpA['hotspot_jaccard']:.3f}")
-    print(f"  cumulative-80% set: r_pearson={cmpB['pearson_r']:.3f} "
-          f"r_spearman={cmpB['spearman_r']:.3f} "
-          f"hotspot_overlap_of_gini={cmpB['hotspot_overlap_frac_of_gini']:.3f} "
-          f"jaccard={cmpB['hotspot_jaccard']:.3f}")
+    print(
+        f"  top-4 set: r_pearson={cmpA['pearson_r']:.3f} "
+        f"r_spearman={cmpA['spearman_r']:.3f} "
+        f"hotspot_overlap_of_gini={cmpA['hotspot_overlap_frac_of_gini']:.3f} "
+        f"jaccard={cmpA['hotspot_jaccard']:.3f}"
+    )
+    print(
+        f"  cumulative-80% set: r_pearson={cmpB['pearson_r']:.3f} "
+        f"r_spearman={cmpB['spearman_r']:.3f} "
+        f"hotspot_overlap_of_gini={cmpB['hotspot_overlap_frac_of_gini']:.3f} "
+        f"jaccard={cmpB['hotspot_jaccard']:.3f}"
+    )
 
     # Per-basin SHAP-WHI (top-4) means, mirroring the Gini-WHI diagnostics.
     transform = profile_ref["transform"]
@@ -328,8 +360,13 @@ def main():
             "direction set by the sign of corr(value, SHAP contribution to the "
             ">5 cm/yr class): negative -> inverted (1 - percentile)."
         ),
-        rf_hyperparams=dict(n_estimators=300, max_depth=14, min_samples_split=7,
-                            class_weight="balanced", random_state=RANDOM_STATE),
+        rf_hyperparams=dict(
+            n_estimators=300,
+            max_depth=14,
+            min_samples_split=7,
+            class_weight="balanced",
+            random_state=RANDOM_STATE,
+        ),
         n_shap_sample=int(m),
         n_features=len(feature_names),
         gini_whi_predictors=list(GINI_STEMS.keys()),

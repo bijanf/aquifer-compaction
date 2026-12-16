@@ -4,20 +4,21 @@ Inputs: UQ/ICWHI_P.tif, UQ/WHI_SHAP.tif, figures/shap_whi_summary.json
 (from compute_shap_whi.py).
 Outputs: figures/shap_whi_comparison.{pdf,png}
 """
+
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import Normalize
 import numpy as np
 import rasterio
+from matplotlib.colors import Normalize
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
@@ -62,7 +63,7 @@ DISPLAY = {
 def maxpool(arr, block):
     h, w = arr.shape
     nh, nw = h // block, w // block
-    a = arr[:nh * block, :nw * block].reshape(nh, block, nw, block)
+    a = arr[: nh * block, : nw * block].reshape(nh, block, nw, block)
     with np.errstate(invalid="ignore"):
         return np.nanmax(a, axis=(1, 3))
 
@@ -70,10 +71,14 @@ def maxpool(arr, block):
 def dilate_valid(arr, iters=1):
     out = arr.copy()
     for _ in range(iters):
-        stack = np.stack([
-            np.roll(out, 1, axis=0), np.roll(out, -1, axis=0),
-            np.roll(out, 1, axis=1), np.roll(out, -1, axis=1),
-        ])
+        stack = np.stack(
+            [
+                np.roll(out, 1, axis=0),
+                np.roll(out, -1, axis=0),
+                np.roll(out, 1, axis=1),
+                np.roll(out, -1, axis=1),
+            ]
+        )
         with np.errstate(invalid="ignore"):
             nbr_max = np.nanmax(stack, axis=0)
         fill = np.isnan(out) & ~np.isnan(nbr_max)
@@ -104,12 +109,26 @@ def _draw_panel(ax, disp, lons, lats, cmap, norm, tag):
     ax.add_feature(cfeature.COASTLINE, linewidth=0.5, color="#3a3a3a", zorder=3)
     ax.add_feature(cfeature.BORDERS, linewidth=0.3, color="#888888", zorder=3)
     im = ax.pcolormesh(
-        lons, lats, np.ma.masked_invalid(disp),
-        transform=ccrs.PlateCarree(), cmap=cmap, norm=norm,
-        shading="flat", zorder=2, rasterized=True,
+        lons,
+        lats,
+        np.ma.masked_invalid(disp),
+        transform=ccrs.PlateCarree(),
+        cmap=cmap,
+        norm=norm,
+        shading="flat",
+        zorder=2,
+        rasterized=True,
     )
-    ax.text(0.0, 1.02, tag, transform=ax.transAxes, fontsize=11,
-            fontweight="bold", va="bottom", ha="left")
+    ax.text(
+        0.0,
+        1.02,
+        tag,
+        transform=ax.transAxes,
+        fontsize=11,
+        fontweight="bold",
+        va="bottom",
+        ha="left",
+    )
     return im
 
 
@@ -127,8 +146,14 @@ def main():
 
     fig = plt.figure(figsize=(9.0, 9.6))
     gs = fig.add_gridspec(
-        nrows=3, ncols=1, height_ratios=[1.0, 1.0, 0.05],
-        left=0.03, right=0.97, top=0.97, bottom=0.06, hspace=0.10,
+        nrows=3,
+        ncols=1,
+        height_ratios=[1.0, 1.0, 0.05],
+        left=0.03,
+        right=0.97,
+        top=0.97,
+        bottom=0.06,
+        hspace=0.10,
     )
     axa = fig.add_subplot(gs[0, 0], projection=ccrs.Robinson())
     axb = fig.add_subplot(gs[1, 0], projection=ccrs.Robinson())

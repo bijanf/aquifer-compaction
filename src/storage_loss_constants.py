@@ -1,13 +1,13 @@
 """Storage-loss prefactor and rate midpoints for Formula C. Formula C (geomechanical,
 irreversible):
 """
+
 from __future__ import annotations
 
 from pathlib import Path
 
 import numpy as np
 import rasterio
-
 
 # Global-scalar fallback (Formula C)
 

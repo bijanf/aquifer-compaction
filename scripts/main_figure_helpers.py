@@ -1,11 +1,9 @@
 """Helpers shared by the three main-text figure scripts (map base, legend boxes, layout in mm)."""
+
 from __future__ import annotations
 
-import numpy as np
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
-import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
 
 import figure_style_supplement as fs
 
@@ -38,7 +36,9 @@ def map_axes(fig, size_mm, left, top, width):
 def base_features(ax, land="#efeae3", ocean="#ffffff"):
     ax.add_feature(cfeature.OCEAN.with_scale("110m"), facecolor=ocean, edgecolor="none", zorder=0)
     ax.add_feature(cfeature.LAND.with_scale("110m"), facecolor=land, edgecolor="none", zorder=0)
-    ax.add_feature(cfeature.COASTLINE.with_scale("110m"), linewidth=0.3, edgecolor="#333333", zorder=3)
+    ax.add_feature(
+        cfeature.COASTLINE.with_scale("110m"), linewidth=0.3, edgecolor="#333333", zorder=3
+    )
 
 
 def legend_box(fig, size_mm, box_top, left, width, height, handles, labels, ncol=1, **kw):
@@ -46,8 +46,21 @@ def legend_box(fig, size_mm, box_top, left, width, height, handles, labels, ncol
     H = size_mm[1]
     ax = fs.axmm(fig, size_mm, top_box(H, left, box_top, width, height))
     ax.axis("off")
-    leg = ax.legend(handles, labels, loc="center", ncol=ncol, frameon=True, facecolor="white", edgecolor="#888888",
-                    framealpha=1.0, borderpad=0.5, labelspacing=0.45, handlelength=2.6, columnspacing=1.5, **kw)
+    leg = ax.legend(
+        handles,
+        labels,
+        loc="center",
+        ncol=ncol,
+        frameon=True,
+        facecolor="white",
+        edgecolor="#888888",
+        framealpha=1.0,
+        borderpad=0.5,
+        labelspacing=0.45,
+        handlelength=2.6,
+        columnspacing=1.5,
+        **kw,
+    )
     leg.get_frame().set_linewidth(0.5)
     return leg
 

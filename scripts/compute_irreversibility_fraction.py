@@ -6,6 +6,7 @@ Outputs: model_output/grace/irreversibility_fraction_1deg.tif,
   model_output/grace/irreversibility_fraction_summary.json,
   model_output/grace/irreversibility_fraction_by_basin.csv
 """
+
 from __future__ import annotations
 
 import json
@@ -32,19 +33,19 @@ CAP_HOTSPOT_CMYR = 0.02  # 0.02 cm/yr = 0.2 mm/yr water-eq.
 
 # Basin bboxes as in scripts/compute_grace_vs_capacity_loss.py
 BASINS = [
-    ("Central Valley",        -122.5, 35.0, -119.0, 40.5, "alluvial"),
-    ("High Plains",           -104.0, 32.0,  -97.0, 43.0, "alluvial"),
-    ("Indo-Gangetic",           73.0, 22.0,   90.0, 32.0, "alluvial"),
-    ("North China Plain",      113.0, 34.0,  120.0, 41.0, "alluvial"),
-    ("Iran Central",            48.0, 29.0,   60.0, 38.0, "alluvial"),
-    ("Arabian Shield",          40.0, 20.0,   55.0, 30.0, "alluvial"),
-    ("Murray-Darling",         140.0,-37.0,  150.0,-29.0, "alluvial"),
-    ("Mexico Valley",         -100.5, 19.0,  -98.0, 20.8, "endorheic"),
-    ("Bengal Delta",            88.0, 21.5,   92.5, 25.5, "deltaic"),
-    ("Nile Delta",              29.5, 30.0,   32.5, 32.5, "deltaic"),
-    ("Java (Jakarta)",         106.3, -7.0,  107.5, -5.8, "deltaic"),
-    ("Nubian Sandstone",        22.0, 19.0,   34.0, 30.0, "fossil"),
-    ("NW Sahara",                1.0, 28.0,   12.0, 35.0, "fossil"),
+    ("Central Valley", -122.5, 35.0, -119.0, 40.5, "alluvial"),
+    ("High Plains", -104.0, 32.0, -97.0, 43.0, "alluvial"),
+    ("Indo-Gangetic", 73.0, 22.0, 90.0, 32.0, "alluvial"),
+    ("North China Plain", 113.0, 34.0, 120.0, 41.0, "alluvial"),
+    ("Iran Central", 48.0, 29.0, 60.0, 38.0, "alluvial"),
+    ("Arabian Shield", 40.0, 20.0, 55.0, 30.0, "alluvial"),
+    ("Murray-Darling", 140.0, -37.0, 150.0, -29.0, "alluvial"),
+    ("Mexico Valley", -100.5, 19.0, -98.0, 20.8, "endorheic"),
+    ("Bengal Delta", 88.0, 21.5, 92.5, 25.5, "deltaic"),
+    ("Nile Delta", 29.5, 30.0, 32.5, 32.5, "deltaic"),
+    ("Java (Jakarta)", 106.3, -7.0, 107.5, -5.8, "deltaic"),
+    ("Nubian Sandstone", 22.0, 19.0, 34.0, 30.0, "fossil"),
+    ("NW Sahara", 1.0, 28.0, 12.0, 35.0, "fossil"),
 ]
 
 
@@ -77,9 +78,16 @@ def write_1deg(path: Path, arr: np.ndarray) -> None:
     H, W = arr.shape
     transform = Affine(1.0, 0.0, -180.0, 0.0, -1.0, 90.0)
     profile = dict(
-        driver="GTiff", height=H, width=W, count=1, dtype="float32",
-        nodata=-9999.0, crs="EPSG:4326", transform=transform,
-        compress="lzw", tiled=False,
+        driver="GTiff",
+        height=H,
+        width=W,
+        count=1,
+        dtype="float32",
+        nodata=-9999.0,
+        crs="EPSG:4326",
+        transform=transform,
+        compress="lzw",
+        tiled=False,
     )
     out = np.where(np.isfinite(arr), arr, -9999.0).astype(np.float32)
     with rasterio.open(path, "w", **profile) as dst:
@@ -87,8 +95,8 @@ def write_1deg(path: Path, arr: np.ndarray) -> None:
 
 
 def main():
-    grace = _load(GRACE_1DEG)      # cm/yr
-    cap = _load(CAP_1DEG)          # cm/yr w.e.
+    grace = _load(GRACE_1DEG)  # cm/yr
+    cap = _load(CAP_1DEG)  # cm/yr w.e.
     H, W = grace.shape
     lat_centers = 90.0 - 0.5 - np.arange(H)
     area_km2 = _cell_area_km2(lat_centers, 1.0)  # (180,)
@@ -102,9 +110,11 @@ def main():
     # ratio is unphysical if > 1; tag but don't clip.
     print(f"[ir-frac] valid cells: {int(mask.sum()):,}")
     valid = ir_frac[np.isfinite(ir_frac)]
-    print(f"  min {valid.min():.4f}  p10 {np.percentile(valid,10):.4f}  "
-          f"p50 {np.percentile(valid,50):.4f}  p90 {np.percentile(valid,90):.4f}  "
-          f"max {valid.max():.4f}")
+    print(
+        f"  min {valid.min():.4f}  p10 {np.percentile(valid, 10):.4f}  "
+        f"p50 {np.percentile(valid, 50):.4f}  p90 {np.percentile(valid, 90):.4f}  "
+        f"max {valid.max():.4f}"
+    )
     print(f"  cells with IR_frac > 0.10: {int((valid > 0.10).sum()):,}")
     print(f"  cells with IR_frac > 0.25: {int((valid > 0.25).sum()):,}")
     print(f"  cells with IR_frac > 0.50: {int((valid > 0.50).sum()):,}")
@@ -112,8 +122,10 @@ def main():
     write_1deg(OUT_DIR / "irreversibility_fraction_1deg.tif", ir_frac)
 
     # Detection blind spot: capacity-loss hotspots hidden below GRACE trend floor
-    blind = np.isfinite(cap) & (cap > CAP_HOTSPOT_CMYR) & (
-        np.isfinite(grace) & (np.abs(grace) < DETECTION_FLOOR_CMYR)
+    blind = (
+        np.isfinite(cap)
+        & (cap > CAP_HOTSPOT_CMYR)
+        & (np.isfinite(grace) & (np.abs(grace) < DETECTION_FLOOR_CMYR))
     )
     # cap (cm/yr) * area_km2 (km^2) = cm*km^2/yr.  Convert to km^3/yr:
     # 1 cm = 1e-5 km, so cm * km^2 = 1e-5 km^3; multiplier is 1e-5.
@@ -123,8 +135,10 @@ def main():
     blind_vol = float(cap_vol[blind].sum())
     print(f"\n[blind-spot] GRACE detection floor: |trend| < {DETECTION_FLOOR_CMYR} cm/yr")
     print(f"  total modelled capacity loss:      {total_vol:.3f} km^3/yr")
-    print(f"  below GRACE detection (blind):     {blind_vol:.3f} km^3/yr "
-          f"({100.0*blind_vol/max(total_vol,1e-9):.1f}% of total)")
+    print(
+        f"  below GRACE detection (blind):     {blind_vol:.3f} km^3/yr "
+        f"({100.0 * blind_vol / max(total_vol, 1e-9):.1f}% of total)"
+    )
 
     # Per-basin archetype-mean IR_frac
     rows = []
@@ -133,25 +147,37 @@ def main():
         sub = ir_frac[r0:r1, c0:c1]
         v = sub[np.isfinite(sub)]
         if v.size > 0:
-            rows.append(dict(
-                basin=name, archetype=arch, n_cells=int(v.size),
-                mean_IR_frac=float(v.mean()),
-                median_IR_frac=float(np.median(v)),
-                p25=float(np.percentile(v, 25)),
-                p75=float(np.percentile(v, 75)),
-            ))
+            rows.append(
+                dict(
+                    basin=name,
+                    archetype=arch,
+                    n_cells=int(v.size),
+                    mean_IR_frac=float(v.mean()),
+                    median_IR_frac=float(np.median(v)),
+                    p25=float(np.percentile(v, 25)),
+                    p75=float(np.percentile(v, 75)),
+                )
+            )
         else:
-            rows.append(dict(
-                basin=name, archetype=arch, n_cells=0,
-                mean_IR_frac=float("nan"), median_IR_frac=float("nan"),
-                p25=float("nan"), p75=float("nan"),
-            ))
+            rows.append(
+                dict(
+                    basin=name,
+                    archetype=arch,
+                    n_cells=0,
+                    mean_IR_frac=float("nan"),
+                    median_IR_frac=float("nan"),
+                    p25=float("nan"),
+                    p75=float("nan"),
+                )
+            )
     df = pd.DataFrame(rows)
     df.to_csv(OUT_DIR / "irreversibility_fraction_by_basin.csv", index=False)
-    print(f"\n[ir-frac] per-basin IR_frac:")
+    print("\n[ir-frac] per-basin IR_frac:")
     for _, r in df.iterrows():
-        print(f"  {r.basin:22s}  arch={r.archetype:10s}  n={r.n_cells:3d}  "
-              f"mean={r.mean_IR_frac:.3f}  p50={r.median_IR_frac:.3f}")
+        print(
+            f"  {r.basin:22s}  arch={r.archetype:10s}  n={r.n_cells:3d}  "
+            f"mean={r.mean_IR_frac:.3f}  p50={r.median_IR_frac:.3f}"
+        )
 
     summary = dict(
         detection_floor_cm_per_yr=DETECTION_FLOOR_CMYR,
@@ -169,10 +195,8 @@ def main():
         grace_invisible_capacity_loss_km3_per_yr=blind_vol,
         grace_invisible_fraction=blind_vol / max(total_vol, 1e-9),
     )
-    (OUT_DIR / "irreversibility_fraction_summary.json").write_text(
-        json.dumps(summary, indent=2)
-    )
-    print(f"\n[ir-frac] wrote irreversibility_fraction_summary.json")
+    (OUT_DIR / "irreversibility_fraction_summary.json").write_text(json.dumps(summary, indent=2))
+    print("\n[ir-frac] wrote irreversibility_fraction_summary.json")
 
 
 if __name__ == "__main__":

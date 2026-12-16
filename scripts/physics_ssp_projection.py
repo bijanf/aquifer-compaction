@@ -7,6 +7,7 @@ Outputs: per-GCM per-SSP series, ensemble aggregates, cumulative maps and a JSON
 summary under model_output/physics/ssp/
 Usage: python scripts/physics_ssp_projection.py [--ssp ssp126] [--gcm GFDL-ESM4]
 """
+
 from __future__ import annotations
 
 import argparse
@@ -21,16 +22,18 @@ import xarray as xr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from config import _CACHE  # noqa: E402
-from src.consolidation import ConsolidationState, step_compaction  # noqa: E402
 from scripts.physics_hindcast import (  # noqa: E402
     GCMS,
     GHM_SPEC,
     _effective_storage_coef,
     _halfdeg_grid,
     _heads_root,
-    _output_dir as _hindcast_output_dir,
     aggregate_aquitard_to_halfdeg,
 )
+from scripts.physics_hindcast import (
+    _output_dir as _hindcast_output_dir,
+)
+from src.consolidation import ConsolidationState, step_compaction  # noqa: E402
 
 SSPS = ["ssp126", "ssp370", "ssp585"]
 REPO = Path(__file__).resolve().parents[1]
@@ -67,6 +70,7 @@ def _ghm_paths(ghm: str, cascade: bool) -> dict[str, Path]:
         per_model_dir=per_model_dir,
     )
 
+
 RHO_W = 1000.0
 
 # Socio-economic cascade sensitivity: amplify
@@ -91,8 +95,7 @@ def _load_hindcast_calib(hindcast_json: Path) -> tuple[float, float]:
     """
     if not hindcast_json.exists():
         raise FileNotFoundError(
-            f"{hindcast_json} missing. Run physics_hindcast.py --ghm <ghm> "
-            "before projecting."
+            f"{hindcast_json} missing. Run physics_hindcast.py --ghm <ghm> before projecting."
         )
     data = json.loads(hindcast_json.read_text())
     alpha = float(data["calibration_alpha"])
@@ -104,8 +107,7 @@ def _load_state(gcm: str, state_dir: Path) -> ConsolidationState:
     path = state_dir / f"{gcm}.nc"
     if not path.exists():
         raise FileNotFoundError(
-            f"{path} missing. Re-run physics_hindcast.py --ghm <ghm> to write "
-            "per-GCM states."
+            f"{path} missing. Re-run physics_hindcast.py --ghm <ghm> to write per-GCM states."
         )
     ds = xr.open_dataset(path)
     state = ConsolidationState(
@@ -119,7 +121,10 @@ def _load_state(gcm: str, state_dir: Path) -> ConsolidationState:
 
 
 def _load_ssp_head_series(
-    gcm: str, ssp: str, s_eff: np.ndarray, ghm: str = "watergap",
+    gcm: str,
+    ssp: str,
+    s_eff: np.ndarray,
+    ghm: str = "watergap",
     hist_baseline: np.ndarray | None = None,
     h08_splice_bias: np.ndarray | None = None,
 ) -> np.ndarray:
@@ -139,11 +144,12 @@ def _load_ssp_head_series(
     """
     path = _heads_root(ghm) / gcm / f"{ssp}_groundwstor_yearly.nc"
     if not path.exists():
-        stager = ("scripts/isimip3b_stage_heads.py" if ghm == "watergap"
-                  else f"scripts/isimip3b_stage_heads_{ghm}.py")
-        raise FileNotFoundError(
-            f"{path} missing. Run {stager} {gcm} {ssp}."
+        stager = (
+            "scripts/isimip3b_stage_heads.py"
+            if ghm == "watergap"
+            else f"scripts/isimip3b_stage_heads_{ghm}.py"
         )
+        raise FileNotFoundError(f"{path} missing. Run {stager} {gcm} {ssp}.")
     ds = xr.open_dataset(path, decode_times=False)
     stor = ds["groundwstor"].values
     ds.close()
@@ -278,7 +284,7 @@ def _apply_cascade(head: np.ndarray, gcm: str, ssp: str) -> np.ndarray:
 
 def _run_ssp_one(
     state: ConsolidationState,
-    head_series: np.ndarray,      # (T=86, 360, 720)
+    head_series: np.ndarray,  # (T=86, 360, 720)
     aq: dict,
 ) -> dict:
     T, H, W = head_series.shape
@@ -314,28 +320,44 @@ def _run_ssp_one(
 def _write_halfdeg_tif(path: Path, arr: np.ndarray) -> None:
     dst_transform, dst_shape, dst_crs = _halfdeg_grid()
     prof = dict(
-        driver="GTiff", dtype="float32", count=1, nodata=np.float32(-9999.0),
-        height=dst_shape[0], width=dst_shape[1], crs=dst_crs,
-        transform=dst_transform, compress="deflate", predictor=3, tiled=True,
-        blockxsize=256, blockysize=256,
+        driver="GTiff",
+        dtype="float32",
+        count=1,
+        nodata=np.float32(-9999.0),
+        height=dst_shape[0],
+        width=dst_shape[1],
+        crs=dst_crs,
+        transform=dst_transform,
+        compress="deflate",
+        predictor=3,
+        tiled=True,
+        blockxsize=256,
+        blockysize=256,
     )
     out = np.where(np.isfinite(arr), arr, -9999.0).astype(np.float32)
     with rasterio.open(path, "w", **prof) as dst:
         dst.write(out, 1)
 
 
-def run_projection(only_gcm: str | None = None, only_ssp: str | None = None,
-                   cascade: bool = False, ghm: str = "watergap") -> None:
+def run_projection(
+    only_gcm: str | None = None,
+    only_ssp: str | None = None,
+    cascade: bool = False,
+    ghm: str = "watergap",
+) -> None:
     if ghm not in GHM_SPEC:
         raise ValueError(f"Unknown GHM {ghm!r}; choices: {sorted(GHM_SPEC)}")
     paths = _ghm_paths(ghm, cascade)
     output_dir = paths["output_dir"]
     per_model_dir = paths["per_model_dir"]
-    print(f"=== physics SSP projection :: GHM = {GHM_SPEC[ghm]['long_name']} "
-          f"({ghm}) ===", flush=True)
+    print(
+        f"=== physics SSP projection :: GHM = {GHM_SPEC[ghm]['long_name']} ({ghm}) ===", flush=True
+    )
     _alpha_hind, ref_rate = _load_hindcast_calib(paths["hindcast_json"])
     print(f"Hindcast reference rate (2010-2014, calibrated): {ref_rate:.2f} km^3/yr")
-    print(f"Cascade sensitivity: {'ON — amplifying post-2014 head anomaly by demand_ratio' if cascade else 'OFF — climate-only SSP forcing'}")
+    print(
+        f"Cascade sensitivity: {'ON — amplifying post-2014 head anomaly by demand_ratio' if cascade else 'OFF — climate-only SSP forcing'}"
+    )
     print(f"Output dir: {output_dir}")
     aq = aggregate_aquitard_to_halfdeg()
     s_eff = _effective_storage_coef(aq)
@@ -357,7 +379,11 @@ def run_projection(only_gcm: str | None = None, only_ssp: str | None = None,
             print(f"  [project] {gcm}  {ssp} ...")
             try:
                 head = _load_ssp_head_series(
-                    gcm, ssp, s_eff, ghm=ghm, hist_baseline=baseline,
+                    gcm,
+                    ssp,
+                    s_eff,
+                    ghm=ghm,
+                    hist_baseline=baseline,
                     h08_splice_bias=splice_bias,
                 )
             except FileNotFoundError as e:
@@ -366,8 +392,10 @@ def run_projection(only_gcm: str | None = None, only_ssp: str | None = None,
             if cascade:
                 head = _apply_cascade(head, gcm, ssp)
             state_init = ConsolidationState(
-                h_eff=state.h_eff.copy(), h_pc=state.h_pc.copy(),
-                delta_inel=state.delta_inel.copy(), delta_elas=state.delta_elas.copy(),
+                h_eff=state.h_eff.copy(),
+                h_pc=state.h_pc.copy(),
+                delta_inel=state.delta_inel.copy(),
+                delta_elas=state.delta_elas.copy(),
             )
             out = _run_ssp_one(state_init, head, aq)
             per_combo_cum[(gcm, ssp)] = out["cumulative_m_at_2100"]
@@ -376,15 +404,14 @@ def run_projection(only_gcm: str | None = None, only_ssp: str | None = None,
     # Normalisation step: choose alpha_ssp so SSP-2015 ensemble mean matches
     # the hindcast's 2014 reference rate.  This absorbs the forcing-dataset
     # shift between histsoc (historical) and 2015soc-from-histsoc (future).
-    first_year_raw = np.nanmean([
-        per_combo_raw_annual[(g, s)][0]
-        for (g, s) in per_combo_raw_annual
-    ])
+    first_year_raw = np.nanmean(
+        [per_combo_raw_annual[(g, s)][0] for (g, s) in per_combo_raw_annual]
+    )
     if first_year_raw > 0:
         alpha = ref_rate / first_year_raw
     else:
         alpha = 1.0
-    print(f"\nDual-alpha normalisation (committed-subsidence framing):")
+    print("\nDual-alpha normalisation (committed-subsidence framing):")
     print(f"  SSP 2015 raw ensemble mean:              {first_year_raw:.3f} km^3/yr")
     print(f"  Hindcast 2010-2014 reference rate:       {ref_rate:.2f} km^3/yr")
     print(f"  alpha_ssp (normalises SSP to hindcast):  {alpha:.2f}")
@@ -393,15 +420,22 @@ def run_projection(only_gcm: str | None = None, only_ssp: str | None = None,
     for (gcm, ssp), raw in per_combo_raw_annual.items():
         per_combo_annual[(gcm, ssp)] = raw * alpha
         for t, v in enumerate(raw):
-            rows.append(dict(
-                gcm=gcm, ssp=ssp, year=2015 + t,
-                raw_loss_km3_yr=float(v),
-                calibrated_loss_km3_yr=float(v * alpha),
-            ))
+            rows.append(
+                dict(
+                    gcm=gcm,
+                    ssp=ssp,
+                    year=2015 + t,
+                    raw_loss_km3_yr=float(v),
+                    calibrated_loss_km3_yr=float(v * alpha),
+                )
+            )
         final_cum = float(np.nansum(per_combo_cum[(gcm, ssp)] * aq["area_eligible_m2"])) / 1e9
-        hindcast_cum_2014 = float(
-            np.nansum(_load_state(gcm, paths["state_dir"]).delta_inel * aq["area_eligible_m2"])
-        ) / 1e9
+        hindcast_cum_2014 = (
+            float(
+                np.nansum(_load_state(gcm, paths["state_dir"]).delta_inel * aq["area_eligible_m2"])
+            )
+            / 1e9
+        )
         future_incr = (final_cum - hindcast_cum_2014) * alpha
         mean_rate_2040_2060 = float(np.nanmean(raw[25:46])) * alpha
         mean_rate_2081_2100 = float(np.nanmean(raw[-20:])) * alpha
@@ -409,16 +443,18 @@ def run_projection(only_gcm: str | None = None, only_ssp: str | None = None,
             per_model_dir / f"cumulative_2100_{gcm}_{ssp}.tif",
             per_combo_cum[(gcm, ssp)] * alpha,
         )
-        print(f"    [{gcm} {ssp}]  +cumulative 2015-2100: {future_incr:.1f} km^3   "
-              f"rate 2040-60: {mean_rate_2040_2060:.2f}   "
-              f"rate 2081-2100: {mean_rate_2081_2100:.2f} km^3/yr")
+        print(
+            f"    [{gcm} {ssp}]  +cumulative 2015-2100: {future_incr:.1f} km^3   "
+            f"rate 2040-60: {mean_rate_2040_2060:.2f}   "
+            f"rate 2081-2100: {mean_rate_2081_2100:.2f} km^3/yr"
+        )
 
     # CSV
     csv_path = output_dir / "ssp_annual_loss_km3.csv"
     with open(csv_path, "w", newline="") as f:
         w = csv.DictWriter(
-            f, fieldnames=["gcm", "ssp", "year",
-                           "raw_loss_km3_yr", "calibrated_loss_km3_yr"],
+            f,
+            fieldnames=["gcm", "ssp", "year", "raw_loss_km3_yr", "calibrated_loss_km3_yr"],
         )
         w.writeheader()
         w.writerows(rows)
@@ -428,8 +464,9 @@ def run_projection(only_gcm: str | None = None, only_ssp: str | None = None,
     # NOTE: per_combo_annual already has alpha applied.  Do NOT re-apply.
     summary_per_ssp: dict = {}
     for ssp in ssps:
-        cal = np.stack([per_combo_annual[(g, ssp)] for g in gcms
-                        if (g, ssp) in per_combo_annual], axis=0)
+        cal = np.stack(
+            [per_combo_annual[(g, ssp)] for g in gcms if (g, ssp) in per_combo_annual], axis=0
+        )
         if cal.size == 0:
             continue
         cum_stack = np.stack(
@@ -449,8 +486,10 @@ def run_projection(only_gcm: str | None = None, only_ssp: str | None = None,
             mean_rate_2081_2100_km3_yr=float(np.nanmean(cal[:, -20:])),
         )
         m = summary_per_ssp[ssp]
-        print(f"  [{ssp}] 2040-2060 mean: {m['mean_rate_2040_2060_km3_yr']:.2f} km^3/yr  "
-              f"2081-2100 mean: {m['mean_rate_2081_2100_km3_yr']:.2f} km^3/yr")
+        print(
+            f"  [{ssp}] 2040-2060 mean: {m['mean_rate_2040_2060_km3_yr']:.2f} km^3/yr  "
+            f"2081-2100 mean: {m['mean_rate_2081_2100_km3_yr']:.2f} km^3/yr"
+        )
 
     # SSP-spread gate: SSP585 / SSP126 rate ratio at 2081-2100 >= 1.3?
     gate_ok = False
@@ -460,11 +499,13 @@ def run_projection(only_gcm: str | None = None, only_ssp: str | None = None,
         if r126 > 0:
             ratio = r585 / r126
             gate_ok = ratio >= 1.3
-            print(f"\n=== SSP-spread gate ===")
+            print("\n=== SSP-spread gate ===")
             print(f"  rate SSP5-8.5 (2081-2100): {r585:.2f} km^3/yr")
             print(f"  rate SSP1-2.6 (2081-2100): {r126:.2f} km^3/yr")
-            print(f"  ratio SSP585/SSP126: {ratio:.2f}   "
-                  f"{'PASS (>=1.3 real SSP signal)' if gate_ok else 'WEAK (<1.3 — physics lumped tau_b may be degenerate; widen prior or switch hot cells to 1D PDE)'}")
+            print(
+                f"  ratio SSP585/SSP126: {ratio:.2f}   "
+                f"{'PASS (>=1.3 real SSP signal)' if gate_ok else 'WEAK (<1.3 — physics lumped tau_b may be degenerate; widen prior or switch hot cells to 1D PDE)'}"
+            )
 
     summary = dict(
         ghm=ghm,
@@ -481,20 +522,26 @@ def run_projection(only_gcm: str | None = None, only_ssp: str | None = None,
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--ghm", choices=sorted(GHM_SPEC), default="watergap",
-                    help="Global hydrological model providing groundwstor. "
-                         "Must match the hindcast GHM (alpha + 2014 state). "
-                         "Default: watergap.")
+    ap.add_argument(
+        "--ghm",
+        choices=sorted(GHM_SPEC),
+        default="watergap",
+        help="Global hydrological model providing groundwstor. "
+        "Must match the hindcast GHM (alpha + 2014 state). "
+        "Default: watergap.",
+    )
     ap.add_argument("--gcm", type=str, default=None)
     ap.add_argument("--ssp", type=str, default=None, choices=[*SSPS, None])
-    ap.add_argument("--cascade", action="store_true",
-                    help="Apply demand-cascade sensitivity: amplify post-2014 "
-                         "head anomaly by WaterGAP ptotwwgw demand ratio. "
-                         "Output directory is postfixed with '_cascade' "
-                         "(and '_<ghm>' for non-WaterGAP).")
+    ap.add_argument(
+        "--cascade",
+        action="store_true",
+        help="Apply demand-cascade sensitivity: amplify post-2014 "
+        "head anomaly by WaterGAP ptotwwgw demand ratio. "
+        "Output directory is postfixed with '_cascade' "
+        "(and '_<ghm>' for non-WaterGAP).",
+    )
     args = ap.parse_args()
-    run_projection(only_gcm=args.gcm, only_ssp=args.ssp,
-                   cascade=args.cascade, ghm=args.ghm)
+    run_projection(only_gcm=args.gcm, only_ssp=args.ssp, cascade=args.cascade, ghm=args.ghm)
 
 
 if __name__ == "__main__":

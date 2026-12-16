@@ -6,6 +6,7 @@ f_eff = 1 + (f_pump - 1)(1 - exp(-(t - 2025)/tau)), f_pump = (1 - X/100)^(t - 20
 Outputs: model_output/physics/pumping_scenarios/{avoidable_loss.csv,
 avoidable_summary.csv, avoidable_summary.json}
 """
+
 from __future__ import annotations
 
 import csv
@@ -16,17 +17,17 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.consolidation import ConsolidationState, step_compaction  # noqa: E402
 from scripts.physics_hindcast import (  # noqa: E402
     GCMS,
-    aggregate_aquitard_to_halfdeg,
     _effective_storage_coef,
+    aggregate_aquitard_to_halfdeg,
 )
 from scripts.physics_ssp_projection import (  # noqa: E402
+    _load_hindcast_calib,
     _load_ssp_head_series,
     _load_state,
-    _load_hindcast_calib,
 )
+from src.consolidation import ConsolidationState, step_compaction  # noqa: E402
 
 BASELINE_SSP = "ssp370"
 TAU_RESPONSE_YR = 20.0
@@ -48,7 +49,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def _modulate_head(
-    head: np.ndarray,         # (T=86, 360, 720) 2015..2100
+    head: np.ndarray,  # (T=86, 360, 720) 2015..2100
     pct_per_yr: float,
     tau_yr: float,
     year0: int = 2015,
@@ -62,15 +63,13 @@ def _modulate_head(
     idx_start = reduction_start - year0
     if idx_start < 0 or idx_start >= T:
         return head
-    head_ref = head[idx_start].copy()                          # h_2024-ish (at 2025 entry)
-    anomaly = head - head_ref[None, :, :]                       # (T, y, x)
+    head_ref = head[idx_start].copy()  # h_2024-ish (at 2025 entry)
+    anomaly = head - head_ref[None, :, :]  # (T, y, x)
 
     dt = np.maximum(years - reduction_start, 0).astype(np.float32)
-    f_pump = np.power(
-        max(1.0 - pct_per_yr / 100.0, 0.0), dt
-    ).astype(np.float32)
+    f_pump = np.power(max(1.0 - pct_per_yr / 100.0, 0.0), dt).astype(np.float32)
     g_lag = 1.0 - np.exp(-dt / float(tau_yr))
-    f_eff = 1.0 + (f_pump - 1.0) * g_lag                        # (T,)
+    f_eff = 1.0 + (f_pump - 1.0) * g_lag  # (T,)
 
     # Only modify t >= idx_start.
     mult = np.ones(T, dtype=np.float32)
@@ -138,27 +137,31 @@ def main(tau_yr: float = TAU_RESPONSE_YR, output_suffix: str = "") -> dict:
             print(f"  [run] tau={tau_yr:.0f} {gcm} {name} (pct={pct})")
             raw_by_combo[(gcm, name)] = _run_scenario(gcm, pct, aq, s_eff, tau_yr=tau_yr)
 
-    first_year_raw = float(np.nanmean([
-        raw_by_combo[(g, "BAU")][0] for g in GCMS
-    ]))
+    first_year_raw = float(np.nanmean([raw_by_combo[(g, "BAU")][0] for g in GCMS]))
     alpha = ref_rate / first_year_raw if first_year_raw > 0 else 1.0
-    print(f"\nCalibration: first-year BAU raw = {first_year_raw:.3f}  "
-          f"ref_rate = {ref_rate:.2f}  alpha = {alpha:.3f}")
+    print(
+        f"\nCalibration: first-year BAU raw = {first_year_raw:.3f}  "
+        f"ref_rate = {ref_rate:.2f}  alpha = {alpha:.3f}"
+    )
 
     # Write per-year CSV
     rows = []
     for (gcm, scen), raw in raw_by_combo.items():
         for t, v in enumerate(raw):
-            rows.append(dict(
-                gcm=gcm, scenario=scen, year=2015 + t,
-                raw_loss_km3_yr=float(v),
-                calibrated_loss_km3_yr=float(v * alpha),
-            ))
+            rows.append(
+                dict(
+                    gcm=gcm,
+                    scenario=scen,
+                    year=2015 + t,
+                    raw_loss_km3_yr=float(v),
+                    calibrated_loss_km3_yr=float(v * alpha),
+                )
+            )
     csv_path = OUTPUT_DIR / f"avoidable_loss{output_suffix}.csv"
     with open(csv_path, "w", newline="") as f:
         w = csv.DictWriter(
-            f, fieldnames=["gcm", "scenario", "year",
-                           "raw_loss_km3_yr", "calibrated_loss_km3_yr"],
+            f,
+            fieldnames=["gcm", "scenario", "year", "raw_loss_km3_yr", "calibrated_loss_km3_yr"],
         )
         w.writeheader()
         w.writerows(rows)
@@ -168,21 +171,29 @@ def main(tau_yr: float = TAU_RESPONSE_YR, output_suffix: str = "") -> dict:
     summary_rows = []
     scen_cum: dict[str, float] = {}
     for scen_name, _pct in SCENARIOS:
-        stack = np.stack(
-            [raw_by_combo[(g, scen_name)] for g in GCMS], axis=0,
-        ) * alpha                                                 # (N_gcm, T)
+        stack = (
+            np.stack(
+                [raw_by_combo[(g, scen_name)] for g in GCMS],
+                axis=0,
+            )
+            * alpha
+        )  # (N_gcm, T)
         # years: 2015..2100 → index 2025-2015=10 onward for cumulative
-        ens_mean = np.nanmean(stack, axis=0)                      # (T,)
+        ens_mean = np.nanmean(stack, axis=0)  # (T,)
         cum_2025_2100 = float(np.nansum(ens_mean[10:]))
         rate_2081_2100 = float(np.nanmean(ens_mean[-20:]))
         scen_cum[scen_name] = cum_2025_2100
-        summary_rows.append(dict(
-            scenario=scen_name,
-            cumulative_km3_2025_2100=cum_2025_2100,
-            mean_rate_2081_2100_km3_yr=rate_2081_2100,
-        ))
-        print(f"  [{scen_name}] cum 2025-2100 = {cum_2025_2100:,.1f} km^3   "
-              f"rate 2081-2100 = {rate_2081_2100:.2f} km^3/yr")
+        summary_rows.append(
+            dict(
+                scenario=scen_name,
+                cumulative_km3_2025_2100=cum_2025_2100,
+                mean_rate_2081_2100_km3_yr=rate_2081_2100,
+            )
+        )
+        print(
+            f"  [{scen_name}] cum 2025-2100 = {cum_2025_2100:,.1f} km^3   "
+            f"rate 2081-2100 = {rate_2081_2100:.2f} km^3/yr"
+        )
 
     summary_rows_out = []
     bau_cum = scen_cum["BAU"]
@@ -195,10 +206,14 @@ def main(tau_yr: float = TAU_RESPONSE_YR, output_suffix: str = "") -> dict:
     sum_path = OUTPUT_DIR / f"avoidable_summary{output_suffix}.csv"
     with open(sum_path, "w", newline="") as f:
         w = csv.DictWriter(
-            f, fieldnames=["scenario", "cumulative_km3_2025_2100",
-                           "mean_rate_2081_2100_km3_yr",
-                           "avoided_vs_BAU_km3",
-                           "avoided_pct_of_BAU"],
+            f,
+            fieldnames=[
+                "scenario",
+                "cumulative_km3_2025_2100",
+                "mean_rate_2081_2100_km3_yr",
+                "avoided_vs_BAU_km3",
+                "avoided_pct_of_BAU",
+            ],
         )
         w.writeheader()
         w.writerows(summary_rows_out)
@@ -246,20 +261,26 @@ def run_tau_sensitivity(tau_values: list[float] | None = None) -> None:
         suf = f"_tau{int(tau)}"
         result = main(tau_yr=tau, output_suffix=suf)
         for srow in result["scenarios"]:
-            summary_rows.append(dict(
-                tau_response_yr=tau,
-                scenario=srow["scenario"],
-                cumulative_km3_2025_2100=srow["cumulative_km3_2025_2100"],
-                avoided_vs_BAU_km3=srow["avoided_vs_BAU_km3"],
-                avoided_pct_of_BAU=srow["avoided_pct_of_BAU"],
-            ))
+            summary_rows.append(
+                dict(
+                    tau_response_yr=tau,
+                    scenario=srow["scenario"],
+                    cumulative_km3_2025_2100=srow["cumulative_km3_2025_2100"],
+                    avoided_vs_BAU_km3=srow["avoided_vs_BAU_km3"],
+                    avoided_pct_of_BAU=srow["avoided_pct_of_BAU"],
+                )
+            )
     out_csv = OUTPUT_DIR / "avoidable_loss_tau_sensitivity.csv"
     with open(out_csv, "w", newline="") as f:
         w = csv.DictWriter(
-            f, fieldnames=["tau_response_yr", "scenario",
-                           "cumulative_km3_2025_2100",
-                           "avoided_vs_BAU_km3",
-                           "avoided_pct_of_BAU"],
+            f,
+            fieldnames=[
+                "tau_response_yr",
+                "scenario",
+                "cumulative_km3_2025_2100",
+                "avoided_vs_BAU_km3",
+                "avoided_pct_of_BAU",
+            ],
         )
         w.writeheader()
         w.writerows(summary_rows)
@@ -268,10 +289,12 @@ def run_tau_sensitivity(tau_values: list[float] | None = None) -> None:
 
 if __name__ == "__main__":
     import argparse
+
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--tau-sweep", action="store_true",
-        help="Run sensitivity sweep over tau_response in {5,10,20,50,100} yr."
+        "--tau-sweep",
+        action="store_true",
+        help="Run sensitivity sweep over tau_response in {5,10,20,50,100} yr.",
     )
     args = parser.parse_args()
     if args.tau_sweep:

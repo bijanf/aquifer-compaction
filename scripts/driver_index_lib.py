@@ -4,6 +4,7 @@ Rebuilds the four percentile-rank components of the composite index on the
 2 km land grid, defines weighting variants, regions and basins, and provides
 group statistics. Rank construction follows scripts/compute_icwhi_p.py.
 """
+
 from __future__ import annotations
 
 import gc
@@ -14,7 +15,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-from config import OUTPUT_DIR, PREDICTORS_DIR  # noqa: E402
+from config import OUTPUT_DIR, PREDICTORS_DIR  # noqa: E402, F401
 from scripts.compute_icwhi_p import PREDICTORS, _load_masked  # noqa: E402
 
 RES = 0.02
@@ -22,20 +23,32 @@ HOT = 0.75
 NAMES = ["net_abstraction", "aridity_inverted", "irrigated_density", "river_distance"]
 
 REGIONS = [
-    ("North America", -170, -50, 7, 75), ("South America", -82, -34, -56, 13),
-    ("Europe", -11, 40, 36, 71), ("Africa", -18, 52, -35, 37),
-    ("Middle East", 25, 63, 12, 42), ("South Asia", 60, 93, 5, 37),
-    ("Southeast Asia", 92, 141, -11, 28), ("East Asia", 100, 146, 20, 54),
-    ("North and Central Asia", 40, 180, 37, 78), ("Oceania", 110, 180, -47, -10),
+    ("North America", -170, -50, 7, 75),
+    ("South America", -82, -34, -56, 13),
+    ("Europe", -11, 40, 36, 71),
+    ("Africa", -18, 52, -35, 37),
+    ("Middle East", 25, 63, 12, 42),
+    ("South Asia", 60, 93, 5, 37),
+    ("Southeast Asia", 92, 141, -11, 28),
+    ("East Asia", 100, 146, 20, 54),
+    ("North and Central Asia", 40, 180, 37, 78),
+    ("Oceania", 110, 180, -47, -10),
 ]
 BASINS = [
-    ("Central Valley", -122.5, -118.5, 35, 40.5), ("High Plains", -104, -96, 32, 43),
-    ("Indo-Gangetic", 70, 88, 24, 32), ("North China Plain", 113, 119, 34, 40),
-    ("Iran Central", 48, 60, 29, 37), ("Arabian", 38, 50, 18, 30),
-    ("Bengal Delta", 88, 92, 21, 25.5), ("Mexico Valley", -99.5, -98.7, 19, 20),
-    ("Murray-Darling", 140, 152, -37, -25), ("Mekong delta", 104.5, 107, 8.5, 11.5),
-    ("Nile Delta", 29.5, 32.5, 30, 31.6), ("Java", 106, 113, -8, -6),
-    ("Po plain", 7.5, 12.5, 44.3, 45.8), ("Mesopotamia", 43, 48.5, 30, 35),
+    ("Central Valley", -122.5, -118.5, 35, 40.5),
+    ("High Plains", -104, -96, 32, 43),
+    ("Indo-Gangetic", 70, 88, 24, 32),
+    ("North China Plain", 113, 119, 34, 40),
+    ("Iran Central", 48, 60, 29, 37),
+    ("Arabian", 38, 50, 18, 30),
+    ("Bengal Delta", 88, 92, 21, 25.5),
+    ("Mexico Valley", -99.5, -98.7, 19, 20),
+    ("Murray-Darling", 140, 152, -37, -25),
+    ("Mekong delta", 104.5, 107, 8.5, 11.5),
+    ("Nile Delta", 29.5, 32.5, 30, 31.6),
+    ("Java", 106, 113, -8, -6),
+    ("Po plain", 7.5, 12.5, 44.3, 45.8),
+    ("Mesopotamia", 43, 48.5, 30, 35),
 ]
 
 
@@ -96,8 +109,7 @@ def combine(comps, weights, river_sign=1):
 def variant_weights():
     """Named deterministic weighting variants as (weights, river_sign)."""
     gw = gini_weights()
-    v = {"baseline": (gw, 1), "equal_weights": (np.full(4, 0.25), 1),
-         "river_inverted": (gw, -1)}
+    v = {"baseline": (gw, 1), "equal_weights": (np.full(4, 0.25), 1), "river_inverted": (gw, -1)}
     for k, n in enumerate(NAMES):
         w = gw.copy()
         w[k] = 0.0
@@ -132,8 +144,7 @@ class Groups:
     def sums(self, vec, valid):
         w = np.where(valid[self.idx], vec[self.idx], 0.0).astype(np.float64)
         s = np.bincount(self.grp, weights=w, minlength=self.n)
-        c = np.bincount(self.grp, weights=valid[self.idx].astype(np.float64),
-                        minlength=self.n)
+        c = np.bincount(self.grp, weights=valid[self.idx].astype(np.float64), minlength=self.n)
         return s, c
 
     def stats(self, vec, hot, valid):
@@ -159,4 +170,5 @@ def region_groups(lab):
 
 def ranks_desc(v):
     from scipy.stats import rankdata
+
     return rankdata(-np.asarray(v, dtype=np.float64), method="min")

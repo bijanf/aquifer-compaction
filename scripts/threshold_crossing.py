@@ -2,6 +2,7 @@
 (cell count, total-area and eligible-area weights), agreement rules across climate models,
 accounting through 2100 and a regional split. Inputs: stored 2014 states, tic_multi_ssp.nc.
 Output: threshold_crossing.json."""
+
 from __future__ import annotations
 
 import argparse
@@ -78,9 +79,14 @@ def crossing_by_threshold(ghm: str, elig, a_tot, a_elig) -> dict:
     states = c.load_states(ghm)
     raw = np.stack([s["delta_inel"] for s in states.values()])
     alpha = c.alpha_of(ghm)
-    res = dict(alpha=alpha, baseline_raw_1e4_any_model=weighted((raw > RAW_FLOOR_M).any(0), elig, a_tot, a_elig))
+    res = dict(
+        alpha=alpha,
+        baseline_raw_1e4_any_model=weighted((raw > RAW_FLOOR_M).any(0), elig, a_tot, a_elig),
+    )
     res["thresholds_mm_calibrated"] = {
-        str(t): weighted((alpha * raw > t * 1e-3).any(0), elig, a_tot, a_elig) for t in THRESHOLDS_MM}
+        str(t): weighted((alpha * raw > t * 1e-3).any(0), elig, a_tot, a_elig)
+        for t in THRESHOLDS_MM
+    }
     thr = 0.9e-3
     agree = {}
     n_models = (alpha * raw > thr).sum(0)
@@ -98,32 +104,44 @@ def tic_accounting(tic_path: Path, elig, a_tot, labels) -> dict:
         cat = ds["category"].isel(ssp=i).values
         n = int(elig.sum())
         d = {}
-        for name, code in (("crossed_by_2014", 0), ("crossing_2015_2100", 1), ("not_crossed_by_2100", 2)):
+        for name, code in (
+            ("crossed_by_2014", 0),
+            ("crossing_2015_2100", 1),
+            ("not_crossed_by_2100", 2),
+        ):
             m = (cat == code) & elig
-            d[name] = dict(n=int(m.sum()), percent=100.0 * m.sum() / n, regions=region_counts(m, labels))
+            d[name] = dict(
+                n=int(m.sum()), percent=100.0 * m.sum() / n, regions=region_counts(m, labels)
+            )
         d["crossed_by_2100_regions"] = region_counts(((cat == 0) | (cat == 1)) & elig, labels)
         d["category_counts_outside_eligible_mask"] = {
-            str(k): int(((cat == k) & ~elig).sum()) for k in (0, 1, 2)}
+            str(k): int(((cat == k) & ~elig).sum()) for k in (0, 1, 2)
+        }
         out[str(ssp)] = d
     ds.close()
     return out
 
 
-def continuation_counts(ghm: str, aq: dict, valid: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
+def continuation_counts(
+    ghm: str, aq: dict, valid: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, float]:
     """Number of climate models above 0.9 mm calibrated cumulative compaction at 2014 and at 2100
     (SSP3-7.0 business as usual continued from the rerun hindcast state), per eligible cell."""
     s_eff = rts._effective_storage_coef(aq)
     heads = [rts._load_head_series(g, s_eff, ghm=ghm)[:, valid] for g in rts.GCMS]
     h_pc = rts._ensemble_hpc([rts._load_head_series(g, s_eff, ghm=ghm) for g in rts.GCMS])[valid]
-    params = tuple(aq[k][valid].astype(np.float64) for k in ("b", "Sskv", "Sske", "tau_b", "area_eligible_m2"))
+    params = tuple(
+        aq[k][valid].astype(np.float64) for k in ("b", "Sskv", "Sske", "tau_b", "area_eligible_m2")
+    )
     states, annual, traj = rts.run_hindcast(heads, h_pc, params)
     alpha = rts.TARGET_RATE_KM3_YR / float(annual[:, -5:].mean())
     thr = rts.THRESHOLD_MM * 1e-3 / alpha
     n14 = (traj[:, -1] > thr).sum(axis=0)
     n2100 = np.zeros_like(n14)
     for g, st in zip(rts.GCMS, states):
-        ssp = rts._load_ssp_head_series(g, "ssp370", s_eff, ghm=ghm,
-                                        hist_baseline=rts._historical_baseline(g, ghm))[:, valid]
+        ssp = rts._load_ssp_head_series(
+            g, "ssp370", s_eff, ghm=ghm, hist_baseline=rts._historical_baseline(g, ghm)
+        )[:, valid]
         end, _, _ = rts.run_series(rts.as_stored(st), ssp, params)
         n2100 += end.delta_inel > thr
     return n14, n2100, alpha
@@ -133,8 +151,10 @@ def continuation_accounting(out_dir: Path) -> dict:
     """Accounting to 2100 under one rule for both hydrological models; masks are cached for other scripts."""
     aq = rts.aggregate_aquitard_to_halfdeg()
     valid = np.isfinite(aq["b"]) & (aq["area_eligible_m2"] > 0)
-    res = {"rule": "calibrated cumulative compaction above 0.9 mm in at least k of the five climate-model "
-                   "trajectories; SSP3-7.0 business as usual continued from the rerun 2014 state"}
+    res = {
+        "rule": "calibrated cumulative compaction above 0.9 mm in at least k of the five climate-model "
+        "trajectories; SSP3-7.0 business as usual continued from the rerun 2014 state"
+    }
     masks = {}
     for ghm in ("watergap", "cwatm"):
         n14, n2100, alpha = continuation_counts(ghm, aq, valid)
@@ -142,8 +162,11 @@ def continuation_accounting(out_dir: Path) -> dict:
         res[ghm] = {"alpha": alpha, "n_eligible": n}
         for k in (1, 2):
             a, b = n14 >= k, n2100 >= k
-            d = {"crossed_by_2014": int(a.sum()), "crossing_2015_2100": int((b & ~a).sum()),
-                 "not_crossed_by_2100": int((~b).sum())}
+            d = {
+                "crossed_by_2014": int(a.sum()),
+                "crossing_2015_2100": int((b & ~a).sum()),
+                "not_crossed_by_2100": int((~b).sum()),
+            }
             d.update({f"{key}_percent": 100.0 * v / n for key, v in list(d.items())})
             res[ghm][f"at_least_{k}_of_5"] = d
             full = np.zeros(valid.shape, bool)
@@ -165,20 +188,26 @@ def main() -> None:
     a_tot = c.cell_area_m2()
     lon2, lat2 = np.meshgrid(c.LON, c.LAT)
     labels = region_label(lat2, lon2)
-    res = {"n_eligible": int(elig.sum()),
-           "region_rules_order": [n for n, _ in REGION_RULES],
-           "region_boxes": REGION_BOXES}
+    res = {
+        "n_eligible": int(elig.sum()),
+        "region_rules_order": [n for n, _ in REGION_RULES],
+        "region_boxes": REGION_BOXES,
+    }
     for ghm in ("watergap", "cwatm"):
         res[ghm] = crossing_by_threshold(ghm, elig, a_tot, a_elig)
     ws = c.load_states("watergap")
     res["baseline_crossed_by_2014_regions"] = region_counts(
-        np.any([s["delta_inel"] > RAW_FLOOR_M for s in ws.values()], 0) & elig, labels)
+        np.any([s["delta_inel"] > RAW_FLOOR_M for s in ws.values()], 0) & elig, labels
+    )
     res["baseline_not_crossed_by_2014_regions"] = region_counts(
-        ~np.any([s["delta_inel"] > RAW_FLOOR_M for s in ws.values()], 0) & elig, labels)
+        ~np.any([s["delta_inel"] > RAW_FLOOR_M for s in ws.values()], 0) & elig, labels
+    )
     res["tic_multi_ssp"] = tic_accounting(c.PHYS / "tic" / "tic_multi_ssp.nc", elig, a_tot, labels)
-    res["tic_rule"] = ("2014: raw delta_inel > 1e-4 m in at least one of 5 WaterGAP2-2e climate models; "
-                       "2015-2100: median year over climate models, needs at least 3 models with new "
-                       "raw increment > 1e-4 m; historical cells override")
+    res["tic_rule"] = (
+        "2014: raw delta_inel > 1e-4 m in at least one of 5 WaterGAP2-2e climate models; "
+        "2015-2100: median year over climate models, needs at least 3 models with new "
+        "raw increment > 1e-4 m; historical cells override"
+    )
     res["tic_multi_ssp_rule"] = res["tic_rule"]
     res["continuation_accounting_to_2100"] = continuation_accounting(args.out)
     c.write_json(args.out / "threshold_crossing.json", res)

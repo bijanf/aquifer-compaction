@@ -5,6 +5,7 @@ global-factor raster by a multiplier m, tabulates exposure by m and threshold,
 measures concentration by country, basin box and loss rank, and repeats the
 count at 0.5 degree for WaterGAP and CWatM. Writes JSON and CSV only.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -18,23 +19,37 @@ import exposure_lib as xl
 from capacity_common import DEFAULT_OUT, cell_area_m2, eligible_area_halfdeg
 
 BASE = "ensemble_cum_2100_ssp370_2km_global_alpha9.tif"
-CANDIDATES = {"global_alpha9": BASE, "regional_polygon": "ensemble_cum_2100_ssp370_2km_regional.tif",
-              "current_default_v17": "ensemble_cum_2100_ssp370_2km.tif",
-              "alpha_field": "ensemble_cum_2100_ssp370_2km_alpha_field.tif"}
+CANDIDATES = {
+    "global_alpha9": BASE,
+    "regional_polygon": "ensemble_cum_2100_ssp370_2km_regional.tif",
+    "current_default_v17": "ensemble_cum_2100_ssp370_2km.tif",
+    "alpha_field": "ensemble_cum_2100_ssp370_2km_alpha_field.tif",
+}
 HALF_WG = xl.PHYS_SSP / "ensemble_cum_2100_ssp370_global_alpha9.tif"
-HALF_HIND = xl.OUTPUT_DIR / "physics" / "hindcast" / "cumulative_loss_1901_2014_mean_global_alpha9.tif"
+HALF_HIND = (
+    xl.OUTPUT_DIR / "physics" / "hindcast" / "cumulative_loss_1901_2014_mean_global_alpha9.tif"
+)
 HALF_CW = xl.OUTPUT_DIR / "physics" / "ssp_cwatm" / "ensemble_cum_2100_ssp370.tif"
 ALPHA_SSP, ALPHA_HIND = 3.5517012270039583, 9.014527714430017
 MULTS = [0.1, 0.2, 0.3, 0.37, 0.5, 0.75, 1, 1.5, 2, 3]
 EXTRA_MULTS = [0.519, 0.593, 0.947, 2.538]
 THRS = [0.05, 0.1, 0.25, 0.5, 1.0]
-BOXES = [("Central Valley", -122.5, -118.5, 35, 40.5), ("High Plains", -104, -96, 32, 43),
-         ("Indo-Gangetic", 70, 88, 24, 32), ("North China Plain", 113, 119, 34, 40),
-         ("Iran Central", 48, 60, 29, 37), ("Arabian", 38, 50, 18, 30),
-         ("Bengal Delta", 88, 92, 21, 25.5), ("Mexico Valley", -99.5, -98.7, 19, 20),
-         ("Murray-Darling", 140, 152, -37, -25), ("Mekong delta", 104.5, 107, 8.5, 11.5),
-         ("Nile Delta", 29.5, 32.5, 30, 31.6), ("Java", 106, 113, -8, -6),
-         ("Po plain", 7.5, 12.5, 44.3, 45.8), ("Mesopotamia", 43, 48.5, 30, 35)]
+BOXES = [
+    ("Central Valley", -122.5, -118.5, 35, 40.5),
+    ("High Plains", -104, -96, 32, 43),
+    ("Indo-Gangetic", 70, 88, 24, 32),
+    ("North China Plain", 113, 119, 34, 40),
+    ("Iran Central", 48, 60, 29, 37),
+    ("Arabian", 38, 50, 18, 30),
+    ("Bengal Delta", 88, 92, 21, 25.5),
+    ("Mexico Valley", -99.5, -98.7, 19, 20),
+    ("Murray-Darling", 140, 152, -37, -25),
+    ("Mekong delta", 104.5, 107, 8.5, 11.5),
+    ("Nile Delta", 29.5, 32.5, 30, 31.6),
+    ("Java", 106, 113, -8, -6),
+    ("Po plain", 7.5, 12.5, 44.3, 45.8),
+    ("Mesopotamia", 43, 48.5, 30, 35),
+]
 
 
 def assets(plants, dams, comp, transform):
@@ -48,7 +63,11 @@ def counts(comp_pl, comp_dm, cap, thr, m=1.0) -> dict:
     """Plants, capacity (MW) and dams with m times compaction at or above thr."""
     pe = np.isfinite(comp_pl) & (comp_pl.astype(np.float64) * m >= thr)
     de = np.isfinite(comp_dm) & (comp_dm.astype(np.float64) * m >= thr)
-    return {"plants": int(pe.sum()), "capacity_mw": float(np.nansum(cap[pe])), "dams": int(de.sum())}
+    return {
+        "plants": int(pe.sum()),
+        "capacity_mw": float(np.nansum(cap[pe])),
+        "dams": int(de.sum()),
+    }
 
 
 def direct_pop(comp, pop, thr) -> tuple[float, int]:
@@ -74,12 +93,29 @@ def pop_at(curve, thr, m) -> float:
 
 def reproduce(plants, dams, pop, cap, out) -> dict:
     stored = {}
-    for tag, f in (("exposure_summary.json", "global_alpha9"), ("exposure_summary_alpha_field.json", "alpha_field")):
+    for tag, _f in (
+        ("exposure_summary.json", "global_alpha9"),
+        ("exposure_summary_alpha_field.json", "alpha_field"),
+    ):
         stored[tag] = json.loads((xl.OUTPUT_DIR / "exposure" / tag).read_text())
-    res = {"stored": {k: {x: v[x] for x in ("population_exposed_millions", "population_exposed_supp_millions",
-                                          "total_power_plants_exposed", "total_exposed_capacity_mw",
-                                          "total_dams_reservoirs_exposed", "exposure_cells_2km",
-                                          "exposure_cells_2km_supp")} for k, v in stored.items()}, "computed": {}}
+    res = {
+        "stored": {
+            k: {
+                x: v[x]
+                for x in (
+                    "population_exposed_millions",
+                    "population_exposed_supp_millions",
+                    "total_power_plants_exposed",
+                    "total_exposed_capacity_mw",
+                    "total_dams_reservoirs_exposed",
+                    "exposure_cells_2km",
+                    "exposure_cells_2km_supp",
+                )
+            }
+            for k, v in stored.items()
+        },
+        "computed": {},
+    }
     for name, fn in CANDIDATES.items():
         path = xl.PHYS_SSP / fn
         shape, tr, crs = xl.grid_of(path)
@@ -103,26 +139,52 @@ def sensitivity(comp, pop, pc, dc, cap, world_pop) -> pd.DataFrame:
         for thr in THRS:
             c = counts(pc, dc, cap, thr, m)
             p = pop_at(curve, thr, m)
-            rows.append({"m": m, "threshold_m": thr, "pop_millions": p / 1e6,
-                         "pop_share_of_grid_pct": 100 * p / world_pop, **c})
+            rows.append(
+                {
+                    "m": m,
+                    "threshold_m": thr,
+                    "pop_millions": p / 1e6,
+                    "pop_share_of_grid_pct": 100 * p / world_pop,
+                    **c,
+                }
+            )
     return pd.DataFrame(rows)
 
 
 def load_countries():
     import geopandas as gpd
-    base = Path.home() / ".cache" / "regionmask" / "natural_earth" / "v5.1.2" / "ne_50m_admin_0_countries"
+
+    base = (
+        Path.home()
+        / ".cache"
+        / "regionmask"
+        / "natural_earth"
+        / "v5.1.2"
+        / "ne_50m_admin_0_countries"
+    )
     return gpd.read_file(next(base.glob("*.shp")))[["ADMIN", "geometry"]]
 
 
 def assign_countries(lon, lat) -> np.ndarray:
     import geopandas as gpd
-    pts = gpd.GeoDataFrame({"i": np.arange(lon.size)}, geometry=gpd.points_from_xy(lon, lat), crs="EPSG:4326")
+
+    pts = gpd.GeoDataFrame(
+        {"i": np.arange(lon.size)}, geometry=gpd.points_from_xy(lon, lat), crs="EPSG:4326"
+    )
     ctry = load_countries()
-    j = gpd.sjoin(pts, ctry, how="left", predicate="within").drop_duplicates("i").set_index("i")["ADMIN"]
+    j = (
+        gpd.sjoin(pts, ctry, how="left", predicate="within")
+        .drop_duplicates("i")
+        .set_index("i")["ADMIN"]
+    )
     name = j.reindex(np.arange(lon.size)).to_numpy(dtype=object)
     miss = np.flatnonzero(pd.isna(name))
     if miss.size:
-        near = gpd.sjoin_nearest(pts.iloc[miss], ctry, how="left", max_distance=0.3).drop_duplicates("i").set_index("i")
+        near = (
+            gpd.sjoin_nearest(pts.iloc[miss], ctry, how="left", max_distance=0.3)
+            .drop_duplicates("i")
+            .set_index("i")
+        )
         name[near.index.to_numpy()] = near["ADMIN"].to_numpy()
     return name
 
@@ -133,9 +195,17 @@ def concentration(comp, pop, half, elig, thr=0.5) -> dict:
     lon, lat = -180 + 0.02 * (c + 0.5), 90 - 0.02 * (r + 0.5)
     tot = w.sum()
     ctry = assign_countries(lon, lat)
-    s = pd.Series(w).groupby(pd.Series(ctry).fillna("unassigned").to_numpy()).sum().sort_values(ascending=False)
-    out = {"total_millions": tot / 1e6, "countries_top15": {k: [v / 1e6, 100 * v / tot] for k, v in s.head(15).items()},
-           "unassigned_share_pct": 100 * float(s.get("unassigned", 0.0)) / tot}
+    s = (
+        pd.Series(w)
+        .groupby(pd.Series(ctry).fillna("unassigned").to_numpy())
+        .sum()
+        .sort_values(ascending=False)
+    )
+    out = {
+        "total_millions": tot / 1e6,
+        "countries_top15": {k: [v / 1e6, 100 * v / tot] for k, v in s.head(15).items()},
+        "unassigned_share_pct": 100 * float(s.get("unassigned", 0.0)) / tot,
+    }
     out["basin_boxes"] = {}
     inside_any = np.zeros(lon.size, dtype=bool)
     for nm, x0, x1, y0, y1 in BOXES:
@@ -152,8 +222,11 @@ def concentration(comp, pop, half, elig, thr=0.5) -> dict:
         top = order[: int(np.ceil(pos.size * pct / 100))]
         m = np.isin(cell, top)
         out["loss_rank_concentration"][f"top{pct}pct_cells"] = {
-            "n_cells": int(top.size), "share_of_loss_volume_pct": float(100 * vol.ravel()[top].sum() / vol.sum()),
-            "share_of_exposed_pop_pct": float(100 * w[m].sum() / tot), "share_of_exposed_2km_cells_pct": float(100 * m.mean())}
+            "n_cells": int(top.size),
+            "share_of_loss_volume_pct": float(100 * vol.ravel()[top].sum() / vol.sum()),
+            "share_of_exposed_pop_pct": float(100 * w[m].sum() / tot),
+            "share_of_exposed_2km_cells_pct": float(100 * m.mean()),
+        }
     return out
 
 
@@ -173,19 +246,32 @@ def coarse_table(field, pop05, frac, past=None) -> list[dict]:
         for thr in THRS:
             f = field if past is None else past + m * np.maximum(field - past, 0)
             p, ex = coarse(f, pop05, frac, thr, 1.0 if past is not None else m)
-            rows.append({"m": m, "threshold_m": thr, "pop_millions": p / 1e6, "exposed_cells": int(ex.sum())})
+            rows.append(
+                {
+                    "m": m,
+                    "threshold_m": thr,
+                    "pop_millions": p / 1e6,
+                    "exposed_cells": int(ex.sum()),
+                }
+            )
     return rows
 
 
 def overlap(a, b, pop05, frac) -> dict:
     inter, union = a & b, a | b
     w = pop05 * frac
-    return {"jaccard": float(inter.sum() / max(union.sum(), 1)), "cells_a": int(a.sum()), "cells_b": int(b.sum()),
-            "cells_common": int(inter.sum()), "pop_a_millions": float(w[a].sum() / 1e6), "pop_b_millions": float(w[b].sum() / 1e6),
-            "pop_common_millions": float(w[inter].sum() / 1e6),
-            "common_share_of_a_pct": float(100 * w[inter].sum() / max(w[a].sum(), 1)),
-            "common_share_of_b_pct": float(100 * w[inter].sum() / max(w[b].sum(), 1)),
-            "pop_weighted_jaccard": float(w[inter].sum() / max(w[union].sum(), 1))}
+    return {
+        "jaccard": float(inter.sum() / max(union.sum(), 1)),
+        "cells_a": int(a.sum()),
+        "cells_b": int(b.sum()),
+        "cells_common": int(inter.sum()),
+        "pop_a_millions": float(w[a].sum() / 1e6),
+        "pop_b_millions": float(w[b].sum() / 1e6),
+        "pop_common_millions": float(w[inter].sum() / 1e6),
+        "common_share_of_a_pct": float(100 * w[inter].sum() / max(w[a].sum(), 1)),
+        "common_share_of_b_pct": float(100 * w[inter].sum() / max(w[b].sum(), 1)),
+        "pop_weighted_jaccard": float(w[inter].sum() / max(w[union].sum(), 1)),
+    }
 
 
 def main() -> None:
@@ -217,18 +303,26 @@ def main() -> None:
     past = np.nan_to_num(hind) * ALPHA_SSP / ALPHA_HIND
     cw = xl.read_masked(HALF_CW).astype(np.float64)
     vol_wg, vol_cw = float(np.nansum(half * elig)), float(np.nansum(cw * elig))
-    pd.DataFrame(coarse_table(wg, pop05, frac)).to_csv(out / "exposure_coarse_05deg_watergap.csv", index=False)
-    pd.DataFrame(coarse_table(wg, pop05, frac, past=past)).to_csv(out / "exposure_coarse_05deg_watergap_future_only.csv", index=False)
-    pd.DataFrame(coarse_table(cw[:n], pop05, frac)).to_csv(out / "exposure_coarse_05deg_cwatm.csv", index=False)
+    pd.DataFrame(coarse_table(wg, pop05, frac)).to_csv(
+        out / "exposure_coarse_05deg_watergap.csv", index=False
+    )
+    pd.DataFrame(coarse_table(wg, pop05, frac, past=past)).to_csv(
+        out / "exposure_coarse_05deg_watergap_future_only.csv", index=False
+    )
+    pd.DataFrame(coarse_table(cw[:n], pop05, frac)).to_csv(
+        out / "exposure_coarse_05deg_cwatm.csv", index=False
+    )
     res["volumes_eligible_area_km3"] = {"watergap_cum_to_2100": vol_wg, "cwatm_cum_to_2100": vol_cw}
     res["overlap_watergap_cwatm"] = {}
     for thr in (0.5, 0.1):
         _, a = coarse(wg, pop05, frac, thr, 1.0)
         _, b = coarse(cw[:n], pop05, frac, thr, 1.0)
         _, b2 = coarse(cw[:n], pop05, frac, thr, vol_wg / vol_cw)
-        res["overlap_watergap_cwatm"][f"thr{thr}"] = {"as_stored": overlap(a, b, pop05, frac),
-                                                       "cwatm_scaled_to_watergap_volume": overlap(a, b2, pop05, frac),
-                                                       "scale_applied": vol_wg / vol_cw}
+        res["overlap_watergap_cwatm"][f"thr{thr}"] = {
+            "as_stored": overlap(a, b, pop05, frac),
+            "cwatm_scaled_to_watergap_volume": overlap(a, b2, pop05, frac),
+            "scale_applied": vol_wg / vol_cw,
+        }
     (out / "exposure_sensitivity.json").write_text(json.dumps(res, indent=2))
     print(json.dumps(res, indent=2)[:6000])
 

@@ -5,6 +5,7 @@ compaction map and counts assets in cells with compaction >= 0.5 m.
 Outputs: model_output/exposure/{exposure_grid.tif, exposure_counts_country.csv,
 exposure_summary.json}
 """
+
 from __future__ import annotations
 
 import json
@@ -21,9 +22,7 @@ from config import _CACHE  # noqa: E402
 
 INFRA = _CACHE / "infrastructure"
 GPPD_CSV = INFRA / "gppd" / "global_power_plant_database.csv"
-HYDROLAKES_SHP = (
-    INFRA / "hydrolakes" / "HydroLAKES_points_v10_shp" / "HydroLAKES_points_v10.shp"
-)
+HYDROLAKES_SHP = INFRA / "hydrolakes" / "HydroLAKES_points_v10_shp" / "HydroLAKES_points_v10.shp"
 GHS_POP_TIF = INFRA / "ghs_pop" / "GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0.tif"
 
 SSP370_2KM = (
@@ -41,9 +40,7 @@ SSP370_2KM_ALPHA_FIELD = (
     / "ensemble_cum_2100_ssp370_2km_alpha_field.tif"
 )
 
-OUTPUT_DIR = (
-    Path(__file__).resolve().parents[1] / "model_output" / "exposure"
-)
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "model_output" / "exposure"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 EXPOSURE_THRESHOLD_M = 0.5
@@ -91,8 +88,9 @@ def _load_reference_raster(input_path: Path = None):
     return arr, transform, crs, prof
 
 
-def _sample_points(lons: np.ndarray, lats: np.ndarray, arr: np.ndarray,
-                   transform, crs) -> np.ndarray:
+def _sample_points(
+    lons: np.ndarray, lats: np.ndarray, arr: np.ndarray, transform, crs
+) -> np.ndarray:
     """Sample raster values at (lon, lat) points via rasterio window-less read."""
     assert str(crs).endswith(("4326", "EPSG:4326")) or str(crs) == "EPSG:4326", crs
     inv = ~transform
@@ -137,18 +135,23 @@ def _reproject_pop_to_target(target_arr_shape, target_transform, target_crs) -> 
         reproject(
             source=src_arr,
             destination=dst,
-            src_transform=src_transform, src_crs=src_crs,
-            dst_transform=target_transform, dst_crs=target_crs,
+            src_transform=src_transform,
+            src_crs=src_crs,
+            dst_transform=target_transform,
+            dst_crs=target_crs,
             resampling=Resampling.sum,
         )
     except (AttributeError, ValueError):
         # Approximate sum via average * (src_cells_per_dst_cell)
         from rasterio.warp import Resampling as R
+
         reproject(
             source=src_arr,
             destination=dst,
-            src_transform=src_transform, src_crs=src_crs,
-            dst_transform=target_transform, dst_crs=target_crs,
+            src_transform=src_transform,
+            src_crs=src_crs,
+            dst_transform=target_transform,
+            dst_crs=target_crs,
             resampling=R.average,
         )
         # approximate ratio (target_dx/src_dx)^2
@@ -166,10 +169,12 @@ def main(input_raster: Path = None, output_suffix: str = "") -> None:
     comp, transform, crs, prof = _load_reference_raster(input_raster)
     H, W = comp.shape
     print(f"  compaction grid: {H} x {W}  crs={crs}  dx={abs(transform.a):.5f} deg")
-    print(f"  compaction stats: max={np.nanmax(comp):.3f} m  "
-          f"p95={np.nanpercentile(comp[np.isfinite(comp)], 95):.4f}  "
-          f">{EXPOSURE_THRESHOLD_M} m cells: "
-          f"{int(np.nansum(comp >= EXPOSURE_THRESHOLD_M)):,}")
+    print(
+        f"  compaction stats: max={np.nanmax(comp):.3f} m  "
+        f"p95={np.nanpercentile(comp[np.isfinite(comp)], 95):.4f}  "
+        f">{EXPOSURE_THRESHOLD_M} m cells: "
+        f"{int(np.nansum(comp >= EXPOSURE_THRESHOLD_M)):,}"
+    )
 
     # Power plants
     print("\nLoading GPPD...")
@@ -185,9 +190,18 @@ def main(input_raster: Path = None, output_suffix: str = "") -> None:
     # Dams/reservoirs via HydroLAKES
     print("\nLoading HydroLAKES reservoirs/dams...")
     import geopandas as gpd
-    lakes = gpd.read_file(HYDROLAKES_SHP, columns=[
-        "Lake_type", "Grand_id", "Country", "Pour_lat", "Pour_long", "Vol_res",
-    ])
+
+    lakes = gpd.read_file(
+        HYDROLAKES_SHP,
+        columns=[
+            "Lake_type",
+            "Grand_id",
+            "Country",
+            "Pour_lat",
+            "Pour_long",
+            "Vol_res",
+        ],
+    )
     # Lake_type == 2 is artificial reservoir; Grand_id > 0 is matched to GRanD.
     mask = (lakes["Lake_type"] == 2) | (lakes["Grand_id"].fillna(0) > 0)
     dams = lakes.loc[mask, ["Country", "Pour_lat", "Pour_long", "Vol_res"]].copy()
@@ -205,21 +219,23 @@ def main(input_raster: Path = None, output_suffix: str = "") -> None:
     pop = _reproject_pop_to_target((H, W), transform, crs)
     exp_mask = comp >= EXPOSURE_THRESHOLD_M
     pop_exposed_total = float(np.nansum(pop * exp_mask))
-    print(f"  exposed population (>= {EXPOSURE_THRESHOLD_M} m): "
-          f"{pop_exposed_total/1e6:.1f} million")
+    print(
+        f"  exposed population (>= {EXPOSURE_THRESHOLD_M} m): {pop_exposed_total / 1e6:.1f} million"
+    )
 
     exp_supp_mask = comp >= EXPOSURE_THRESHOLD_SUPP_M
     pop_exposed_supp = float(np.nansum(pop * exp_supp_mask))
-    print(f"  exposed population (>= {EXPOSURE_THRESHOLD_SUPP_M} m, supp): "
-          f"{pop_exposed_supp/1e6:.1f} million")
+    print(
+        f"  exposed population (>= {EXPOSURE_THRESHOLD_SUPP_M} m, supp): "
+        f"{pop_exposed_supp / 1e6:.1f} million"
+    )
 
     # Per-country ranking
     print("\nCountry ranking...")
     exposed_plants = gppd[gppd["exposed"]].copy()
     plants_by = exposed_plants.groupby("country_long").size().rename("plants_exposed")
     capacity_by = (
-        exposed_plants.groupby("country_long")["capacity_mw"]
-        .sum().rename("capacity_mw_exposed")
+        exposed_plants.groupby("country_long")["capacity_mw"].sum().rename("capacity_mw_exposed")
     )
     dams_by = dams[dams["exposed"]].groupby("Country").size().rename("dams_exposed")
     # normalise country fields
@@ -227,31 +243,19 @@ def main(input_raster: Path = None, output_suffix: str = "") -> None:
     capacity_by.index = capacity_by.index.str.strip()
     dams_by.index = dams_by.index.str.strip()
     # combine counts
-    per_country = (
-        pd.concat([plants_by, dams_by], axis=1).fillna(0).astype(int)
-    )
-    per_country["total_infra_exposed"] = (
-        per_country["plants_exposed"] + per_country["dams_exposed"]
-    )
+    per_country = pd.concat([plants_by, dams_by], axis=1).fillna(0).astype(int)
+    per_country["total_infra_exposed"] = per_country["plants_exposed"] + per_country["dams_exposed"]
     # add capacity and asset-value columns (billions USD)
-    per_country["capacity_mw_exposed"] = (
-        capacity_by.reindex(per_country.index).fillna(0.0)
-    )
+    per_country["capacity_mw_exposed"] = capacity_by.reindex(per_country.index).fillna(0.0)
     per_country["power_plant_usd_b"] = (
         per_country["capacity_mw_exposed"] * POWER_PLANT_COST_USD_PER_MW / 1.0e9
     )
     per_country["power_plant_usd_b_depreciated"] = (
         per_country["power_plant_usd_b"] * DEPRECIATION_FACTOR_POWER_PLANT
     )
-    per_country["dams_usd_b_low"] = (
-        per_country["dams_exposed"] * DAM_COST_USD_LOW / 1.0e9
-    )
-    per_country["dams_usd_b_mid"] = (
-        per_country["dams_exposed"] * DAM_COST_USD_MIDPOINT / 1.0e9
-    )
-    per_country["dams_usd_b_high"] = (
-        per_country["dams_exposed"] * DAM_COST_USD_HIGH / 1.0e9
-    )
+    per_country["dams_usd_b_low"] = per_country["dams_exposed"] * DAM_COST_USD_LOW / 1.0e9
+    per_country["dams_usd_b_mid"] = per_country["dams_exposed"] * DAM_COST_USD_MIDPOINT / 1.0e9
+    per_country["dams_usd_b_high"] = per_country["dams_exposed"] * DAM_COST_USD_HIGH / 1.0e9
     per_country["total_asset_usd_b_mid"] = (
         per_country["power_plant_usd_b"] + per_country["dams_usd_b_mid"]
     )
@@ -264,12 +268,9 @@ def main(input_raster: Path = None, output_suffix: str = "") -> None:
     # Depreciation-aware lower bound: depreciated power plant + dam low
     # unit cost.  This is the lower bound of the exposure envelope.
     per_country["total_asset_usd_b_depreciated"] = (
-        per_country["power_plant_usd_b_depreciated"]
-        + per_country["dams_usd_b_low"]
+        per_country["power_plant_usd_b_depreciated"] + per_country["dams_usd_b_low"]
     )
-    per_country = per_country.sort_values(
-        "total_asset_usd_b_mid", ascending=False
-    )
+    per_country = per_country.sort_values("total_asset_usd_b_mid", ascending=False)
     top10 = per_country.head(15)
     print(top10)
 
@@ -279,16 +280,16 @@ def main(input_raster: Path = None, output_suffix: str = "") -> None:
 
     # Per-cell count raster (4-band)
     print("\nBuilding per-cell exposure raster...")
-    plant_cnt = _rasterize_points(lons[gppd["exposed"].to_numpy()],
-                                  lats[gppd["exposed"].to_numpy()],
-                                  (H, W), transform)
-    dam_cnt = _rasterize_points(dlons[dams["exposed"].to_numpy()],
-                                dlats[dams["exposed"].to_numpy()],
-                                (H, W), transform)
+    plant_cnt = _rasterize_points(
+        lons[gppd["exposed"].to_numpy()], lats[gppd["exposed"].to_numpy()], (H, W), transform
+    )
+    dam_cnt = _rasterize_points(
+        dlons[dams["exposed"].to_numpy()], dlats[dams["exposed"].to_numpy()], (H, W), transform
+    )
     # Write as 4-band float32 GeoTIFF.
-    prof.update(count=4, dtype="float32",
-                nodata=np.float32(-9999.0),
-                compress="deflate", predictor=3)
+    prof.update(
+        count=4, dtype="float32", nodata=np.float32(-9999.0), compress="deflate", predictor=3
+    )
     out_tif = OUTPUT_DIR / f"exposure_grid{output_suffix}.tif"
     with rasterio.open(out_tif, "w", **prof) as dst:
         dst.write(plant_cnt.astype(np.float32), 1)
@@ -306,9 +307,7 @@ def main(input_raster: Path = None, output_suffix: str = "") -> None:
     total_asset_usd_b_low = float(per_country["total_asset_usd_b_low"].sum())
     total_asset_usd_b_mid = float(per_country["total_asset_usd_b_mid"].sum())
     total_asset_usd_b_high = float(per_country["total_asset_usd_b_high"].sum())
-    total_asset_usd_b_depreciated = float(
-        per_country["total_asset_usd_b_depreciated"].sum()
-    )
+    total_asset_usd_b_depreciated = float(per_country["total_asset_usd_b_depreciated"].sum())
     summary = dict(
         threshold_m=EXPOSURE_THRESHOLD_M,
         supp_threshold_m=EXPOSURE_THRESHOLD_SUPP_M,
@@ -327,14 +326,18 @@ def main(input_raster: Path = None, output_suffix: str = "") -> None:
             factor=DEPRECIATION_FACTOR_POWER_PLANT,
             plant_lifetime_yr=PLANT_LIFETIME_YR,
             plant_mean_age_yr=PLANT_MEAN_AGE_YR,
-            method=("Straight-line depreciation: residual = "
-                    "(lifetime - mean_age)/lifetime applied to power-plant "
-                    "replacement cost; dams use the bottom of their unit-cost "
-                    "range as their lower bound."),
-            framing=("Gross replacement cost is the upper bound; depreciated "
-                     "cost is the lower bound.  Both are exposure framings; "
-                     "structural-damage probability per millimetre of "
-                     "compaction is not modelled."),
+            method=(
+                "Straight-line depreciation: residual = "
+                "(lifetime - mean_age)/lifetime applied to power-plant "
+                "replacement cost; dams use the bottom of their unit-cost "
+                "range as their lower bound."
+            ),
+            framing=(
+                "Gross replacement cost is the upper bound; depreciated "
+                "cost is the lower bound.  Both are exposure framings; "
+                "structural-damage probability per millimetre of "
+                "compaction is not modelled."
+            ),
         ),
         unit_costs=dict(
             power_plant_usd_per_mw=POWER_PLANT_COST_USD_PER_MW,
@@ -344,12 +347,11 @@ def main(input_raster: Path = None, output_suffix: str = "") -> None:
         ),
         population_exposed_millions=pop_exposed_total / 1.0e6,
         population_exposed_supp_millions=pop_exposed_supp / 1.0e6,
-        top_countries_total_infra=list(
-            top10.head(10).index.astype(str)
-        ),
+        top_countries_total_infra=list(top10.head(10).index.astype(str)),
         top_countries_total_asset_usd=list(
             per_country.sort_values("total_asset_usd_b_mid", ascending=False)
-                       .head(10).index.astype(str)
+            .head(10)
+            .index.astype(str)
         ),
         source=dict(
             power_plants="WRI Global Power Plant Database v1.3.0",
@@ -362,31 +364,31 @@ def main(input_raster: Path = None, output_suffix: str = "") -> None:
                 "global-mix weighted overnight capital cost"
             ),
             dam_unit_cost=(
-                "$5-10M/dam range; applied to "
-                "HydroLAKES Lake_type==2 (artificial) reservoirs"
+                "$5-10M/dam range; applied to HydroLAKES Lake_type==2 (artificial) reservoirs"
             ),
         ),
     )
-    (OUTPUT_DIR / f"exposure_summary{output_suffix}.json").write_text(
-        json.dumps(summary, indent=2)
-    )
-    print(f"\n--- summary ---")
+    (OUTPUT_DIR / f"exposure_summary{output_suffix}.json").write_text(json.dumps(summary, indent=2))
+    print("\n--- summary ---")
     print(json.dumps(summary, indent=2)[:2000])
 
 
 if __name__ == "__main__":
     import argparse
+
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "--alpha-corrected", action="store_true",
-        help=("Use the GP regional-alpha-corrected 2 km compaction raster "
-              "(ensemble_cum_2100_ssp370_2km_alpha_field.tif) instead of "
-              "the alpha=9 baseline.  Output suffix '_alpha_field' is "
-              "appended to all per-country and summary file names."),
+        "--alpha-corrected",
+        action="store_true",
+        help=(
+            "Use the GP regional-alpha-corrected 2 km compaction raster "
+            "(ensemble_cum_2100_ssp370_2km_alpha_field.tif) instead of "
+            "the alpha=9 baseline.  Output suffix '_alpha_field' is "
+            "appended to all per-country and summary file names."
+        ),
     )
     args = ap.parse_args()
     if args.alpha_corrected:
-        main(input_raster=SSP370_2KM_ALPHA_FIELD,
-             output_suffix="_alpha_field")
+        main(input_raster=SSP370_2KM_ALPHA_FIELD, output_suffix="_alpha_field")
     else:
         main()

@@ -9,6 +9,7 @@ hindcast_ensemble_summary.json, cumulative_loss_1901_2014_mean.tif,
 rate_2010_2014_mean.tif, state_2014/<GCM>.nc}
 Usage: python scripts/physics_hindcast.py [--no-calibrate]
 """
+
 from __future__ import annotations
 
 import argparse
@@ -78,24 +79,26 @@ def _output_dir(ghm: str) -> Path:
 GCMS = ["GFDL-ESM4", "IPSL-CM6A-LR", "MPI-ESM1-2-HR", "MRI-ESM2-0", "UKESM1-0-LL"]
 
 RHO_W = 1000.0
-SY_DEFAULT = 0.12               # unconfined fallback (WGHM default)
-S_CONFINED_FLOOR = 1.0e-5       # absolute lower bound for S_eff; prevents head blow-up
-S_CONFINED_CEIL = 1.0e-1        # absolute upper bound; prevents head → 0
+SY_DEFAULT = 0.12  # unconfined fallback (WGHM default)
+S_CONFINED_FLOOR = 1.0e-5  # absolute lower bound for S_eff; prevents head blow-up
+S_CONFINED_CEIL = 1.0e-1  # absolute upper bound; prevents head → 0
 EARTH_RADIUS = 6371008.8  # m (IUGG 2000 mean)
 
-HASAN_RATE_KM3_YR = 17.0        # Hasan et al. (2023) global permanent aquifer
-                                # storage-capacity loss rate, present-day. This is the
-                                # PRIMARY calibration target: it matches the current
-                                # observation-based reference number.
-KONIKOW_TARGET_KM3 = 4500.0     # Konikow 2011 — cumulative global groundwater depletion
-                                # 1900-2008 (INCLUDING non-compaction loss). Secondary
-                                # cross-check only; cumulative + compaction fraction (~15%)
-                                # ~= 675 km^3. Do NOT calibrate to this directly.
+HASAN_RATE_KM3_YR = 17.0  # Hasan et al. (2023) global permanent aquifer
+# storage-capacity loss rate, present-day. This is the
+# PRIMARY calibration target: it matches the current
+# observation-based reference number.
+KONIKOW_TARGET_KM3 = 4500.0  # Konikow 2011 — cumulative global groundwater depletion
+# 1900-2008 (INCLUDING non-compaction loss). Secondary
+# cross-check only; cumulative + compaction fraction (~15%)
+# ~= 675 km^3. Do NOT calibrate to this directly.
 KONIKOW_BAND_KM3 = (2250.0, 6750.0)
 
 
 # Grid + aggregation helpers
-def _read_predictor_grid(path: Path) -> tuple[np.ndarray, rasterio.transform.Affine, rasterio.crs.CRS]:
+def _read_predictor_grid(
+    path: Path,
+) -> tuple[np.ndarray, rasterio.transform.Affine, rasterio.crs.CRS]:
     with rasterio.open(path) as src:
         arr = src.read(1).astype(np.float32)
         nd = src.nodata
@@ -136,11 +139,11 @@ def _resample_to_halfdeg(
 
 def _cell_area_halfdeg() -> np.ndarray:
     """Per-cell area (m^2) on the 360x720 0.5 deg grid."""
-    lat_edges = np.linspace(90.0, -90.0, 361)      # top to bottom
+    lat_edges = np.linspace(90.0, -90.0, 361)  # top to bottom
     lat_rad = np.deg2rad(lat_edges)
     # Area between successive latitudes (spherical cap segments).
-    area_strip = 2.0 * np.pi * EARTH_RADIUS ** 2 * (np.sin(lat_rad[:-1]) - np.sin(lat_rad[1:]))
-    area_row = area_strip / 720.0                 # split each strip into 720 longitudes
+    area_strip = 2.0 * np.pi * EARTH_RADIUS**2 * (np.sin(lat_rad[:-1]) - np.sin(lat_rad[1:]))
+    area_row = area_strip / 720.0  # split each strip into 720 longitudes
     area = np.broadcast_to(area_row[:, None], (360, 720)).astype(np.float32)
     return area
 
@@ -166,9 +169,9 @@ def aggregate_aquitard_to_halfdeg() -> dict:
     # Per-2km-pixel area weighted by latitude (honest spherical area).
     lat_edges = np.linspace(top, bottom, H + 1)
     lat_rad = np.deg2rad(lat_edges)
-    strip_area = 2.0 * np.pi * EARTH_RADIUS ** 2 * (np.sin(lat_rad[:-1]) - np.sin(lat_rad[1:])) / W
+    strip_area = 2.0 * np.pi * EARTH_RADIUS**2 * (np.sin(lat_rad[:-1]) - np.sin(lat_rad[1:])) / W
     pixel_area = np.broadcast_to(strip_area[:, None], (H, W)).astype(np.float32)
-    eligible_area = eligible * pixel_area                        # m^2 per pixel (0 where ineligible)
+    eligible_area = eligible * pixel_area  # m^2 per pixel (0 where ineligible)
 
     # Mean over eligible pixels -> use Resampling.average on the masked values.
     # rasterio.average with NaN source automatically excludes NaN.
@@ -184,11 +187,16 @@ def aggregate_aquitard_to_halfdeg() -> dict:
     for a in (b_hd, sskv_hd, sske_hd, tau_hd):
         a[no_eligible] = np.nan
 
-    print(f"  0.5 deg cells with eligible aquitard area: "
-          f"{(area_elig_hd > 0).sum():,} / {area_elig_hd.size:,} "
-          f"({100 * (area_elig_hd > 0).mean():.2f}%)")
+    print(
+        f"  0.5 deg cells with eligible aquitard area: "
+        f"{(area_elig_hd > 0).sum():,} / {area_elig_hd.size:,} "
+        f"({100 * (area_elig_hd > 0).mean():.2f}%)"
+    )
     return dict(
-        b=b_hd, Sskv=sskv_hd, Sske=sske_hd, tau_b=tau_hd,
+        b=b_hd,
+        Sskv=sskv_hd,
+        Sske=sske_hd,
+        tau_b=tau_hd,
         area_eligible_m2=np.where(area_elig_hd > 0, area_elig_hd, 0.0).astype(np.float32),
     )
 
@@ -230,7 +238,7 @@ def _load_head_series(gcm: str, s_eff: np.ndarray, ghm: str = "watergap") -> np.
     """
     path = _heads_root(ghm) / gcm / "historical_groundwstor_yearly.nc"
     ds = xr.open_dataset(path, decode_times=False)
-    stor = ds["groundwstor"].values                            # (T, 360, 720), kg m-2
+    stor = ds["groundwstor"].values  # (T, 360, 720), kg m-2
     ds.close()
     clip = GHM_SPEC[ghm]["stor_clip_kg_m2"]
     stor = np.where(np.isfinite(stor) & (np.abs(stor) < clip), stor, np.nan)
@@ -242,7 +250,7 @@ def _load_head_series(gcm: str, s_eff: np.ndarray, ghm: str = "watergap") -> np.
         baseline_years = min(20, stor.shape[0])
         baseline = np.nanmean(stor[:baseline_years], axis=0)
         stor = stor - baseline[None, :, :]
-    head = (stor / RHO_W) / s_eff[None, :, :]                  # m
+    head = (stor / RHO_W) / s_eff[None, :, :]  # m
     return head.astype(np.float32)
 
 
@@ -259,8 +267,8 @@ def _ensemble_hpc(head_per_gcm: list[np.ndarray]) -> np.ndarray:
 
 
 def _run_gcm_hindcast(
-    head_series: np.ndarray,   # (T, 360, 720)
-    h_pc: np.ndarray,          # (360, 720)
+    head_series: np.ndarray,  # (T, 360, 720)
+    h_pc: np.ndarray,  # (360, 720)
     aq: dict,
 ) -> dict:
     """Run the lumped consolidation model for one GCM's full hindcast.
@@ -325,25 +333,33 @@ def _run_gcm_hindcast(
     )
 
 
-def run_hindcast(calibrate: bool = True, only_gcm: str | None = None,
-                 ghm: str = "watergap") -> None:
+def run_hindcast(
+    calibrate: bool = True, only_gcm: str | None = None, ghm: str = "watergap"
+) -> None:
     if ghm not in GHM_SPEC:
         raise ValueError(f"Unknown GHM {ghm!r}; choices: {sorted(GHM_SPEC)}")
     output_dir = _output_dir(ghm)
-    print(f"=== physics hindcast :: GHM = {GHM_SPEC[ghm]['long_name']} "
-          f"({ghm}), heads = {_heads_root(ghm)} ===", flush=True)
+    print(
+        f"=== physics hindcast :: GHM = {GHM_SPEC[ghm]['long_name']} "
+        f"({ghm}), heads = {_heads_root(ghm)} ===",
+        flush=True,
+    )
     aq = aggregate_aquitard_to_halfdeg()
     area_tot_eligible_km2 = aq["area_eligible_m2"].sum() / 1e6
-    print(f"Total eligible aquitard area: {area_tot_eligible_km2:,.0f} km^2 "
-          f"({100 * area_tot_eligible_km2 / 1.49e8:.2f}% of land).")
+    print(
+        f"Total eligible aquitard area: {area_tot_eligible_km2:,.0f} km^2 "
+        f"({100 * area_tot_eligible_km2 / 1.49e8:.2f}% of land)."
+    )
 
     # Confined-aquifer storage coefficient for eligible cells.
     s_eff = _effective_storage_coef(aq)
     valid = np.isfinite(aq["b"]) & (aq["area_eligible_m2"] > 0)
     s_eff_in = s_eff[valid]
-    print(f"S_eff in aquitard cells: median={np.median(s_eff_in):.3g}  "
-          f"p05={np.percentile(s_eff_in, 5):.3g}  p95={np.percentile(s_eff_in, 95):.3g}  "
-          f"(vs Sy_uniform={SY_DEFAULT})")
+    print(
+        f"S_eff in aquitard cells: median={np.median(s_eff_in):.3g}  "
+        f"p05={np.percentile(s_eff_in, 5):.3g}  p95={np.percentile(s_eff_in, 95):.3g}  "
+        f"(vs Sy_uniform={SY_DEFAULT})"
+    )
 
     gcms = [only_gcm] if only_gcm else list(GCMS)
     head_per_gcm = []
@@ -354,9 +370,11 @@ def run_hindcast(calibrate: bool = True, only_gcm: str | None = None,
     h_pc = _ensemble_hpc(head_per_gcm)
     valid_hpc = np.isfinite(h_pc)
     if valid_hpc.any():
-        print(f"h_pc (confined conv): median={np.nanmedian(h_pc[valid_hpc]):.3f} m  "
-              f"p05={np.nanpercentile(h_pc[valid_hpc], 5):.3f}  "
-              f"p95={np.nanpercentile(h_pc[valid_hpc], 95):.3f}")
+        print(
+            f"h_pc (confined conv): median={np.nanmedian(h_pc[valid_hpc]):.3f} m  "
+            f"p05={np.nanpercentile(h_pc[valid_hpc], 5):.3f}  "
+            f"p95={np.nanpercentile(h_pc[valid_hpc], 95):.3f}"
+        )
 
     state_dir = output_dir / "state_2014"
     state_dir.mkdir(parents=True, exist_ok=True)
@@ -374,7 +392,7 @@ def run_hindcast(calibrate: bool = True, only_gcm: str | None = None,
         T = len(out["annual_loss_km3"])
         for t, v in enumerate(out["annual_loss_km3"]):
             rows.append(dict(gcm=gcm, year=1901 + t, raw_loss_km3_yr=float(v)))
-        cum_total_km3 = (float(np.nansum(out["cumulative_m"] * aq["area_eligible_m2"])) / 1e9)
+        cum_total_km3 = float(np.nansum(out["cumulative_m"] * aq["area_eligible_m2"])) / 1e9
         print(f"    raw cumulative 1901-{1901 + T - 1}:  {cum_total_km3:.2f} km^3")
         # Save the per-GCM 2014 state for hand-off to physics_ssp_projection.py.
         state_ds = xr.Dataset(
@@ -392,7 +410,7 @@ def run_hindcast(calibrate: bool = True, only_gcm: str | None = None,
         state_ds.to_netcdf(state_dir / f"{gcm}.nc")
 
     # Calibrate to Hasan et al. (2023) present-day compaction rate (primary).
-    arr_raw = np.array(per_gcm_annual)            # (N_gcm, T)
+    arr_raw = np.array(per_gcm_annual)  # (N_gcm, T)
     raw_rate_2010_2014 = float(np.nanmean(arr_raw[:, -5:]))
     raw_cum_ens_mean = float(
         np.nansum(np.nanmean(np.stack(per_gcm_cum), axis=0) * aq["area_eligible_m2"]) / 1e9
@@ -401,13 +419,15 @@ def run_hindcast(calibrate: bool = True, only_gcm: str | None = None,
         alpha = HASAN_RATE_KM3_YR / raw_rate_2010_2014
     else:
         alpha = 1.0
-    print(f"\n=== Hasan 2023 rate calibration (primary target) ===")
+    print("\n=== Hasan 2023 rate calibration (primary target) ===")
     print(f"  raw ensemble-mean rate 2010-2014:        {raw_rate_2010_2014:.3f} km^3/yr")
     print(f"  Hasan et al. (2023) target:           {HASAN_RATE_KM3_YR:.1f} km^3/yr")
     print(f"  alpha (calibration factor):              {alpha:.2f}")
     print(f"  raw cumulative 1901-2014:                {raw_cum_ens_mean:.2f} km^3")
     print(f"  calibrated cumulative 1901-2014:         {raw_cum_ens_mean * alpha:.1f} km^3")
-    print(f"  Konikow 2011 reference (cross-check):    {KONIKOW_TARGET_KM3:.0f} km^3 (all depletion)")
+    print(
+        f"  Konikow 2011 reference (cross-check):    {KONIKOW_TARGET_KM3:.0f} km^3 (all depletion)"
+    )
     print(f"  Konikow x compaction-fraction (~15%):    ~{0.15 * KONIKOW_TARGET_KM3:.0f} km^3")
 
     # Apply alpha to annual rates, cumulative maps, rate maps.
@@ -452,11 +472,15 @@ def run_hindcast(calibrate: bool = True, only_gcm: str | None = None,
         calibrated_p05_km3_yr=[float(np.nanpercentile(col, 5)) for col in arr_cal.T],
         calibrated_p95_km3_yr=[float(np.nanpercentile(col, 95)) for col in arr_cal.T],
     )
-    print(f"\n=== Gates ===")
-    print(f"  rate gate (calibrated 2010-2014 within 0.5-2x Hasan 17):  "
-          f"{'PASS' if rate_gate_ok else 'FAIL'}  ({cal_rate:.1f} km^3/yr)")
-    print(f"  cumulative sanity (within 0.33-3x 0.15*Konikow = 675):   "
-          f"{'PASS' if cum_gate_ok else 'FAIL'}  ({cal_cum:.0f} km^3)")
+    print("\n=== Gates ===")
+    print(
+        f"  rate gate (calibrated 2010-2014 within 0.5-2x Hasan 17):  "
+        f"{'PASS' if rate_gate_ok else 'FAIL'}  ({cal_rate:.1f} km^3/yr)"
+    )
+    print(
+        f"  cumulative sanity (within 0.33-3x 0.15*Konikow = 675):   "
+        f"{'PASS' if cum_gate_ok else 'FAIL'}  ({cal_cum:.0f} km^3)"
+    )
     # Ship the α factor alongside the states so physics_ssp_projection.py can
     # apply the same calibration downstream without re-running the hindcast.
     summary["state_dir"] = str(state_dir.relative_to(output_dir.parent.parent))
@@ -470,13 +494,24 @@ def run_hindcast(calibrate: bool = True, only_gcm: str | None = None,
     rate_mean = (np.nanmean(np.stack(per_gcm_rate), axis=0) * alpha).astype(np.float32)
     dst_transform, dst_shape, dst_crs = _halfdeg_grid()
     prof = dict(
-        driver="GTiff", dtype="float32", count=1, nodata=np.float32(-9999.0),
-        height=dst_shape[0], width=dst_shape[1], crs=dst_crs,
-        transform=dst_transform, compress="deflate", predictor=3, tiled=True,
-        blockxsize=256, blockysize=256,
+        driver="GTiff",
+        dtype="float32",
+        count=1,
+        nodata=np.float32(-9999.0),
+        height=dst_shape[0],
+        width=dst_shape[1],
+        crs=dst_crs,
+        transform=dst_transform,
+        compress="deflate",
+        predictor=3,
+        tiled=True,
+        blockxsize=256,
+        blockysize=256,
     )
-    for name, arr_out in (("cumulative_loss_1901_2014_mean.tif", cum_mean),
-                          ("rate_2010_2014_mean.tif", rate_mean)):
+    for name, arr_out in (
+        ("cumulative_loss_1901_2014_mean.tif", cum_mean),
+        ("rate_2010_2014_mean.tif", rate_mean),
+    ):
         out_arr = np.where(np.isfinite(arr_out), arr_out, -9999.0).astype(np.float32)
         with rasterio.open(output_dir / name, "w", **prof) as dst:
             dst.write(out_arr, 1)
@@ -485,13 +520,18 @@ def run_hindcast(calibrate: bool = True, only_gcm: str | None = None,
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--ghm", choices=sorted(GHM_SPEC), default="watergap",
-                    help="Global hydrological model providing groundwstor. "
-                         "Default: watergap (WaterGAP2-2e).")
-    ap.add_argument("--no-calibrate", action="store_true",
-                    help="Skip the Konikow alpha calibration (diagnostic mode).")
-    ap.add_argument("--gcm", type=str, default=None,
-                    help="Run a single GCM only (debug mode).")
+    ap.add_argument(
+        "--ghm",
+        choices=sorted(GHM_SPEC),
+        default="watergap",
+        help="Global hydrological model providing groundwstor. Default: watergap (WaterGAP2-2e).",
+    )
+    ap.add_argument(
+        "--no-calibrate",
+        action="store_true",
+        help="Skip the Konikow alpha calibration (diagnostic mode).",
+    )
+    ap.add_argument("--gcm", type=str, default=None, help="Run a single GCM only (debug mode).")
     args = ap.parse_args()
     run_hindcast(calibrate=not args.no_calibrate, only_gcm=args.gcm, ghm=args.ghm)
 

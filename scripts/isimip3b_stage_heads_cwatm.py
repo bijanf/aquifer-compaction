@@ -6,10 +6,10 @@ needed. Logs go to model_output/logs/.
 Output: $MR_GWASSER_DATA/isimip3b/heads_cwatm/<gcm>/{historical,ssp126,ssp370,ssp585}_groundwstor_yearly.nc
 Usage: python scripts/isimip3b_stage_heads_cwatm.py [GCM SSP | --probe]
 """
+
 from __future__ import annotations
 
 import os
-
 import shlex
 import subprocess
 import sys
@@ -24,16 +24,10 @@ from tqdm import tqdm
 ISIMIP_ROOT = os.environ.get("ISIMIP_ROOT", "ISIMIP3b")
 REMOTE_HOST = os.environ.get("REMOTE_HOST", "remote")
 
-CLUSTER_BASE = (
-    ISIMIP_ROOT + "/OutputData/water_global/CWatM"
-)
+CLUSTER_BASE = ISIMIP_ROOT + "/OutputData/water_global/CWatM"
 CLUSTER_TMP = "/tmp/isimip3b_cwatm_heads"
 REPO = Path(__file__).resolve().parents[1]
-CACHE_ROOT = (
-    Path(os.environ.get("MR_GWASSER_DATA", "./data"))
-    / "isimip3b"
-    / "heads_cwatm"
-)
+CACHE_ROOT = Path(os.environ.get("MR_GWASSER_DATA", "./data")) / "isimip3b" / "heads_cwatm"
 LOG_DIR = REPO / "logs"  # gitignored (see .gitignore: logs/) — local progress only
 
 VAR = "groundwstor"
@@ -82,7 +76,9 @@ def ssh_interactive(cmd: str) -> None:
 def ssh_capture(cmd: str) -> str:
     result = subprocess.run(
         ["ssh", REMOTE_HOST, f"bash -lc {shlex.quote(cmd)}"],
-        check=True, capture_output=True, text=True,
+        check=True,
+        capture_output=True,
+        text=True,
     )
     return result.stdout
 
@@ -272,19 +268,28 @@ def main() -> None:
             if not pending:
                 print("All combinations already cached — nothing to stage.")
                 return
-            print(f"Pre-flight: {len(rows) - len(pending)}/{len(rows)} cached, "
-                  f"{len(pending)} to stage")
+            print(
+                f"Pre-flight: {len(rows) - len(pending)}/{len(rows)} cached, "
+                f"{len(pending)} to stage"
+            )
             # Sequential single-CPU pull — one cdo at a time.
             combos = [(g, s) for g in GCMS for s in SCENARIOS]
-            bar = tqdm(combos, desc="cwatm stage", unit="combo", file=sys.stderr,
-                       disable=not sys.stderr.isatty())
+            bar = tqdm(
+                combos,
+                desc="cwatm stage",
+                unit="combo",
+                file=sys.stderr,
+                disable=not sys.stderr.isatty(),
+            )
             for i, (gcm, scenario) in enumerate(bar, start=1):
                 stage_one(gcm, scenario, idx=i, total=len(combos))
             total_elapsed = time.monotonic() - t_total
             mins, secs = divmod(int(total_elapsed), 60)
             total_mb = sum(p.stat().st_size for p in CACHE_ROOT.rglob("*.nc")) / 1e6
-            print(f"\n[{_ts()}] DONE — {len(combos)}/{len(combos)} combinations "
-                  f"in {mins}m{secs:02d}s, total cache {total_mb:,.0f} MB")
+            print(
+                f"\n[{_ts()}] DONE — {len(combos)}/{len(combos)} combinations "
+                f"in {mins}m{secs:02d}s, total cache {total_mb:,.0f} MB"
+            )
         finally:
             sys.stdout = tee._stdout
             tee.close()
