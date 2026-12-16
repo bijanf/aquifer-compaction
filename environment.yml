@@ -15,14 +15,10 @@ dependencies:
   - geopandas
   - shapely
   - cartopy
-  - xgboost
+  - regionmask
   - shap
-  - pyarrow
   - s3fs
-  - requests
   - tqdm
   - pip
   - pip:
-      - quantile-forest
-      - sklearn-quantile
       - mapie

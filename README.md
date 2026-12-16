@@ -1,5 +1,12 @@
 # aquifer-compaction
 
+[![CI](https://github.com/bijanf/aquifer-compaction/actions/workflows/ci.yml/badge.svg)](https://github.com/bijanf/aquifer-compaction/actions/workflows/ci.yml)
+[![Lint](https://github.com/bijanf/aquifer-compaction/actions/workflows/lint.yml/badge.svg)](https://github.com/bijanf/aquifer-compaction/actions/workflows/lint.yml)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/bijanf/aquifer-compaction/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
+
 Code for the study "Irreversible collapse of the world's aquitard systems demands urgent policy action" (Rostami et al.): a random-forest subsidence classifier and a one-dimensional consolidation model forced by global hydrological simulations.
 
 ## Requirements
@@ -31,6 +38,16 @@ Inputs are not included. Set `MR_GWASSER_DATA` to the folder holding them (defau
 ## Outputs
 
 Summary outputs are in `data/` and, for the evaluation and sensitivity analyses, in `data/analysis/`. The analysis scripts read the globally calibrated rasters of step 4 under file names with the suffix `_global_alpha9`.
+
+## Tests
+
+Unit tests cover the consolidation model in `src/`. They run on each push, together with the style checks.
+
+```bash
+pip install numpy pytest ruff==0.15.8
+pytest
+ruff check . && ruff format --check .
+```
 
 ## Licence
 
